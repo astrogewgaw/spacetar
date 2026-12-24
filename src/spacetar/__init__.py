@@ -1,22 +1,47 @@
-from .core import __version__
+"""
+Space molecules in your terminal!
 
-from .display import (
-    summarize_source,
-    summarize_molecule,
-    summarize_telescope,
-)
+>>> import spacetar
+>>> spacetar.molecules(name="ethanol")[0].formula
+'CH3CH2OH'
+"""
 
-from .search import (
-    search_source,
-    search_molecule,
-    search_telescope,
+try:
+    from spacetar._version import version as __version__
+except ImportError:
+    __version__ = "unknown"
+
+from spacetar.errors import SpacetarError
+from spacetar.models import (
+    Author,
+    Detection,
+    Environment,
+    Molecule,
+    Reference,
+    Source,
+    Spectrum,
+    Status,
+    Telescope,
+    Wavelength,
 )
+from spacetar.search import Results, molecules, references, sources, telescopes
 
 __all__ = [
-    "search_source",
-    "search_molecule",
-    "summarize_source",
-    "search_telescope",
-    "summarize_molecule",
-    "summarize_telescope",
+    "Author",
+    "Detection",
+    "Environment",
+    "Molecule",
+    "Reference",
+    "Results",
+    "Source",
+    "SpacetarError",
+    "Spectrum",
+    "Status",
+    "Telescope",
+    "Wavelength",
+    "__version__",
+    "molecules",
+    "references",
+    "sources",
+    "telescopes",
 ]

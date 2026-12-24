@@ -14,3 +14,9 @@ __pycache__
 *.so
 *.egg
 *.egg-info
+.venv
+.ruff_cache
+coverage.xml
+docs/build
+tools/cache
+src/spacetar/_version.py

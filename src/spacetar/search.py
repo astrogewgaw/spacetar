@@ -1,271 +1,326 @@
-from math import inf
-from sqlalchemy.orm import Session
-from typing import Any, List, Optional
-from sqlalchemy import or_, and_, select
-from sqlalchemy.sql.selectable import Select
+"""
+Searching the database.
 
-from .core import (
-    Engine,
-    Source,
+The whole database is small enough to keep in memory, so searches go through the loaded
+objects rather than through SQL. For queries of your own, use `spacetar.database.engine`
+and the tables in `spacetar.models` with SQLModel.
+"""
+
+from collections.abc import Callable, Iterable, Sequence
+from typing import Any, Generic, TypeVar, overload
+
+from spacetar import chimie
+from spacetar.database import library
+from spacetar.errors import ParseError, SpacetarError
+from spacetar.models import (
+    Detection,
+    Environment,
     Molecule,
+    Reference,
+    Source,
+    Status,
     Telescope,
-    Wavelength,
 )
 
-
-lk = lambda x, on: (x if not on else f"%{x}%") if x is not None else "%%"
-
-rn = lambda x: (
-    {
-        0: [-inf, inf],
-        1: x * 2,
-        2: x,
-    }[len(x)]
-    if x is not None
-    else [-inf, inf]
-)
+T = TypeVar("T")
+Range = float | Sequence[float] | None
 
 
-class Results(list):
-
-    """"""
-
-    def __str__(self) -> str:
-        return f"<Results | Number of results: {self.count})>"
+class Results(list[T], Generic[T]):
+    """
+    What a search found: a list, with ways to narrow it down further.
+    """
 
     def __repr__(self) -> str:
-        return str(self)
+        return f"<Results: {len(self)} found>"
 
-    @classmethod
-    def from_query(cls, query: Select):
-        with Session(Engine) as session:
-            return cls([_[0] for _ in session.execute(query).all()])
+    @overload
+    def __getitem__(self, key: int) -> T: ...  # type: ignore[overload-overlap]
+    @overload
+    def __getitem__(self, key: slice) -> "Results[T]": ...
+    def __getitem__(self, key):
+        found = super().__getitem__(key)
+        return Results(found) if isinstance(key, slice) else found
 
-    @property
-    def count(self):
-        return len(self)
+    def search(self, column: str, term: Any) -> "Results[T]":
+        """
+        Only those whose column is exactly this.
+        """
 
-    def search(
-        self,
-        column: str,
-        term: Any,
-    ):
+        return Results(x for x in self if getattr(x, column) == term)
 
-        """"""
+    def known(self, column: str) -> "Results[T]":
+        """
+        Only those whose column has a value at all.
+        """
 
-        return Results(filter(lambda _: getattr(_, column) == term, self))
+        return Results(x for x in self if getattr(x, column) is not None)
 
-    def most(self, column: str):
+    def most(self, column: str) -> "Results[T]":
+        """
+        Those with the largest value in a column.
+        """
 
-        """"""
+        known = self.known(column)
+        best = max((getattr(x, column) for x in known), default=None)
+        return known.search(column, best)
 
+    def least(self, column: str) -> "Results[T]":
+        """
+        Those with the smallest value in a column.
+        """
+
+        known = self.known(column)
+        best = min((getattr(x, column) for x in known), default=None)
+        return known.search(column, best)
+
+    def between(self, column: str, limits: Range) -> "Results[T]":
+        """
+        Those with a column between two limits, both included. One number means exactly
+        that number, and None means no limits.
+        """
+
+        if limits is None:
+            return self
+        ends = [limits] if isinstance(limits, (int, float)) else list(limits)
+        if not ends:
+            return self
+        if len(ends) > 2:
+            raise SpacetarError(f"A RANGE HAS TWO ENDS, NOT {len(ends)}. ABORT.")
+        low, high = min(ends), max(ends)
         return Results(
-            filter(
-                lambda _: getattr(_, column)
-                == getattr(
-                    max(
-                        self,
-                        key=lambda _: getattr(_, column),
-                    ),
-                    column,
-                ),
-                self,
-            )
+            x for x in self.known(column) if low <= getattr(x, column) <= high
         )
 
-    def least(self, column: str):
+    def orderby(self, column: str, reverse: bool = False) -> "Results[T]":
+        """
+        Sorted by a column. Those without a value come last.
+        """
 
-        """"""
-
-        return Results(
-            filter(
-                lambda _: getattr(_, column)
-                == getattr(
-                    min(
-                        self,
-                        key=lambda _: getattr(_, column),
-                    ),
-                    column,
-                ),
-                self,
-            )
+        known = sorted(
+            self.known(column), key=lambda x: getattr(x, column), reverse=reverse
         )
-
-    def between(
-        self,
-        column: str,
-        between: List,
-    ):
-
-        """"""
-
-        return Results(
-            [
-                result
-                for result in self
-                if (getattr(result, column) >= between[0])
-                and (getattr(result, column) <= between[1])
-            ]
-        )
-
-    def orderby(
-        self,
-        column: str,
-        reverse: bool = False,
-    ):
-
-        """"""
-
-        return Results(
-            sorted(
-                self,
-                key=lambda _: getattr(_, column),
-                reverse=reverse,
-            )
-        )
+        return Results([*known, *(x for x in self if getattr(x, column) is None)])
 
 
-def search_molecule(
+def matcher(term: str | None, like: bool) -> Callable[[Iterable[str | None]], bool]:
+    """
+    A function that says if any of some strings match a term: all of it, or, with
+    `like`, any part of it. Case, subscripts and superscripts don't matter.
+    """
+
+    if term is None:
+        return lambda _: True
+    want = chimie.plain(term).casefold().strip()
+
+    def matches(texts: Iterable[str | None]) -> bool:
+        have = (chimie.plain(text).casefold() for text in texts if text)
+        return any(want in text if like else want == text for text in have)
+
+    return matches
+
+
+def choose(kind: type[Environment] | type[Status], value: str | None) -> str | None:
+    """
+    Check that a value is one of the choices there are. "any" means None.
+    """
+
+    if value is None or value == "any":
+        return None
+    try:
+        return kind(value.casefold())
+    except ValueError:
+        choices = ", ".join([*kind, "any"])
+        raise SpacetarError(
+            f"NO {kind.__name__.upper()} CALLED {value!r}: TRY {choices}. ABORT."
+        ) from None
+
+
+def sameatoms(one: str, other: str) -> bool:
+    """
+    Do two formulas have the same atoms and charge, however they are written?
+    """
+
+    try:
+        return chimie.composition(one) == chimie.composition(other) and chimie.charge(
+            one
+        ) == chimie.charge(other)
+    except ParseError:
+        return False
+
+
+def authored(reference: Reference, matches: Callable) -> bool:
+    """
+    Did someone who matches write this paper? Without a list of authors, go by the
+    citation, which names the first.
+    """
+
+    if not reference.authors:
+        return matches([reference.citation, reference.citation.split(" ")[0]])
+    names = [a.name for a in reference.authors]
+    return matches([*names, *(name.split(",")[0] for name in names)])
+
+
+def molecules(
+    name: str | None = None,
+    formula: str | None = None,
+    *,
     like: bool = False,
-    name: Optional[str] = None,
-    formula: Optional[str] = None,
-    year: Optional[List[int]] = None,
-    source: Optional[str] = None,
-    telescope: Optional[str] = None,
-    wavelength: Optional[str] = None,
-    neutral: Optional[bool] = None,
-    cation: Optional[bool] = None,
-    anion: Optional[bool] = None,
-    radical: Optional[bool] = None,
-    cyclic: Optional[bool] = None,
-    fullerene: Optional[bool] = None,
-    pah: Optional[bool] = None,
-    ice: Optional[bool] = None,
-    ppd: Optional[bool] = None,
-    exgal: Optional[bool] = None,
-    exo: Optional[bool] = None,
-) -> List:
+    year: Range = None,
+    environment: str | None = None,
+    status: str | None = "confirmed",
+    source: str | None = None,
+    telescope: str | None = None,
+    wavelength: str | None = None,
+    author: str | None = None,
+    natoms: Range = None,
+    mass: Range = None,
+    neutral: bool | None = None,
+    cation: bool | None = None,
+    anion: bool | None = None,
+    radical: bool | None = None,
+    cyclic: bool | None = None,
+    fullerene: bool | None = None,
+    pah: bool | None = None,
+) -> Results[Molecule]:
+    """
+    Search for molecules. Only what you ask for is checked.
 
-    """"""
+    `environment`, `status`, `source`, `telescope`, `wavelength` and `author` are about
+    detections: a molecule is found if one of its detections fits all of them. Only
+    confirmed detections count, unless `status` is "tentative", "disputed" or "any".
+    With `like`, text can match partially.
+    """
 
-    results = Results.from_query(
-        (
-            (
-                select(Molecule)
-                .where(Molecule.name.like(lk(name, like)))
-                .where(Molecule.formula.like(lk(formula, like)))
-                .where(
-                    and_(
-                        Molecule.year >= rn(year)[0],
-                        Molecule.year <= rn(year)[1],
-                    )
-                )
-                .where(Molecule.sources.any(Source.name.like(lk(source, like))))
-                .where(
-                    Molecule.telescopes.any(
-                        or_(
-                            Telescope.name.like(lk(telescope, like)),
-                            Telescope.nick.like(lk(telescope, like)),
-                        )
-                    )
-                )
-                .where(
-                    Molecule.wavelengths.any(Wavelength.name.like(lk(wavelength, like)))
-                )
-                .where(
-                    and_(
-                        *[
-                            getattr(Molecule, _) == __
-                            for _, __ in [
-                                ("cyclic", cyclic),
-                                ("fullerene", fullerene),
-                                ("pah", pah),
-                                ("ice", ice),
-                                ("ppd", ppd),
-                                ("exgal", exgal),
-                                ("exo", exo),
-                            ]
-                            if __ is not None
-                        ]
-                    )
-                )
+    where, sure = choose(Environment, environment), choose(Status, status)
+    isname, isformula = matcher(name, like), matcher(formula, like)
+    pool = [m for m in library().molecules if isname([m.name])]
+    if formula is not None:
+        written = [m for m in pool if isformula([m.formula, m.label])]
+        # C2H5OH and CH3CH2OH are the same thing, so failing that, count atoms.
+        pool = written or [m for m in pool if sameatoms(m.formula, formula)]
+    issource, isauthor = matcher(source, like), matcher(author, like)
+    istelescope, isband = matcher(telescope, like), matcher(wavelength, False)
+
+    def fits(d: Detection) -> bool:
+        """
+        Does a detection fit everything that was asked about detections?
+        """
+
+        return (
+            (source is None or issource(s.name for s in d.sources))
+            and (
+                telescope is None
+                or istelescope(n for t in d.telescopes for n in (t.name, t.nick))
             )
+            and (wavelength is None or isband(w.name for w in d.wavelengths))
+            and (author is None or any(authored(r, isauthor) for r in d.references))
         )
-    )
 
-    for _, __ in [
-        ("neutral", neutral),
-        ("cation", cation),
-        ("anion", anion),
-        ("radical", radical),
-    ]:
-        if __ is not None:
-            results = results.search(column=_, term=__)
+    found = Results(m for m in pool if any(fits(d) for d in m.within(where, sure)))
+    for column, value in {
+        "neutral": neutral,
+        "cation": cation,
+        "anion": anion,
+        "radical": radical,
+        "cyclic": cyclic,
+        "fullerene": fullerene,
+        "pah": pah,
+    }.items():
+        if value is not None:
+            found = found.search(column, value)
+    for column, limits in {"year": year, "natoms": natoms, "mass": mass}.items():
+        found = found.between(column, limits)
+    return found.orderby("year")
 
-    return results.orderby("year")
 
-
-def search_source(
+def sources(
+    name: str | None = None,
+    *,
     like: bool = False,
-    name: Optional[str] = None,
-    kind: Optional[str] = None,
-    detects: Optional[List[int]] = None,
-) -> List:
+    kind: str | None = None,
+    environment: str | None = None,
+    detects: Range = None,
+) -> Results[Source]:
+    """
+    Search for sources, the places molecules are found in. Those with the most
+    molecules come first.
+    """
 
-    """"""
-
-    return (
-        Results.from_query(
-            select(Source)
-            .where(Source.name.like(lk(name, like)))
-            .where(Source.kind.like(lk(kind, like)))
-        )
-        .between("detects", between=rn(detects))
-        .orderby("detects", reverse=True)
+    where = choose(Environment, environment)
+    isname, iskind = matcher(name, like), matcher(kind, like)
+    found = Results(
+        s
+        for s in library().sources
+        if isname([s.name])
+        and iskind([s.kind])
+        and (where is None or s.environment == where)
     )
+    return found.between("detects", detects).orderby("detects", reverse=True)
 
 
-def search_telescope(
+def telescopes(
+    name: str | None = None,
+    *,
     like: bool = False,
-    name: Optional[str] = None,
-    kind: Optional[str] = None,
-    wavelength: Optional[str] = None,
-    diameter: Optional[List[int]] = None,
-    built: Optional[List[int]] = None,
-    decommissioned: Optional[List[int]] = None,
-    detects: Optional[List[int]] = None,
-) -> List:
+    kind: str | None = None,
+    wavelength: str | None = None,
+    diameter: Range = None,
+    built: Range = None,
+    decommissioned: Range = None,
+    detects: Range = None,
+) -> Results[Telescope]:
+    """
+    Search for telescopes. Those that detected the most molecules come first.
+    """
 
-    """"""
+    isname, iskind = matcher(name, like), matcher(kind, like)
+    isband = matcher(wavelength, False)
+    found = Results(
+        t
+        for t in library().telescopes
+        if isname([t.name, t.nick])
+        and iskind([t.kind])
+        and isband(w.name for w in t.wavelengths)
+    )
+    for column, limits in {
+        "diameter": diameter,
+        "built": built,
+        "decommissioned": decommissioned,
+        "detects": detects,
+    }.items():
+        found = found.between(column, limits)
+    return found.orderby("detects", reverse=True)
 
-    query = (
-        select(Telescope)
-        .where(
-            or_(
-                Telescope.name.like(lk(name, like)),
-                Telescope.nick.like(lk(name, like)),
-            )
+
+def references(
+    title: str | None = None,
+    *,
+    like: bool = False,
+    author: str | None = None,
+    year: Range = None,
+    bibcode: str | None = None,
+    molecule: str | None = None,
+) -> Results[Reference]:
+    """
+    Search for papers, oldest first. `title` also matches the citation, and `molecule`
+    is a name or a formula.
+    """
+
+    istitle, isauthor = matcher(title, like), matcher(author, like)
+    isbibcode, ismolecule = matcher(bibcode, like), matcher(molecule, like)
+    found = Results(
+        r
+        for r in library().references
+        if istitle([r.title, r.citation])
+        and (author is None or authored(r, isauthor))
+        and isbibcode([r.bibcode])
+        and (
+            molecule is None
+            or ismolecule(x for m in r.molecules for x in (m.name, m.formula, m.label))
         )
-        .where(Telescope.kind.like(lk(kind, like)))
-        .where(Telescope.wavelengths.any(Wavelength.name.like(lk(wavelength, like))))
     )
+    return found.between("year", year).orderby("year")
 
-    for name, term in [
-        ("diameter", diameter),
-        ("built", built),
-        ("decommissioned", decommissioned),
-    ]:
-        if (term is not None) and (len(term) != 0):
-            query = query.where(
-                and_(
-                    getattr(Telescope, name) >= rn(term)[0],
-                    getattr(Telescope, name) <= rn(term)[1],
-                    getattr(Telescope, name).is_not(None),
-                )
-            )
 
-    return (
-        Results.from_query(query)
-        .between("detects", between=rn(detects))
-        .orderby("detects", reverse=True)
-    )
+__all__ = ["Results", "molecules", "references", "sources", "telescopes"]

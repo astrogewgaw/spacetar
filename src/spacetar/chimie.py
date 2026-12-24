@@ -1,11 +1,15 @@
+"""
+Just enough chemistry: parsing formulas, and what follows from them.
+"""
+
 import re
-import typing as typ
-import pyparsing as pyp  # type: ignore
+from functools import lru_cache
 
-from textwrap import dedent
-from collections import defaultdict
+import pyparsing as pyp
 
+from spacetar.errors import ParseError
 
+# The elements, in order of atomic number.
 symbols = (
     "H",
     "He",
@@ -127,349 +131,292 @@ symbols = (
     "Uuo",
 )
 
+# Standard atomic weights (in a.m.u.), in the same order.
+masses = (
+    1.008,
+    4.002602,
+    6.94,
+    9.0121831,
+    10.81,
+    12.011,
+    14.007,
+    15.999,
+    18.998403163,
+    20.1797,
+    22.98976928,
+    24.305,
+    26.9815385,
+    28.085,
+    30.973761998,
+    32.06,
+    35.45,
+    39.948,
+    39.0983,
+    40.078,
+    44.955908,
+    47.867,
+    50.9415,
+    51.9961,
+    54.938044,
+    55.845,
+    58.933194,
+    58.6934,
+    63.546,
+    65.38,
+    69.723,
+    72.630,
+    74.921595,
+    78.971,
+    79.904,
+    83.798,
+    85.4678,
+    87.62,
+    88.90584,
+    91.224,
+    92.90637,
+    95.95,
+    98,
+    101.07,
+    102.90550,
+    106.42,
+    107.8682,
+    112.414,
+    114.818,
+    118.710,
+    121.760,
+    127.60,
+    126.90447,
+    131.293,
+    132.90545196,
+    137.327,
+    138.90547,
+    140.116,
+    140.90766,
+    144.242,
+    145,
+    150.36,
+    151.964,
+    157.25,
+    158.92535,
+    162.500,
+    164.93033,
+    167.259,
+    168.93422,
+    173.045,
+    174.9668,
+    178.49,
+    180.94788,
+    183.84,
+    186.207,
+    190.23,
+    192.217,
+    195.084,
+    196.966569,
+    200.592,
+    204.38,
+    207.2,
+    208.98040,
+    209,
+    210,
+    222,
+    223,
+    226,
+    227,
+    232.0377,
+    231.03588,
+    238.02891,
+    237,
+    244,
+    243,
+    247,
+    247,
+    251,
+    252,
+    257,
+    258,
+    259,
+    266,
+    267,
+    268,
+    269,
+    270,
+    269,
+    278,
+    281,
+    282,
+    285,
+    286,
+    289,
+    289,
+    293,
+    294,
+    294,
+)
 
-masses = [
-    (symbol, mass)
-    for symbol, mass in zip(
-        symbols,
-        [
-            1.008,
-            4.002602,
-            6.94,
-            9.0121831,
-            10.81,
-            12.011,
-            14.007,
-            15.999,
-            18.998403163,
-            20.1797,
-            22.98976928,
-            24.305,
-            26.9815385,
-            28.085,
-            30.973761998,
-            32.06,
-            35.45,
-            39.948,
-            39.0983,
-            40.078,
-            44.955908,
-            47.867,
-            50.9415,
-            51.9961,
-            54.938044,
-            55.845,
-            58.933194,
-            58.6934,
-            63.546,
-            65.38,
-            69.723,
-            72.630,
-            74.921595,
-            78.971,
-            79.904,
-            83.798,
-            85.4678,
-            87.62,
-            88.90584,
-            91.224,
-            92.90637,
-            95.95,
-            98,
-            101.07,
-            102.90550,
-            106.42,
-            107.8682,
-            112.414,
-            114.818,
-            118.710,
-            121.760,
-            127.60,
-            126.90447,
-            131.293,
-            132.90545196,
-            137.327,
-            138.90547,
-            140.116,
-            140.90766,
-            144.242,
-            145,
-            150.36,
-            151.964,
-            157.25,
-            158.92535,
-            162.500,
-            164.93033,
-            167.259,
-            168.93422,
-            173.045,
-            174.9668,
-            178.49,
-            180.94788,
-            183.84,
-            186.207,
-            190.23,
-            192.217,
-            195.084,
-            196.966569,
-            200.592,
-            204.38,
-            207.2,
-            208.98040,
-            209,
-            210,
-            222,
-            223,
-            226,
-            227,
-            232.0377,
-            231.03588,
-            238.02891,
-            237,
-            244,
-            243,
-            247,
-            247,
-            251,
-            252,
-            257,
-            258,
-            259,
-            266,
-            267,
-            268,
-            269,
-            270,
-            269,
-            278,
-            281,
-            282,
-            285,
-            286,
-            289,
-            289,
-            293,
-            294,
-            294,
-        ],
-    )
-]
+ELECTRONMASS = 5.489e-4
 
-SUBS = {
-    "0": "₀",
-    "1": "₁",
-    "2": "₂",
-    "3": "₃",
-    "4": "₄",
-    "5": "₅",
-    "6": "₆",
-    "7": "₇",
-    "8": "₈",
-    "9": "₉",
-}
+# Looked up by symbol. Deuterium is written as an element of its own.
+NUMBERS = {symbol: i + 1 for i, symbol in enumerate(symbols)} | {"D": 1}
+WEIGHTS = dict(zip(symbols, masses, strict=True)) | {"D": 2.014}
 
-SUPS = {
-    "+": "⁺",
-    "-": "⁻",
-    "0": "⁰",
-    "1": "¹",
-    "2": "²",
-    "3": "³",
-    "4": "⁴",
-    "5": "⁵",
-    "6": "⁶",
-    "7": "⁷",
-    "8": "⁸",
-    "9": "⁹",
-}
+SUBS = str.maketrans("0123456789", "₀₁₂₃₄₅₆₇₈₉")
+SUPS = str.maketrans("+-0123456789", "⁺⁻⁰¹²³⁴⁵⁶⁷⁸⁹")
+PLAIN = str.maketrans("₀₁₂₃₄₅₆₇₈₉⁺⁻⁰¹²³⁴⁵⁶⁷⁸⁹", "0123456789+-0123456789")
 
+# Prefixes that tell isomers apart: cyclic, linear, iso, normal, and so on.
+PREFIXES = re.compile(r"^((?:c|l|i|n|t|s|E|Z|cis|trans|aGg'|syn|anti|gauche)-)+")
 
-class ParseError(Exception):
-
-    """"""
-
-    pass
+ELEMENT = r"""
+    A[cglmrstu]|
+    B[aehikr]?|
+    C[adeflmorsu]?|
+    D[bsy]?|
+    E[rsu]|
+    F[emr]?|
+    G[ade]|
+    H[efgos]?|
+    I[nr]?|
+    Kr?|
+    L[airu]|
+    M[dgnot]|
+    N[abdeiop]?|
+    Os?|
+    P[abdmortu]?|
+    R[abefghnu]|
+    S[bcegimnr]?|
+    T[abcehilm]|
+    Uu[bhopqst]|U|V|W|Xe|Yb?|Z[nr]
+"""
 
 
-def _formula_parser():
+@lru_cache(maxsize=1)
+def parser() -> pyp.ParserElement:
+    """
+    The grammar for a formula without its prefix or charge, e.g. (CH3)2CO.
+    """
 
-    """"""
-
-    lpar = pyp.Suppress("(")
-    rpar = pyp.Suppress(")")
-
-    integer = pyp.Word(pyp.nums)
-    integer.setParseAction(lambda token: int(token[0]))
-
-    element = pyp.Regex(
-        r"""
-        A[cglmrstu]|
-        B[aehikr]?|
-        C[adeflmorsu]?|
-        D[bsy]|
-        E[rsu]|
-        F[emr]?|
-        G[ade]|
-        H[efgos]?|
-        I[nr]?|
-        Kr?|
-        L[airu]|
-        M[dgnot]|
-        N[abdeiop]?|
-        Os?|
-        P[abdmortu]?|
-        R[abefghnu]|
-        S[bcegimnr]?|
-        T[abcehilm]|
-        Uu[bhopqst]|U|V|W|Xe|Yb?|Z[nr]
-        """,
-        flags=re.VERBOSE,
-    )
-
+    lpar, rpar = pyp.Suppress("("), pyp.Suppress(")")
+    integer = pyp.Word(pyp.nums).set_parse_action(lambda t: int(str(t[0])))
+    element = pyp.Regex(ELEMENT, flags=re.VERBOSE)
     formula = pyp.Forward()
-
-    term = pyp.Group(
-        (element | pyp.Group(lpar + formula + rpar)("sub"))
-        + pyp.Optional(
-            integer,
-            default=1,
-        )("mult")
-    )
-
-    formula << pyp.OneOrMore(term)
-
-    def multiply(tokens: typ.List[pyp.Token]):
-
-        """"""
-
-        token = tokens[0]
-        if token.sub:
-            mult = token.mult
-            for term in token.sub:
-                term[1] *= mult
-            return token.sub
-
-    term.setParseAction(multiply)
-
-    def summation(tokens: typ.List[pyp.Token]):
-
-        """"""
-
-        elements = [_[0] for _ in tokens]
-        dupes = len(elements) > len(set(elements))
-
-        if dupes:
-            counter: typ.MutableMapping = defaultdict(int)
-            for token in tokens:
-                counter[token[0]] += token[1]
-            return pyp.ParseResults(
-                [
-                    pyp.ParseResults(
-                        [
-                            key,
-                            val,
-                        ]
-                    )
-                    for key, val in counter.items()
-                ]
-            )
-
-    formula.setParseAction(summation)
-
+    unit = element | pyp.Group(lpar + formula + rpar)
+    formula <<= pyp.OneOrMore(pyp.Group(unit + pyp.Optional(integer, default=1)))
     return formula
 
 
-def _partition_formula(formula: str) -> typ.List:
+def partition(formula: str) -> tuple[str, str, str]:
+    """
+    Split a formula into its prefix, its atoms and its charge: "c-C3H2+" gives
+    ("c-", "C3H2", "+").
+    """
 
-    """"""
-
-    for prefix in ["c-", "l-", "i-", "n-"]:
-        if formula.find(prefix) != -1:
-            formula = formula.replace(prefix, "").strip()
-            prefix_str = prefix
-            break
-        else:
-            prefix_str = ""
-
-    for token in "+-":
-        if token in formula:
-            if formula.count(token) > 1:
-                raise ParseError(
-                    dedent(
-                        f"""
-                        Cannot have two {token} in the same formula.
-                        Exiting...
-                        """
-                    )
-                    .replace("\n", " ")
-                    .strip()
-                )
-            stoich_str, charge_str = formula.split(token)
-            charge_str = token + charge_str
-            return [prefix_str, stoich_str, charge_str]
-    else:
-        return [prefix_str, formula, ""]
+    formula = formula.translate(PLAIN).strip()
+    match = PREFIXES.match(formula)
+    prefix = match.group(0) if match else ""
+    match = re.fullmatch(r"([^+-]+)([+-]\d*)?", formula[len(prefix) :])
+    if match is None:
+        raise ParseError(f"CANNOT PARSE THE FORMULA {formula!r}. ABORT.")
+    return prefix, match.group(1), match.group(2) or ""
 
 
-def composition(formula: str) -> typ.Dict:
+def count(tokens, times: int = 1) -> dict[str, int]:
+    """
+    Count the atoms in parsed tokens, multiplying out any brackets.
+    """
 
-    """"""
-
-    composed: typ.Dict = {}
-
-    _, stoich_str, charge_str = _partition_formula(formula)
-
-    stoich = {
-        symbols.index(index) + 1: amount
-        for (
-            index,
-            amount,
-        ) in _formula_parser().parseString(stoich_str)
-    }
-
-    for element, amount in stoich.items():
-        if element not in composed:
-            composed[element] = amount
-        else:
-            composed[element] += amount
-
-    if charge_str != "":
-        matches = re.search(r"([+-])((?:\d+)?)", charge_str)
-        if matches:
-            sign, charge = matches.groups()
-            composed[0] = int(
-                "".join(
-                    [
-                        sign,
-                        (charge if charge != "" else "1"),
-                    ]
-                )
-            )
-        else:
-            composed[0] = 0
-    return composed
+    atoms: dict[str, int] = {}
+    for unit, number in tokens:
+        inner = {unit: 1} if isinstance(unit, str) else count(unit)
+        for symbol, n in inner.items():
+            atoms[symbol] = atoms.get(symbol, 0) + n * number * times
+    return atoms
 
 
-def molecular_mass(composed: typ.Dict) -> float:
+@lru_cache(maxsize=4096)
+def parse(formula: str) -> tuple[tuple[tuple[str, int], ...], int]:
+    """
+    The atoms and the charge of a formula. Cached, since it is asked for often.
+    """
 
-    """"""
-
-    mass = 0.0
-    for key, value in composed.items():
-        if key == 0:
-            mass -= value * 5.489e-4
-        else:
-            mass += value * masses[key - 1][-1]
-    return mass
+    _, stoich, charge = partition(formula)
+    try:
+        atoms = count(parser().parse_string(stoich, parse_all=True))
+    except pyp.ParseException as err:
+        raise ParseError(f"CANNOT PARSE THE FORMULA {formula!r}. ABORT.") from err
+    sign = {"": 0, "+": 1, "-": -1}[charge[:1]]
+    return tuple(atoms.items()), sign * int(charge[1:] or 1)
 
 
-def formula_to_unicode(formula: str) -> str:
+def composition(formula: str) -> dict[str, int]:
+    """
+    How many atoms of each element a formula has: "C2H5OH" gives
+    {"C": 2, "H": 6, "O": 1}.
+    """
 
-    """"""
+    return dict(parse(formula)[0])
 
-    prefix_str, stoich_str, charge_str = _partition_formula(formula)
-    for key, val in SUBS.items():
-        stoich_str = stoich_str.replace(key, val)
-    for key, val in SUPS.items():
-        charge_str = charge_str.replace(key, val)
-    return "".join([prefix_str, stoich_str, charge_str])
+
+def charge(formula: str) -> int:
+    """
+    The charge of a formula: 1 for "HCO+", -1 for "C6H-".
+    """
+
+    return parse(formula)[1]
+
+
+def mass(formula: str) -> float:
+    """
+    The molecular mass of a formula, in a.m.u., less any missing electrons.
+    """
+
+    atoms, q = parse(formula)
+    total = sum(WEIGHTS[symbol] * n for symbol, n in atoms)
+    return total - q * ELECTRONMASS
+
+
+def electrons(formula: str) -> int:
+    """
+    How many electrons a formula has.
+    """
+
+    atoms, q = parse(formula)
+    return sum(NUMBERS[symbol] * n for symbol, n in atoms) - q
+
+
+def pretty(formula: str) -> str:
+    """
+    A formula with proper subscripts and superscripts: "HCO+" gives "HCO⁺".
+    Anything that isn't a formula is returned as it is.
+    """
+
+    try:
+        prefix, stoich, q = partition(formula)
+    except ParseError:
+        return formula
+    # Leading digits are mass numbers: 13CO is ¹³CO, not ₁₃CO.
+    stoich = re.sub(
+        r"(^|[^A-Za-z0-9)])(\d+)(?=[A-Z])",
+        lambda m: m.group(1) + m.group(2).translate(SUPS),
+        stoich,
+    )
+    return prefix + stoich.translate(SUBS) + q.translate(SUPS)
+
+
+def plain(text: str) -> str:
+    """
+    Undo `pretty`, so that C₂H₅OH and C2H5OH are the same thing to a search.
+    """
+
+    return text.translate(PLAIN)
+
+
+__all__ = [
+    "charge",
+    "composition",
+    "electrons",
+    "mass",
+    "masses",
+    "plain",
+    "pretty",
+    "symbols",
+]

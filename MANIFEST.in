@@ -1,3 +1,6 @@
 graft src
+graft tests
+graft tools
 include *.md
 include LICENSE
+global-exclude *.py[cod]
