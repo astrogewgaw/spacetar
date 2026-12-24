@@ -1,0 +1,154 @@
+{
+  "molecules": {
+    "iC4H8": {
+      "formula": "C4H8",
+      "label": "i-C4H8",
+      "name": "isobutene"
+    },
+    "l-H2C5": {
+      "name": "pentatetraenylidene"
+    },
+    "C3HCCH": {
+      "name": "ethynyl cyclopropenylidene"
+    },
+    "HNCHCN": {
+      "name": "C-cyanomethanimine"
+    },
+    "CaS": {
+      "name": "calcium sulfide"
+    },
+    "KS": {
+      "name": "potassium sulfide"
+    },
+    "KSH": {
+      "name": "potassium hydrosulfide"
+    },
+    "H3+": {
+      "name": "trihydrogen cation"
+    },
+    "HC7NH+": {
+      "name": "protonated cyanotriacetylene"
+    },
+    "LiH": {
+      "name": "lithium hydride"
+    },
+    "FeO": {
+      "name": "iron monoxide"
+    },
+    "CO(CH2OH)2": {
+      "name": "dihydroxyacetone"
+    },
+    "S2": {
+      "name": "disulfur"
+    },
+    "NCN": {
+      "name": "cyanonitrene"
+    },
+    "CH2+": {
+      "name": "methylene cation"
+    },
+    "NH2+": {
+      "name": "amidogen cation"
+    },
+    "NH3+": {
+      "name": "ammonia cation"
+    },
+    "C2H2+": {
+      "name": "acetylene cation"
+    },
+    "C2H4+": {
+      "name": "ethylene cation"
+    },
+    "C2H5+": {
+      "name": "ethyl cation"
+    },
+    "CH3OH+": {
+      "name": "methanol cation"
+    },
+    "CH3OH2+": {
+      "name": "protonated methanol"
+    },
+    "C3H6O2": {
+      "label": "CH3CHOHCHO",
+      "formula": "CH3CHOHCHO"
+    },
+    "C3H6O2 (methoxyacetaldehyde)": {
+      "label": "CH3OCH2CHO",
+      "formula": "CH3OCH2CHO"
+    },
+    "c-C12H7CN": {
+      "label": "3-C12H7CN",
+      "cyclic": true,
+      "pah": true
+    },
+    "c-C12H7CN (4-cyanoacenaphthylene)": {
+      "label": "4-C12H7CN",
+      "cyclic": true,
+      "pah": true
+    },
+    "C14H10": {
+      "cyclic": true,
+      "pah": true
+    },
+    "C14H10 (phenanthrene)": {
+      "cyclic": true,
+      "pah": true
+    },
+    "C14H10+": {
+      "cyclic": true,
+      "pah": true,
+      "name": "anthracene cation"
+    },
+    "C16H10": {
+      "cyclic": true,
+      "pah": true
+    },
+    "C22H14": {
+      "cyclic": true,
+      "pah": true
+    },
+    "C24H11CN": {
+      "cyclic": true,
+      "pah": true,
+      "name": "cyanocoronene"
+    },
+    "c-C13H10": {
+      "cyclic": true,
+      "pah": true
+    },
+    "C6H5OH": {
+      "cyclic": true
+    },
+    "C7H8": {
+      "cyclic": true
+    },
+    "HNCCC": {
+      "name": "iminopropadienylidene"
+    },
+    "SiC5": {
+      "name": "silicon pentacarbide"
+    },
+    "SiC6": {
+      "name": "silicon hexacarbide"
+    },
+    "l-SiC3": {
+      "name": "linear silicon tricarbide"
+    },
+    "C2H6S": {
+      "notes": "Seen by mass, so either ethanethiol or dimethyl sulfide."
+    },
+    "CO2+2": {
+      "label": "CO2++"
+    }
+  },
+  "sources": {},
+  "citations": {
+    "Saito and Amano 1970 JMS34, 383": "Saito & Amano 1970 JMS 34, 383",
+    "McCarthy et al. JCP 110, 1064": "McCarthy et al. 1999 JCP 110, 1064",
+    "Gottlieb et al. 200 JCP 113, 1910": "Gottlieb et al. 2000 JCP 113, 1910",
+    "Kessler et al. Phys Rev 79, 54": "Kessler et al. 1950 Phys Rev 79, 54",
+    "Avery et al. 1976 ApJ 205 L173": "Avery et al. 1976 ApJ 205, L173",
+    "Kasai & Myers JCP 30, 1096": "Kasai & Myers 1959 JCP 30, 1096",
+    "Lindenmayer et al. 1988 JMS 128 172": "Lindenmayer et al. 1988 JMS 128, 172"
+  }
+}

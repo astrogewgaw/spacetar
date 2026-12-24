@@ -99,7 +99,7 @@ def report(detection: Detection) -> Table:
 
     rows: list[tuple[str, RenderableType]] = []
     if detection.isotopologue:
-        rows.append(("Isotopologue", pretty(detection.isotopologue)))
+        rows.append(("Isotopologue", detection.isotopologue))
     if detection.status != Status.CONFIRMED:
         rows.append(("Status", str(detection.status)))
     for title, value in (

@@ -11,7 +11,7 @@
   "longitude": -79.839722,
   "diameter": 100,
   "built": 2004,
-  "origin": "census2021"
+  "origin": "astromol"
  },
  {
   "name": "IRAM 30-m",
@@ -25,7 +25,7 @@
   "longitude": -3.392719,
   "diameter": 30,
   "built": 1984,
-  "origin": "census2021"
+  "origin": "astromol"
  },
  {
   "name": "Spizter",
@@ -37,7 +37,7 @@
   "diameter": 0.85,
   "built": 2003,
   "decommissioned": 2020,
-  "origin": "census2021"
+  "origin": "astromol"
  },
  {
   "name": "Hubble Space Telescope",
@@ -50,7 +50,7 @@
   ],
   "diameter": 2.4,
   "built": 1990,
-  "origin": "census2021"
+  "origin": "astromol"
  },
  {
   "name": "Atacama Large Millimeter/sub-millimeter Array",
@@ -63,7 +63,7 @@
   "latitude": -23.0193,
   "longitude": -67.7532,
   "built": 2011,
-  "origin": "census2021"
+  "origin": "astromol"
  },
  {
   "name": "Infrared Space Observatory",
@@ -75,7 +75,18 @@
   "diameter": 0.6,
   "built": 1995,
   "decommissioned": 1998,
-  "origin": "census2021"
+  "origin": "astromol"
+ },
+ {
+  "name": "JWST",
+  "nick": "JWST",
+  "kind": "Space",
+  "wavelengths": [
+   "IR"
+  ],
+  "diameter": 6.5,
+  "built": 2021,
+  "origin": "astromol"
  },
  {
   "name": "NRAO 140-ft",
@@ -90,7 +101,7 @@
   "built": 1965,
   "decommissioned": 2008,
   "notes": "Technically started operations again in 2014, but not for PI science.",
-  "origin": "census2021"
+  "origin": "astromol"
  },
  {
   "name": "Algonquin 46-m Telescope",
@@ -106,7 +117,7 @@
   "built": 1966,
   "decommissioned": 1987,
   "notes": "Technically in operation much longer, but seems to have ceased PI science in 1987.",
-  "origin": "census2021"
+  "origin": "astromol"
  },
  {
   "name": "NRAO/ARO 12-m Telescope",
@@ -120,7 +131,7 @@
   "diameter": 12,
   "built": 1984,
   "notes": "Originally the NRAO 36-ft (11 m) telescope until 1984, when the dish was replaced (these are counted as separate facilities).  The observatory was handed over to the ARO in 2000 and renamed.  In 2013, the antenna was replaced with a 12-m ALMA prototype antenna.",
-  "origin": "census2021"
+  "origin": "astromol"
  },
  {
   "name": "NRAO 36-ft Telescope",
@@ -135,7 +146,7 @@
   "built": 1967,
   "decommissioned": 1984,
   "notes": "Became the NRAO/ARO 12-m telescope in 1984.",
-  "origin": "census2021"
+  "origin": "astromol"
  },
  {
   "name": "Nobeyama 45-m Telescope",
@@ -149,7 +160,7 @@
   "longitude": 138.4758,
   "diameter": 45,
   "built": 1982,
-  "origin": "census2021"
+  "origin": "astromol"
  },
  {
   "name": "Effelsberg 100-m Telescope",
@@ -162,7 +173,7 @@
   "longitude": -6.8828,
   "diameter": 100,
   "built": 1972,
-  "origin": "census2021"
+  "origin": "astromol"
  },
  {
   "name": "Haystack 37-m Telescope",
@@ -176,7 +187,7 @@
   "longitude": -71.4882,
   "diameter": 37,
   "built": 1964,
-  "origin": "census2021"
+  "origin": "astromol"
  },
  {
   "name": "Plateu de Bure Interferometer",
@@ -189,7 +200,7 @@
   "longitude": 5.90792,
   "built": 1988,
   "decommissioned": 2016,
-  "origin": "census2021"
+  "origin": "astromol"
  },
  {
   "name": "Berkeley-Illinois-Maryland Array",
@@ -203,7 +214,7 @@
   "built": 1986,
   "decommissioned": 2005,
   "notes": "Became part of CARMA.",
-  "origin": "census2021"
+  "origin": "astromol"
  },
  {
   "name": "Caltech Owens Valley Radio Observatory Millimeter Array",
@@ -217,7 +228,7 @@
   "built": 1984,
   "decommissioned": 2005,
   "notes": "Became part of CARMA.",
-  "origin": "census2021"
+  "origin": "astromol"
  },
  {
   "name": "Yebes RT40-m Telescope",
@@ -230,7 +241,7 @@
   "latitude": 40525208,
   "longitude": -3.088725,
   "built": 2007,
-  "origin": "census2021"
+  "origin": "astromol"
  },
  {
   "name": "Maryland Point Observatory Naval Research Lab 85-foot Telescope",
@@ -245,7 +256,7 @@
   "built": 1965,
   "decommissioned": 1994,
   "notes": "Primarily used for VLBI for much of its later years.",
-  "origin": "census2021"
+  "origin": "astromol"
  },
  {
   "name": "Australia Telescope Compact Array",
@@ -257,7 +268,7 @@
   "latitude": -30.312778,
   "longitude": 149.550278,
   "built": 1988,
-  "origin": "census2021"
+  "origin": "astromol"
  },
  {
   "name": "Parkes 64-m Telescope",
@@ -270,7 +281,7 @@
   "longitude": 148.26292,
   "diameter": 64,
   "built": 1961,
-  "origin": "census2021"
+  "origin": "astromol"
  },
  {
   "name": "ARO 10-m Submillimeter Telescope",
@@ -284,7 +295,7 @@
   "longitude": -109.871391,
   "diameter": 10,
   "built": 1993,
-  "origin": "census2021"
+  "origin": "astromol"
  },
  {
   "name": "Swedish-ESO 15-m Submillimetre Telescope",
@@ -299,7 +310,7 @@
   "diameter": 15,
   "built": 1987,
   "decommissioned": 2003,
-  "origin": "census2021"
+  "origin": "astromol"
  },
  {
   "name": "Goldstone 72-m (DSS-14; \"Mars\")",
@@ -313,7 +324,7 @@
   "diameter": 70,
   "built": 1966,
   "notes": "Originally a 64-m dish; become 70-m in 1988. Conceivably still PI Science Capable?",
-  "origin": "census2021"
+  "origin": "astromol"
  },
  {
   "name": "Tokyo Astronomical Observatory Mitaka 6-m",
@@ -328,7 +339,7 @@
   "built": 1970,
   "decommissioned": 2018,
   "notes": "Moved around quite a bit within Japan until returning (and retiring) in 2018.",
-  "origin": "census2021"
+  "origin": "astromol"
  },
  {
   "name": "McMath-Pierce Solar Telescope",
@@ -343,7 +354,7 @@
   "longitude": -111.595,
   "diameter": 1.6,
   "built": 1962,
-  "origin": "census2021"
+  "origin": "astromol"
  },
  {
   "name": "AT&T Bell Laboratories 7-m Telescope",
@@ -355,7 +366,7 @@
   "diameter": 7,
   "built": 1976,
   "decommissioned": 1992,
-  "origin": "census2021"
+  "origin": "astromol"
  },
  {
   "name": "NASA Infrared Telescope Facility",
@@ -368,7 +379,7 @@
   "longitude": -155.473,
   "diameter": 3,
   "built": 1974,
-  "origin": "census2021"
+  "origin": "astromol"
  },
  {
   "name": "Mayall 4-m Telescope",
@@ -381,7 +392,7 @@
   "longitude": -111.5967,
   "diameter": 4,
   "built": 1973,
-  "origin": "census2021"
+  "origin": "astromol"
  },
  {
   "name": "Onsala 20-m Telescope",
@@ -395,7 +406,7 @@
   "longitude": 11.917778,
   "diameter": 20,
   "built": 1976,
-  "origin": "census2021"
+  "origin": "astromol"
  },
  {
   "name": "Five College Radio Observatory 14-m Telescope",
@@ -409,7 +420,7 @@
   "longitude": -72.344097,
   "built": 1976,
   "decommissioned": 2005,
-  "origin": "census2021"
+  "origin": "astromol"
  },
  {
   "name": "Atacama Pathfinder Experiment",
@@ -423,7 +434,7 @@
   "longitude": -67.7592,
   "diameter": 12,
   "built": 2005,
-  "origin": "census2021"
+  "origin": "astromol"
  },
  {
   "name": "Caltech Submillimeter Observatory",
@@ -438,7 +449,7 @@
   "diameter": 10.4,
   "built": 1986,
   "decommissioned": 2015,
-  "origin": "census2021"
+  "origin": "astromol"
  },
  {
   "name": "University of Texas Millimeter Wave Observatory 4.9-m Telescope",
@@ -451,7 +462,7 @@
   "longitude": -97.7269,
   "built": 1971,
   "decommissioned": 1988,
-  "origin": "census2021"
+  "origin": "astromol"
  },
  {
   "name": "Hat Creek Station 20-ft Telescope",
@@ -466,7 +477,7 @@
   "built": 1965,
   "decommissioned": 1983,
   "notes": "Best build date found was \"mid 1960s\", so 1965 is an estimate.  It appears to have either been subsummed into BIMA or decommissioned when BIMA came online.  The decommissioning date is an estimate.",
-  "origin": "census2021"
+  "origin": "astromol"
  },
  {
   "name": "Submillimeter Array",
@@ -478,7 +489,7 @@
   "latitude": 19.8225,
   "longitude": -155.70694,
   "built": 2003,
-  "origin": "census2021"
+  "origin": "astromol"
  },
  {
   "name": "Herschel Space Telescope",
@@ -490,7 +501,7 @@
   ],
   "built": 2009,
   "decommissioned": 2013,
-  "origin": "census2021"
+  "origin": "astromol"
  },
  {
   "name": "United Kingdom Infrared Telescope",
@@ -503,7 +514,7 @@
   "longitude": -155.70694,
   "diameter": 3.8,
   "built": 1979,
-  "origin": "census2021"
+  "origin": "astromol"
  },
  {
   "name": "Stratospheric Observatory for Infrared Astronomy",
@@ -515,7 +526,7 @@
   ],
   "diameter": 2.5,
   "built": 2010,
-  "origin": "census2021"
+  "origin": "astromol"
  },
  {
   "name": "Odin",
@@ -526,7 +537,7 @@
   ],
   "diameter": 1.1,
   "built": 2001,
-  "origin": "census2021"
+  "origin": "astromol"
  },
  {
   "name": "Far Ultraviolet Spectroscopic Explorer",
@@ -537,7 +548,7 @@
   ],
   "built": 1999,
   "decommissioned": 2007,
-  "origin": "census2021"
+  "origin": "astromol"
  },
  {
   "name": "Kuiper Airborne Observatory",
@@ -549,7 +560,7 @@
   ],
   "built": 1974,
   "decommissioned": 1995,
-  "origin": "census2021"
+  "origin": "astromol"
  },
  {
   "name": "Tillinghast 60 inch",
@@ -562,7 +573,7 @@
   "longitude": -110.878,
   "diameter": 1.5,
   "built": 1969,
-  "origin": "census2021"
+  "origin": "astromol"
  },
  {
   "name": "Aerobee-150 Rocket",
@@ -574,7 +585,7 @@
   "built": 1970,
   "decommissioned": 1970,
   "notes": "They literally put a spectrometer on a rocket and shot it into the sky, then used the same spectrometer to measure H2 in the laboratory.",
-  "origin": "census2021"
+  "origin": "astromol"
  },
  {
   "name": "Lincoln Laboratory Millstone Hill Observatory 84-ft",
@@ -589,7 +600,7 @@
   "built": 1956,
   "decommissioned": 1978,
   "notes": "Originally the Ballistic Missile Early Warning System radar antenna.  Decommissioning date is a best guess based on the installation of larger telescopes to the site at that time.",
-  "origin": "census2021"
+  "origin": "astromol"
  },
  {
   "name": "Mount Wilson 100-in",
@@ -603,7 +614,7 @@
   "built": 1917,
   "decommissioned": 1989,
   "notes": "Now known as the Hooker Telescope.",
-  "origin": "census2021"
+  "origin": "astromol"
  },
  {
   "name": "Infrared Astronomical Satellite",
@@ -615,6 +626,6 @@
   "diameter": 0.6,
   "built": 1983,
   "decommissioned": 1983,
-  "origin": "census2021"
+  "origin": "astromol"
  }
 ]

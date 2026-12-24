@@ -264,7 +264,12 @@ SUPS = str.maketrans("+-0123456789", "⁺⁻⁰¹²³⁴⁵⁶⁷⁸⁹")
 PLAIN = str.maketrans("₀₁₂₃₄₅₆₇₈₉⁺⁻⁰¹²³⁴⁵⁶⁷⁸⁹", "0123456789+-0123456789")
 
 # Prefixes that tell isomers apart: cyclic, linear, iso, normal, and so on.
-PREFIXES = re.compile(r"^((?:c|l|i|n|t|s|E|Z|cis|trans|aGg'|syn|anti|gauche)-)+")
+PREFIXES = re.compile(
+    r"^((?:[clintsomgEZ]|cis|trans|syn|anti|gauche|aGg'|\d(?:,\d)*)-)+"
+)
+
+# Bonds may be written out, as in CH2=CH-CH=NH. They make no difference here.
+BONDS = re.compile(r"[=≡]|-(?=[A-Z(])")
 
 ELEMENT = r"""
     A[cglmrstu]|
@@ -313,7 +318,8 @@ def partition(formula: str) -> tuple[str, str, str]:
     formula = formula.translate(PLAIN).strip()
     match = PREFIXES.match(formula)
     prefix = match.group(0) if match else ""
-    match = re.fullmatch(r"([^+-]+)([+-]\d*)?", formula[len(prefix) :])
+    body = BONDS.sub("", formula[len(prefix) :])
+    match = re.fullmatch(r"([^+-]+)([+-]\d*)?", body)
     if match is None:
         raise ParseError(f"CANNOT PARSE THE FORMULA {formula!r}. ABORT.")
     return prefix, match.group(1), match.group(2) or ""

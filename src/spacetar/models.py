@@ -249,10 +249,13 @@ class Molecule(MoleculeBase, table=True):
     @property
     def year(self) -> int | None:
         """
-        The year the molecule was first detected.
+        The year the molecule was first detected. Comets, which are in the Solar System,
+        only count for molecules that are not found anywhere else.
         """
 
-        years = [d.year for d in (self.within() or self.detections) if d.year]
+        found = self.within() or self.detections
+        beyond = [d for d in found if d.environment != Environment.COMET]
+        years = [d.year for d in (beyond or found) if d.year]
         return min(years, default=None)
 
     @property
