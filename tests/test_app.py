@@ -70,6 +70,8 @@ def test_bibtex(capsys):
 
     out = run(capsys, "references", "--molecule", "ethanol", "--bibtex")
     assert out.startswith("@article{")
+    # Braces around a whole name would make it an organization's.
+    assert "author = {Zuckerman, B. and " in out
 
 
 def test_nothing(capsys):

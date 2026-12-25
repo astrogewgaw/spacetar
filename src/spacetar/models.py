@@ -1,9 +1,8 @@
 """
 The database's tables.
 
-A `Molecule` has one or more `Detection`s. Each `Detection` is in one kind of
-environment, and has the `Source`s, `Telescope`s, `Wavelength`s and `Reference`s
-that belong to it.
+A `Molecule` has one `Detection` or more. Each is in one kind of environment, and has
+the sources, telescopes, wavelengths and references that belong to it.
 
 Each table has a `...Base` class with its plain columns. SQLModel does not validate
 its tables when they are created, so the data is validated through those instead (see
@@ -714,7 +713,7 @@ class Reference(ReferenceBase, table=True):
 
         key = self.bibcode or re.sub(r"\W+", "", self.citation)
         fields = {
-            "author": " and ".join(f"{{{a.name}}}" for a in self.authors),
+            "author": " and ".join(a.name for a in self.authors),
             "title": f"{{{self.title}}}" if self.title else None,
             "journal": self.journal,
             "volume": self.volume,
@@ -724,6 +723,8 @@ class Reference(ReferenceBase, table=True):
             "url": self.url,
             "note": None if self.title else self.citation,
         }
+        for k in ("author", "title", "journal", "note"):
+            fields[k] = re.sub(r"([&%#_$])", r"\\\1", fields[k] or "")
         lines = [f"  {k} = {{{v}}}," for k, v in fields.items() if v]
         return "\n".join([f"@article{{{key},", *lines, "}"])
 

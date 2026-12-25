@@ -1,23 +1,34 @@
-import os
-import sys
+"""
+Sphinx configuration for spacetar's documentation.
+"""
 
-sys.path.insert(0, os.path.abspath("../../src/spacetar"))
+from datetime import date
 
 project = "spacetar"
-copyright = "2021, Ujjwal Panda"
 author = "Ujjwal Panda"
+copyright = f"2021-{date.today().year}, Ujjwal Panda"
+html_theme = "furo"
+html_title = "spacetar"
+html_baseurl = "https://astrogewgaw.github.io/spacetar/"
 
-extensions = extensions = [
-    "nbsphinx",
+extensions = [
     "myst_parser",
     "sphinx_sitemap",
     "sphinx_copybutton",
     "sphinx.ext.autodoc",
+    "sphinx.ext.githubpages",
     "sphinx.ext.viewcode",
     "sphinx.ext.napoleon",
     "sphinx_autodoc_typehints",
     "sphinx.ext.autosectionlabel",
 ]
 
-html_theme = "sphinx_rtd_theme"
-html_baseurl = "https://spacetar.readthedocs.io"
+myst_enable_extensions = ["colon_fence", "deflist"]
+autosectionlabel_prefix_document = True
+autodoc_member_order = "bysource"
+autodoc_default_options = {"members": True, "show-inheritance": True}
+sitemap_url_scheme = "{link}"
+exclude_patterns = ["build"]
+
+# These are about imports inside SQLAlchemy, not about anything here.
+suppress_warnings = ["sphinx_autodoc_typehints.guarded_import"]

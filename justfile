@@ -62,3 +62,7 @@ default:
 # Build the docs into docs/build; warnings are errors.
 @docs:
     sphinx-build -W --keep-going -b html docs/source docs/build
+
+# Record the preview GIF, with vhs.
+@gif:
+    vhs spacetar.tape

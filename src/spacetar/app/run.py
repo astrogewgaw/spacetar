@@ -23,11 +23,16 @@ app = App(name="spacetar", help="Space molecules in your terminal!", version=ver
 app["--help"].group = "Admin"
 app["--version"].group = "Admin"
 
-app.command("spacetar.app.commands.molecules:molecules")
-app.command("spacetar.app.commands.sources:sources")
-app.command("spacetar.app.commands.telescopes:telescopes")
-app.command("spacetar.app.commands.references:references")
-app.command("spacetar.app.commands.themes:themes")
+app.command("spacetar.app.commands.molecules:molecules", help="Search for molecules.")
+app.command(
+    "spacetar.app.commands.sources:sources",
+    help="Search for sources, the places molecules are found in.",
+)
+app.command(
+    "spacetar.app.commands.telescopes:telescopes", help="Search for telescopes."
+)
+app.command("spacetar.app.commands.references:references", help="Search for papers.")
+app.command("spacetar.app.commands.themes:themes", help="List the themes there are.")
 
 
 @app.default

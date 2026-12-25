@@ -1,9 +1,23 @@
-# Contributing to *spacetar*
+# Contributing
 
-[black]: https://github.com/psf/black
-[docs]: https://spacetar.readthedocs.io
-[nox]: https://nox.thea.codes/en/stable
-[sphinx]: https://www.sphinx-doc.org/en/master
-[repo]: https://github.com/astrogewgaw/spacetar
-[pytest]: https://docs.pytest.org/en/6.2.x/contents.html
-[discuss]: https://github.com/astrogewgaw/spacetar/discussions
+Found a mistake, or a molecule that is missing? Open an
+[issue](https://github.com/astrogewgaw/spacetar/issues). To work on spacetar itself:
+
+```bash
+git clone https://github.com/astrogewgaw/spacetar.git
+cd spacetar
+pip install -e ".[dev]"
+```
+
+The commands are in the `justfile`, for [just](https://just.systems):
+
+| Command | What it does |
+|---|---|
+| `just test` | Run the tests |
+| `just lint` | Lint, check formatting, types and docstrings |
+| `just db` | Rebuild the database from the JSON files |
+| `just data` | Merge the upstream data again |
+| `just docs` | Build these docs |
+| `just gif` | Record the preview, with [VHS](https://github.com/charmbracelet/vhs) |
+
+Commit messages use [gitmoji](https://gitmoji.dev).
