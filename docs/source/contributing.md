@@ -19,5 +19,6 @@ The commands are in the `justfile`, for [just](https://just.systems):
 | `just data` | Merge the upstream data again |
 | `just docs` | Build these docs |
 | `just gif` | Record the preview, with [VHS](https://github.com/charmbracelet/vhs) |
+| `just shots` | Take the screenshots in the README, also with VHS |
 
 Commit messages use [gitmoji](https://gitmoji.dev).

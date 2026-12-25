@@ -138,4 +138,7 @@ ignore-init-module = false
 ignore-nested-classes = true
 ignore-nested-functions = true
 ignore-property-decorators = false
+badge-format = "svg"
+badge-style = "for-the-badge"
+generate-badge = "images/interrogate_badge.svg"
 exclude = ["docs", "tests", "build", "assets", "src/spacetar/_version.py"]

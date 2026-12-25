@@ -66,3 +66,8 @@ default:
 # Record the preview GIF, with vhs.
 @gif:
     vhs spacetar.tape
+
+# Take the screenshots in the README, with vhs.
+@shots:
+    vhs tables.tape
+    vhs summaries.tape

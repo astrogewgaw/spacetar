@@ -8,6 +8,7 @@
 
 [![CI][ci-badge]][ci]
 [![Docs][docs-badge]][docs]
+[![Doc Coverage][interrogate-badge]][interrogate]
 ![License][license-badge]
 [![Gitmoji][gitmoji-badge]][gitmoji]
 [![Ruff][ruff-badge]][ruff]
@@ -38,6 +39,8 @@ Want to know when the *first molecule* was discovered in space 🥇 ? Or which t
     spacetar molecules --environment ism
     ```
 
+    ![Molecules Table][molecules-table]
+
     (*The entries are arranged by year, so the first row is the first molecule discovered between the stars!* 😁)
 
 * Which telescope has discovered the *most molecules* ?
@@ -45,6 +48,8 @@ Want to know when the *first molecule* was discovered in space 🥇 ? Or which t
     ```bash
     spacetar telescopes
     ```
+
+    ![Telescope Table][telescopes-table]
 
     (*The entries are arranged by the number of molecules detected, so the first row is the winner!* 😁)
 
@@ -54,6 +59,8 @@ Want to know when the *first molecule* was discovered in space 🥇 ? Or which t
     spacetar molecules ethanol
     ```
 
+    ![Ethanol Summary][ethanol]
+
     (*This displays a pretty summary for ethanol. As you can see, **Sgr B2** is the place to be. This cloud has so much ethanol in it that we could use it to supply us with beers for millions of years!* 🍻)
 
     You can also get to know more about **Sgr B2** by typing:
@@ -61,6 +68,8 @@ Want to know when the *first molecule* was discovered in space 🥇 ? Or which t
     ```bash
     spacetar sources "Sgr B2"
     ```
+
+    ![Sgr B2 Summary][Sgr-B2]
 
 Or from Python 🐍:
 
@@ -100,6 +109,12 @@ Excited 😁? Check out the [**docs**][docs] for more info on how to install and
 [discuss]: https://github.com/astrogewgaw/spacetar/discussions
 [ci]: https://github.com/astrogewgaw/spacetar/actions/workflows/ci.yml
 [preview]: https://raw.githubusercontent.com/astrogewgaw/spacetar/gifs/spacetar.gif
+[interrogate]: https://interrogate.readthedocs.io/en/latest
+[Sgr-B2]: https://raw.githubusercontent.com/astrogewgaw/spacetar/main/images/Sgr_B2.png
+[ethanol]: https://raw.githubusercontent.com/astrogewgaw/spacetar/main/images/ethanol.png
+[molecules-table]: https://raw.githubusercontent.com/astrogewgaw/spacetar/main/images/molecules_table.png
+[telescopes-table]: https://raw.githubusercontent.com/astrogewgaw/spacetar/main/images/telescopes_table.png
+[interrogate-badge]: https://raw.githubusercontent.com/astrogewgaw/spacetar/main/images/interrogate_badge.svg
 [ci-badge]: https://img.shields.io/github/actions/workflow/status/astrogewgaw/spacetar/ci.yml?branch=main&style=for-the-badge&label=CI
 [docs-badge]: https://img.shields.io/github/actions/workflow/status/astrogewgaw/spacetar/docs.yml?branch=main&style=for-the-badge&label=docs
 [license-badge]: https://img.shields.io/github/license/astrogewgaw/spacetar?style=for-the-badge
