@@ -43,7 +43,14 @@ dependencies = [
 
 [project.optional-dependencies]
 chem = ["rdkit"]
-test = ["pytest", "pytest-cov", "pytest-asyncio", "beautifulsoup4", "lxml"]
+test = [
+  "spacetar[chem]",
+  "pytest",
+  "pytest-cov",
+  "pytest-asyncio",
+  "beautifulsoup4",
+  "lxml",
+]
 data = ["requests", "beautifulsoup4", "lxml", "bibtexparser<2"]
 docs = [
   "sphinx",

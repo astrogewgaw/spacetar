@@ -139,6 +139,19 @@
     },
     "CO2+2": {
       "label": "CO2++"
+    },
+    "NCCHS": {
+      "label": "NCCHCS",
+      "formula": "NCCHCS"
+    },
+    "HCSCN": {
+      "name": "cyanothioformaldehyde"
+    },
+    "HC3O": {
+      "name": "propynonyl radical"
+    },
+    "HC4NC": {
+      "name": "isocyanodiacetylene"
     }
   },
   "sources": {},

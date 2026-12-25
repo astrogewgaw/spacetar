@@ -18,6 +18,8 @@ from pathlib import Path
 import astrochymist
 import astromol
 import citations
+import pubchem
+import spectra
 from fetch import ASTROCHYMIST, ASTROMOL, fetch
 
 from spacetar import chimie
@@ -298,7 +300,7 @@ class Merge:
         lab = [m.get(k) for k in ("l_refs", "isos_l_refs", "ice_l_refs")]
         self.molecules[m["label"]] = {
             "label": m["label"],
-            "name": m["name"] or m["formula"],
+            "name": (m["name"] or m["formula"]).strip(),
             "formula": m["formula"],
             **{k: m.get(k) for k in ("cyclic", "fullerene", "pah")},
             **{k: number(m.get(f"{k}con")) for k in "ABC"},
@@ -564,6 +566,50 @@ class Merge:
                 "Sources nothing was found in, left out", ", ".join(unused)
             )
 
+    def catalogues(self) -> None:
+        """
+        Link molecules to their entries in CDMS, JPL and HITRAN.
+        """
+
+        placed, unplaced = spectra.match([*self.molecules.values()], ALIASES["spectra"])
+        for label, entries in placed.items():
+            self.molecules[label]["spectra"] = [
+                {"catalog": e.catalog, "tag": e.tag, "name": e.name, "url": e.url}
+                for e in entries
+            ]
+        for entry, options in unplaced:
+            self.report.note(
+                "Catalogue entries that fit more than one molecule, or none exactly",
+                f"{entry.catalog} {entry.tag} ({entry.name}): "
+                + ", ".join(f"{m['label']} ({m['name']})" for m in options),
+            )
+
+    def smiles(self) -> None:
+        """
+        Write structures down as SMILES. Those drawn by hand, in `smiles.json`, go first,
+        and then PubChem's, as long as they have the right atoms.
+        """
+
+        drawn = config("smiles")
+        for label in set(drawn) - set(self.molecules):
+            self.report.note("Structures drawn for molecules that don't exist", label)
+        for label, molecule in self.molecules.items():
+            if label in drawn:
+                molecule |= {"smiles": drawn[label], "smilesfrom": "by hand"}
+                self.report.note("Structures drawn by hand", f"{label}: {drawn[label]}")
+            elif not molecule.get("smiles"):
+                compound = pubchem.find(molecule)
+                if compound is None:
+                    self.report.note(
+                        "Without a structure", f"{label} ({molecule['name']})"
+                    )
+                    continue
+                molecule |= {
+                    "smiles": compound["SMILES"],
+                    "smilesfrom": "PubChem",
+                    "pubchem": compound["CID"],
+                }
+
     def write(self) -> None:
         """
         Write the JSON files, and the report.
@@ -598,6 +644,8 @@ class Merge:
         self.chymist("comet", "comet")
         self.override()
         self.place()
+        self.catalogues()
+        self.smiles()
         self.write()
 
 

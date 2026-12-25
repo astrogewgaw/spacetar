@@ -2,10 +2,12 @@
 
 import json
 import shutil
+from collections import Counter
 
 import pytest
 from sqlmodel import Session, select
 
+from spacetar.chimie import composition
 from spacetar.database import DATA, DATABASE, FILES, build, engine, library, read
 from spacetar.display import full
 from spacetar.errors import DataError
@@ -127,3 +129,40 @@ def test_sql():
         session.add(Molecule(label="x", name="x", formula="X"))
         with pytest.raises(Exception, match="readonly"):
             session.commit()
+
+
+def test_smiles():
+    """
+    Every SMILES can be read, and has the atoms, the charge and the parity of electrons
+    that its molecule's formula does.
+    """
+
+    chem = pytest.importorskip("rdkit.Chem")
+    drawn = [m for m in library().molecules if m.smiles]
+    assert len(drawn) > 350
+    for m in drawn:
+        mol = chem.MolFromSmiles(m.smiles)
+        assert mol is not None, m.label
+        atoms = Counter()
+        for atom in chem.AddHs(mol).GetAtoms():
+            heavy = atom.GetSymbol() == "H" and atom.GetIsotope() == 2
+            atoms["D" if heavy else atom.GetSymbol()] += 1
+        assert dict(atoms) == dict(composition(m.formula)), m.label
+        assert chem.GetFormalCharge(mol) == m.charge, m.label
+        unpaired = sum(a.GetNumRadicalElectrons() for a in mol.GetAtoms())
+        metals = {"Ti", "V", "Cr", "Fe"}  # RDKit doesn't count electrons for these.
+        if not metals & set(atoms):
+            assert unpaired % 2 == m.radical, m.label
+
+
+def test_spectra():
+    """
+    Links to catalogues are unique, and go where they should.
+    """
+
+    entries = [s for m in library().molecules for s in m.spectra]
+    assert {s.catalog for s in entries} == {"CDMS", "JPL", "HITRAN"}
+    assert len({(s.catalog, s.tag) for s in entries}) == len(entries)
+    assert all(s.url.startswith("https://") for s in entries)
+    methanol = next(m for m in library().molecules if m.formula == "CH3OH")
+    assert ("CDMS", "032504") in {(s.catalog, s.tag) for s in methanol.spectra}
