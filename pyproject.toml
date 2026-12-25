@@ -49,9 +49,8 @@ test = [
   "pytest-cov",
   "pytest-asyncio",
   "beautifulsoup4",
-  "lxml",
 ]
-data = ["requests", "beautifulsoup4", "lxml", "bibtexparser<2"]
+data = ["requests", "beautifulsoup4", "bibtexparser<2"]
 docs = [
   "sphinx",
   "furo",
@@ -127,7 +126,6 @@ verbose = 0
 color = true
 quiet = false
 fail-under = 85
-badge-format = "svg"
 whitelist-regex = []
 ignore-magic = true
 ignore-module = false
@@ -138,8 +136,6 @@ ignore-semiprivate = true
 omit-covered-files = false
 ignore-init-module = false
 ignore-nested-classes = true
-badge-style = "for-the-badge"
 ignore-nested-functions = true
 ignore-property-decorators = false
-generate-badge = "assets/interrogate.svg"
 exclude = ["docs", "tests", "build", "assets", "src/spacetar/_version.py"]

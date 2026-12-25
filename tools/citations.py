@@ -119,9 +119,8 @@ def fromchymist(text: str) -> dict | None:
     Take a citation in Astrochymist's style apart, authors and all.
     """
 
-    # Teams aren't people, and one accent is written in a way browsers don't know.
+    # Teams aren't people.
     text = re.sub(r",?\s*(?:&|\band)\s+the \w+ team", "", text)
-    text = text.replace("&AAcute;", "Á")
     match = CHYMIST.match(text)
     if match is None:
         return None

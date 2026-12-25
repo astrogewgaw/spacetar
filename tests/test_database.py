@@ -90,7 +90,7 @@ def test_unknown(copy):
     A link to something that doesn't exist is refused.
     """
 
-    molecules = json.loads((copy / "molecules.json").read_text())
+    molecules = json.loads((copy / "molecules.json").read_text(encoding="utf-8"))
     molecules[0]["detections"][0]["telescopes"] = ["Hubble 2"]
     (copy / "molecules.json").write_text(json.dumps(molecules))
     with pytest.raises(DataError, match="Hubble 2"):
@@ -102,7 +102,7 @@ def test_misspelt(copy):
     So is a field that doesn't exist, and a value that isn't one of the choices.
     """
 
-    good = json.loads((copy / "molecules.json").read_text())
+    good = json.loads((copy / "molecules.json").read_text(encoding="utf-8"))
     (copy / "molecules.json").write_text(json.dumps([good[0] | {"nmae": "x"}]))
     with pytest.raises(DataError, match="nmae"):
         build(copy / "bad.db", copy)

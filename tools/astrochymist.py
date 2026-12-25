@@ -37,12 +37,24 @@ class Row:
     unread: list[str] = field(default_factory=list)
 
 
+# Accents that are misspelt in the pages.
+MISSPELT = {
+    "&uacyte;": "ú",
+    "&Aaacute;": "Á",
+    "&AAcute;": "Á",
+    "&uumllnken": "ünken",
+}
+
+
 def text(markup: str) -> str:
     """
     The text of a piece of HTML, on one line.
     """
 
-    soup = BeautifulSoup(markup, "lxml")
+    for wrong, right in MISSPELT.items():
+        markup = markup.replace(wrong, right)
+    # Not lxml, which doesn't read these the same way on every system.
+    soup = BeautifulSoup(markup, "html.parser")
     return " ".join(soup.get_text().split()).replace("–", "-").strip()
 
 
