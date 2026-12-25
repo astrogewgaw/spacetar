@@ -7,6 +7,7 @@ and the tables in `spacetar.models` with SQLModel.
 """
 
 from collections.abc import Callable, Iterable, Sequence
+from functools import lru_cache
 from typing import Any, Generic, TypeVar, overload
 
 from spacetar import chimie
@@ -323,4 +324,83 @@ def references(
     return found.between("year", year).orderby("year")
 
 
-__all__ = ["Results", "molecules", "references", "sources", "telescopes"]
+def words(record: Molecule | Source | Telescope | Reference) -> tuple[list, list]:
+    """
+    What a record can be found by: what it is called, and everything else.
+    """
+
+    match record:
+        case Molecule():
+            papers = [r for d in record.detections for r in d.references]
+            return [record.name, record.formula, record.label], [
+                record.year,
+                *record.kinds,
+                *(e.title for e in record.environments),
+                *(s.name for d in record.detections for s in d.sources),
+                *(n for t in record.telescopes for n in (t.name, t.nick)),
+                *(a.name for r in papers for a in r.authors),
+            ]
+        case Reference():
+            return [record.citation, record.bibcode], [
+                record.title,
+                record.year,
+                *(a.name for a in record.authors),
+                *(n for m in record.molecules for n in (m.name, m.formula)),
+            ]
+        case Source():
+            return [record.name], [record.kind, record.environment.title]
+        case _:
+            return [record.name, record.nick], [
+                record.kind,
+                record.built,
+                *(w.name for w in record.wavelengths),
+            ]
+
+
+@lru_cache(maxsize=1)
+def index() -> list[tuple[Any, set[str], str]]:
+    """
+    Every record, with what it is called, and all its words in one string.
+    """
+
+    lib = library()
+    found = []
+    for record in (*lib.molecules, *lib.sources, *lib.telescopes, *lib.references):
+        called, rest = (
+            [chimie.plain(str(x)).casefold() for x in some if x]
+            for some in words(record)
+        )
+        found.append((record, set(called), "\n".join([*called, *rest])))
+    return found
+
+
+def find(term: str) -> dict[str, Results]:
+    """
+    Search through everything at once, as the TUI does. A record is found if every word
+    is somewhere in it. Those that are called exactly that come first.
+    """
+
+    want = chimie.plain(term).casefold().strip()
+    parts = want.split()
+    first, rest = [], []
+    for record, called, everything in index():
+        if want and want in called:
+            first.append(record)
+        elif all(part in everything for part in parts) or (
+            # C2H5OH and CH3CH2OH are the same thing.
+            isinstance(record, Molecule)
+            and len(parts) == 1
+            and sameatoms(record.formula, term.strip())
+        ):
+            rest.append(record)
+    found = Results([*first, *rest])
+    return {
+        "Everything": found,
+        "Molecules": Results(r for r in found if isinstance(r, Molecule)),
+        "Sources": Results(r for r in found if isinstance(r, Source)),
+        "Telescopes": Results(r for r in found if isinstance(r, Telescope)),
+        "References": Results(r for r in found if isinstance(r, Reference)),
+    }
+
+
+__all__ = ["Results", "find", "molecules", "references", "sources", "telescopes"]

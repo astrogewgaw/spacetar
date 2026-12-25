@@ -27,6 +27,23 @@ app.command("spacetar.app.commands.molecules:molecules")
 app.command("spacetar.app.commands.sources:sources")
 app.command("spacetar.app.commands.telescopes:telescopes")
 app.command("spacetar.app.commands.references:references")
+app.command("spacetar.app.commands.themes:themes")
+
+
+@app.default
+def default(*, theme: str | None = None) -> None:
+    """
+    Open the terminal interface.
+
+    Parameters
+    ----------
+    theme
+        The theme to use. `spacetar themes` lists them.
+    """
+
+    from spacetar.tui.app import Spacetar
+
+    Spacetar(theme).run()
 
 
 def main(tokens: list[str] | None = None) -> None:

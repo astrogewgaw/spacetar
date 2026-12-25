@@ -1,0 +1,148 @@
+Screen {
+    background: $background;
+    color: $foreground;
+}
+
+#title {
+    width: auto;
+    margin: 1 1 0 1;
+    padding: 0 1;
+    background: $primary;
+    text-style: bold;
+}
+
+Tabs {
+    height: 1;
+    margin: 1 1 0 1;
+}
+
+Tabs Underline {
+    display: none;
+}
+
+Tab {
+    height: 1;
+    margin: 0 1 0 0;
+    padding: 0 1;
+    color: $foreground;
+    background: $panel;
+}
+
+Tab.empty {
+    background: $background;
+    color: $foreground 50%;
+}
+
+Tab.-active {
+    background: $primary;
+    color: $foreground;
+    text-style: bold;
+}
+
+#finder {
+    height: 3;
+    border: round $panel;
+    background: $background;
+}
+
+#finder:focus {
+    border: round $foreground;
+}
+
+#tables {
+    height: 1fr;
+}
+
+Records {
+    height: 1fr;
+    border: round $panel;
+    background: $background;
+    scrollbar-size-horizontal: 1;
+}
+
+Records:focus {
+    border: round $foreground;
+}
+
+Records > .datatable--header,
+Records > .datatable--fixed {
+    background: $background;
+    color: $foreground;
+    text-style: bold;
+}
+
+Records > .datatable--cursor,
+Records > .datatable--fixed-cursor {
+    background: $primary;
+    color: $foreground;
+    text-style: bold;
+}
+
+#boxes {
+    height: auto;
+}
+
+#keys, #legend {
+    width: 1fr;
+    height: auto;
+    border: round $panel;
+    padding: 0 1;
+}
+
+#legend {
+    display: none;
+}
+
+#status {
+    height: 1;
+    padding: 0 1;
+    background: $foreground;
+    color: $background;
+}
+
+#record {
+    height: 1fr;
+}
+
+#summary {
+    width: 2fr;
+}
+
+#links {
+    width: 1fr;
+    height: 1fr;
+    border: round $panel;
+    background: $background;
+}
+
+#links:focus {
+    border: round $foreground;
+}
+
+/* There is only room for the legend on larger terminals. */
+.-wide.-tall #legend {
+    display: block;
+}
+
+.-short #title {
+    display: none;
+}
+
+.-narrow #record {
+    layout: vertical;
+}
+
+.-narrow #summary, .-narrow #links {
+    width: 1fr;
+}
+
+.-narrow #links {
+    height: 8;
+}
+
+/* Quiet borders, but readable titles. */
+#finder, #keys, #legend, #links, Records {
+    border-title-color: $foreground;
+    border-subtitle-color: $foreground;
+    background-tint: transparent;
+}
