@@ -5779,49 +5779,6 @@
   ]
  },
  {
-  "label": "NCS",
-  "name": "thiocyanogen",
-  "formula": "NCS",
-  "B": 6106.0,
-  "mua": 2.45,
-  "smiles": "[S]C#N",
-  "smilesfrom": "by hand",
-  "notes": "Dipole moment taken from CDMS as calculated by Holger Müller.  Amano & Amano point out that this calculation shoudl be quite challenging, and neither of the more recent laboratory papers appears to perform it, so this value should be viewed with caution.",
-  "labrefs": [
-   "Amano & Amano 1991 J Chem Phys 95, 2275",
-   "McCarthy et al. 2003 ApJS 144, 287",
-   "Maeda et al. 2007 Mol Phys 105, 477"
-  ],
-  "origin": "astromol",
-  "detections": [
-   {
-    "environment": "ism",
-    "year": 2021,
-    "sources": [
-     "TMC-1"
-    ],
-    "telescopes": [
-     "Yebes RT40-m Telescope"
-    ],
-    "wavelengths": [
-     "cm"
-    ],
-    "references": [
-     "Cernicharo et al. 2021 A&A 648, L3"
-    ],
-    "origin": "astromol"
-   }
-  ],
-  "spectra": [
-   {
-    "catalog": "CDMS",
-    "tag": "058504",
-    "name": "NCS",
-    "url": "https://cdms.astro.uni-koeln.de/cgi-bin/cdmsinfo?file=e058504.cat"
-   }
-  ]
- },
- {
   "label": "MgC2",
   "name": "magnesium dicarbide",
   "formula": "MgC2",
@@ -10948,55 +10905,6 @@
   ]
  },
  {
-  "label": "C5S",
-  "name": "pentacarbon monosulfide radical",
-  "formula": "C5S",
-  "B": 923.0,
-  "mua": 5.1,
-  "smiles": "[C]=C=C=C=C=S",
-  "smilesfrom": "by hand",
-  "notes": "*Confirmed in Agúndez et al. 2014 A&A 570, A45",
-  "labrefs": [
-   "Kasai et al. 1993 ApJ 410, L45",
-   "Gordon et al. 2001 ApJS 134, 311"
-  ],
-  "origin": "astromol",
-  "detections": [
-   {
-    "environment": "ism",
-    "year": 1993,
-    "sources": [
-     "IRC+10216"
-    ],
-    "telescopes": [
-     "NRAO 140-ft"
-    ],
-    "wavelengths": [
-     "cm"
-    ],
-    "references": [
-     "Bell et al. 1993 ApJ 417, L37",
-     "Agundez et al. 2014 A&A 570, A45 (tentative)"
-    ],
-    "origin": "astromol"
-   }
-  ],
-  "spectra": [
-   {
-    "catalog": "CDMS",
-    "tag": "092501",
-    "name": "C5S",
-    "url": "https://cdms.astro.uni-koeln.de/cgi-bin/cdmsinfo?file=e092501.cat"
-   },
-   {
-    "catalog": "JPL",
-    "tag": "092001",
-    "name": "C5S",
-    "url": "https://spec.jpl.nasa.gov/ftp/pub/catalog/doc/d092001.pdf"
-   }
-  ]
- },
- {
   "label": "HC3NH+",
   "name": "protonated cyanoacetylene",
   "formula": "HC3NH+",
@@ -13957,50 +13865,6 @@
   "pubchem": 11642
  },
  {
-  "label": "HCCCHCCC",
-  "name": "ethynylbutatrienyliden",
-  "formula": "HCCCHCCC",
-  "A": 21094.0,
-  "B": 1676.0,
-  "C": 1550.0,
-  "mua": 3.718,
-  "mub": 1.325,
-  "smiles": "C#CC=C=C=[C]",
-  "smilesfrom": "by hand",
-  "notes": "Dipole moments from Sattlemeyer & Stanton 2000 JACS 122, 8220",
-  "labrefs": [
-   "McCarthy & Thaddeus 2002 ApJL 569, L55"
-  ],
-  "origin": "astromol",
-  "detections": [
-   {
-    "environment": "ism",
-    "year": 2022,
-    "sources": [
-     "TMC-1"
-    ],
-    "telescopes": [
-     "Yebes RT40-m Telescope"
-    ],
-    "wavelengths": [
-     "cm"
-    ],
-    "references": [
-     "Fuentetaja et al. 2022 A&AL 667, L4"
-    ],
-    "origin": "astromol"
-   }
-  ],
-  "spectra": [
-   {
-    "catalog": "CDMS",
-    "tag": "074521",
-    "name": "HC2HC4",
-    "url": "https://cdms.astro.uni-koeln.de/cgi-bin/cdmsinfo?file=e074521.cat"
-   }
-  ]
- },
- {
   "label": "C7N-",
   "name": "cyanohexatriynyl anion",
   "formula": "C7N-",
@@ -14514,47 +14378,6 @@
   "pubchem": 138385
  },
  {
-  "label": "C8H",
-  "name": "octatriynyl radical",
-  "formula": "C8H",
-  "B": 587.0,
-  "mua": 6.5,
-  "smiles": "C#CC#CC#CC#[C]",
-  "smilesfrom": "by hand",
-  "labrefs": [
-   "Pauzat et al. 1991 ApJ 369, L13"
-  ],
-  "origin": "astromol",
-  "detections": [
-   {
-    "environment": "ism",
-    "year": 1996,
-    "sources": [
-     "IRC+10216"
-    ],
-    "telescopes": [
-     "IRAM 30-m",
-     "Nobeyama 45-m Telescope"
-    ],
-    "wavelengths": [
-     "mm"
-    ],
-    "references": [
-     "Cernicharo & Guélin 1996 A&A 309, L27"
-    ],
-    "origin": "astromol"
-   }
-  ],
-  "spectra": [
-   {
-    "catalog": "CDMS",
-    "tag": "097501",
-    "name": "C8H",
-    "url": "https://cdms.astro.uni-koeln.de/cgi-bin/cdmsinfo?file=e097501.cat"
-   }
-  ]
- },
- {
   "label": "CH3CONH2",
   "name": "acetamide",
   "formula": "CH3CONH2",
@@ -14630,48 +14453,6 @@
    }
   ],
   "pubchem": 178
- },
- {
-  "label": "C8H-",
-  "name": "octatriynyl anion",
-  "formula": "C8H-",
-  "B": 583.0,
-  "mua": 10.4,
-  "smiles": "C#CC#CC#CC#[C-]",
-  "smilesfrom": "by hand",
-  "labrefs": [
-   "Gupta et al. 2007 ApJ 655, L57"
-  ],
-  "origin": "astromol",
-  "detections": [
-   {
-    "environment": "ism",
-    "year": 2007,
-    "sources": [
-     "TMC-1",
-     "IRC+10216"
-    ],
-    "telescopes": [
-     "Green Bank Telescope"
-    ],
-    "wavelengths": [
-     "cm"
-    ],
-    "references": [
-     "Brünken et al. 2007 ApJ 664, L43",
-     "Remijan et al. 2007 ApJ 664, L47"
-    ],
-    "origin": "astromol"
-   }
-  ],
-  "spectra": [
-   {
-    "catalog": "CDMS",
-    "tag": "097502",
-    "name": "C8H-",
-    "url": "https://cdms.astro.uni-koeln.de/cgi-bin/cdmsinfo?file=e097502.cat"
-   }
-  ]
  },
  {
   "label": "CH2CHCH3",
@@ -14769,48 +14550,6 @@
    }
   ],
   "pubchem": 6343
- },
- {
-  "label": "HC7O",
-  "name": "hexadiynylformyl radical",
-  "formula": "HC7O",
-  "B": 549.0,
-  "mua": 2.2,
-  "smiles": "C#CC#CC#C[C]=O",
-  "smilesfrom": "by hand",
-  "notes": "*Confirmed in Cordiner et al. 2017 ApJ 850, 194",
-  "labrefs": [
-   "Mohamed et al. 2005 JCP 123, 234301"
-  ],
-  "origin": "astromol",
-  "detections": [
-   {
-    "environment": "ism",
-    "year": 2017,
-    "sources": [
-     "TMC-1"
-    ],
-    "telescopes": [
-     "Green Bank Telescope"
-    ],
-    "wavelengths": [
-     "cm"
-    ],
-    "references": [
-     "McGuire et al. 2017 ApJ 843, L28",
-     "Cordiner et al. 2017 ApJ 850, 187"
-    ],
-    "origin": "astromol"
-   }
-  ],
-  "spectra": [
-   {
-    "catalog": "CDMS",
-    "tag": "101501",
-    "name": "HC7O",
-    "url": "https://cdms.astro.uni-koeln.de/cgi-bin/cdmsinfo?file=e101501.cat"
-   }
-  ]
  },
  {
   "label": "CH3NHCHO",
@@ -20953,5 +20692,266 @@
   ],
   "smiles": "C1=CC1=S",
   "smilesfrom": "PubChem"
+ },
+ {
+  "label": "C8H",
+  "name": "octatetraynyl radical",
+  "formula": "C8H",
+  "B": 587.0,
+  "mua": 6.5,
+  "smiles": "C#CC#CC#CC#[C]",
+  "smilesfrom": "by hand",
+  "labrefs": [
+   "Pauzat et al. 1991 ApJ 369, L13"
+  ],
+  "origin": "astromol",
+  "detections": [
+   {
+    "environment": "ism",
+    "year": 1996,
+    "sources": [
+     "IRC+10216"
+    ],
+    "telescopes": [
+     "IRAM 30-m",
+     "Nobeyama 45-m Telescope"
+    ],
+    "wavelengths": [
+     "mm"
+    ],
+    "references": [
+     "Cernicharo & Guélin 1996 A&A 309, L27"
+    ],
+    "origin": "astromol"
+   }
+  ],
+  "spectra": [
+   {
+    "catalog": "CDMS",
+    "tag": "097501",
+    "name": "C8H",
+    "url": "https://cdms.astro.uni-koeln.de/cgi-bin/cdmsinfo?file=e097501.cat"
+   }
+  ]
+ },
+ {
+  "label": "C8H-",
+  "name": "octatetraynyl anion",
+  "formula": "C8H-",
+  "B": 583.0,
+  "mua": 10.4,
+  "smiles": "C#CC#CC#CC#[C-]",
+  "smilesfrom": "by hand",
+  "labrefs": [
+   "Gupta et al. 2007 ApJ 655, L57"
+  ],
+  "origin": "astromol",
+  "detections": [
+   {
+    "environment": "ism",
+    "year": 2007,
+    "sources": [
+     "TMC-1",
+     "IRC+10216"
+    ],
+    "telescopes": [
+     "Green Bank Telescope"
+    ],
+    "wavelengths": [
+     "cm"
+    ],
+    "references": [
+     "Brünken et al. 2007 ApJ 664, L43",
+     "Remijan et al. 2007 ApJ 664, L47"
+    ],
+    "origin": "astromol"
+   }
+  ],
+  "spectra": [
+   {
+    "catalog": "CDMS",
+    "tag": "097502",
+    "name": "C8H-",
+    "url": "https://cdms.astro.uni-koeln.de/cgi-bin/cdmsinfo?file=e097502.cat"
+   }
+  ]
+ },
+ {
+  "label": "HC7O",
+  "name": "hexatriynylformyl radical",
+  "formula": "HC7O",
+  "B": 549.0,
+  "mua": 2.2,
+  "smiles": "C#CC#CC#C[C]=O",
+  "smilesfrom": "by hand",
+  "notes": "*Confirmed in Cordiner et al. 2017 ApJ 850, 194",
+  "labrefs": [
+   "Mohamed et al. 2005 JCP 123, 234301"
+  ],
+  "origin": "astromol",
+  "detections": [
+   {
+    "environment": "ism",
+    "year": 2017,
+    "sources": [
+     "TMC-1"
+    ],
+    "telescopes": [
+     "Green Bank Telescope"
+    ],
+    "wavelengths": [
+     "cm"
+    ],
+    "references": [
+     "McGuire et al. 2017 ApJ 843, L28",
+     "Cordiner et al. 2017 ApJ 850, 187"
+    ],
+    "origin": "astromol"
+   }
+  ],
+  "spectra": [
+   {
+    "catalog": "CDMS",
+    "tag": "101501",
+    "name": "HC7O",
+    "url": "https://cdms.astro.uni-koeln.de/cgi-bin/cdmsinfo?file=e101501.cat"
+   }
+  ]
+ },
+ {
+  "label": "NCS",
+  "name": "thiocyanate radical",
+  "formula": "NCS",
+  "B": 6106.0,
+  "mua": 2.45,
+  "smiles": "[S]C#N",
+  "smilesfrom": "by hand",
+  "notes": "Dipole moment taken from CDMS as calculated by Holger Müller.  Amano & Amano point out that this calculation shoudl be quite challenging, and neither of the more recent laboratory papers appears to perform it, so this value should be viewed with caution.",
+  "labrefs": [
+   "Amano & Amano 1991 J Chem Phys 95, 2275",
+   "McCarthy et al. 2003 ApJS 144, 287",
+   "Maeda et al. 2007 Mol Phys 105, 477"
+  ],
+  "origin": "astromol",
+  "detections": [
+   {
+    "environment": "ism",
+    "year": 2021,
+    "sources": [
+     "TMC-1"
+    ],
+    "telescopes": [
+     "Yebes RT40-m Telescope"
+    ],
+    "wavelengths": [
+     "cm"
+    ],
+    "references": [
+     "Cernicharo et al. 2021 A&A 648, L3"
+    ],
+    "origin": "astromol"
+   }
+  ],
+  "spectra": [
+   {
+    "catalog": "CDMS",
+    "tag": "058504",
+    "name": "NCS",
+    "url": "https://cdms.astro.uni-koeln.de/cgi-bin/cdmsinfo?file=e058504.cat"
+   }
+  ]
+ },
+ {
+  "label": "C5S",
+  "name": "pentacarbon monosulfide",
+  "formula": "C5S",
+  "B": 923.0,
+  "mua": 5.1,
+  "smiles": "[C]=C=C=C=C=S",
+  "smilesfrom": "by hand",
+  "notes": "*Confirmed in Agúndez et al. 2014 A&A 570, A45",
+  "labrefs": [
+   "Kasai et al. 1993 ApJ 410, L45",
+   "Gordon et al. 2001 ApJS 134, 311"
+  ],
+  "origin": "astromol",
+  "detections": [
+   {
+    "environment": "ism",
+    "year": 1993,
+    "sources": [
+     "IRC+10216"
+    ],
+    "telescopes": [
+     "NRAO 140-ft"
+    ],
+    "wavelengths": [
+     "cm"
+    ],
+    "references": [
+     "Bell et al. 1993 ApJ 417, L37",
+     "Agundez et al. 2014 A&A 570, A45 (tentative)"
+    ],
+    "origin": "astromol"
+   }
+  ],
+  "spectra": [
+   {
+    "catalog": "CDMS",
+    "tag": "092501",
+    "name": "C5S",
+    "url": "https://cdms.astro.uni-koeln.de/cgi-bin/cdmsinfo?file=e092501.cat"
+   },
+   {
+    "catalog": "JPL",
+    "tag": "092001",
+    "name": "C5S",
+    "url": "https://spec.jpl.nasa.gov/ftp/pub/catalog/doc/d092001.pdf"
+   }
+  ]
+ },
+ {
+  "label": "HCCCHCCC",
+  "name": "ethynylbutatrienylidene",
+  "formula": "HCCCHCCC",
+  "A": 21094.0,
+  "B": 1676.0,
+  "C": 1550.0,
+  "mua": 3.718,
+  "mub": 1.325,
+  "smiles": "C#CC=C=C=[C]",
+  "smilesfrom": "by hand",
+  "notes": "Dipole moments from Sattlemeyer & Stanton 2000 JACS 122, 8220",
+  "labrefs": [
+   "McCarthy & Thaddeus 2002 ApJL 569, L55"
+  ],
+  "origin": "astromol",
+  "detections": [
+   {
+    "environment": "ism",
+    "year": 2022,
+    "sources": [
+     "TMC-1"
+    ],
+    "telescopes": [
+     "Yebes RT40-m Telescope"
+    ],
+    "wavelengths": [
+     "cm"
+    ],
+    "references": [
+     "Fuentetaja et al. 2022 A&AL 667, L4"
+    ],
+    "origin": "astromol"
+   }
+  ],
+  "spectra": [
+   {
+    "catalog": "CDMS",
+    "tag": "074521",
+    "name": "HC2HC4",
+    "url": "https://cdms.astro.uni-koeln.de/cgi-bin/cdmsinfo?file=e074521.cat"
+   }
+  ]
  }
 ]

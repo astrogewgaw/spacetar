@@ -204,6 +204,24 @@
     },
     "c-C3H2S": {
       "name": "cyclopropenethione"
+    },
+    "C8H": {
+      "name": "octatetraynyl radical"
+    },
+    "C8H-": {
+      "name": "octatetraynyl anion"
+    },
+    "HC7O": {
+      "name": "hexatriynylformyl radical"
+    },
+    "NCS": {
+      "name": "thiocyanate radical"
+    },
+    "C5S": {
+      "name": "pentacarbon monosulfide"
+    },
+    "HCCCHCCC": {
+      "name": "ethynylbutatrienylidene"
     }
   },
   "sources": {},

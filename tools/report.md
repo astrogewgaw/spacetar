@@ -50,7 +50,7 @@ Written by `tools/merge.py`; don't edit it by hand.
 - C2H4 (ethylene): 1981 in astromol, 1983 in Astrochymist
 - MgNC (magnesium isocyanide): 1993 in astromol, 1986 in Astrochymist
 - O2 (oxygen): 2007 in astromol, 2011 in Astrochymist
-- C5S (pentacarbon monosulfide radical): 1993 in astromol, 2014 in Astrochymist
+- C5S (pentacarbon monosulfide): 1993 in astromol, 2014 in Astrochymist
 - MgCCH (magnesium ethynyl radical): 2019 in astromol, 2014 in Astrochymist
 - C60+ (buckminsterfullerene cation): 2013 in astromol, 2015 in Astrochymist
 - C2H5OCH3 (ethyl methyl ether): 2018 in astromol, 2015 in Astrochymist
@@ -295,7 +295,6 @@ Written by `tools/merge.py`; don't edit it by hand.
 - S2H: S[S]
 - HSC: S[C]
 - CaNC: [Ca][N+]#[C-]
-- NCS: [S]C#N
 - MgC2: [Mg]1C#C1
 - HSO: S[O]
 - HOCO+: O=C=[OH+]
@@ -332,7 +331,6 @@ Written by `tools/merge.py`; don't edit it by hand.
 - HC3N+: C#CC#[N+]
 - C5H: C#CC#C[C]
 - H2C4: C=C=C=[C]
-- C5S: [C]=C=C=C=C=S
 - HC3NH+: C#CC#[NH+]
 - C5N: [C]#CC#CC#N
 - HC4N: [CH]C#CC#N
@@ -357,14 +355,10 @@ Written by `tools/merge.py`; don't edit it by hand.
 - C7H: C#CC#CC#C[C]
 - H2C6: C=C=C=C=C=[C]
 - MgC6H: [Mg]C#CC#CC#C
-- HCCCHCCC: C#CC=C=C=[C]
 - C7N-: [C-]#CC#CC#CC#N
 - CH3CHCO: CC=C=O
 - MgC6H+: [Mg+]C#CC#CC#C
 - HC7N: C#CC#CC#CC#N
-- C8H: C#CC#CC#CC#[C]
-- C8H-: C#CC#CC#CC#[C-]
-- HC7O: C#CC#CC#C[C]=O
 - HOCHCHCHO: OC=CC=O
 - HC7N+: C#CC#CC#CC#[N+]
 - CH3C5N: CC#CC#CC#N
@@ -424,6 +418,12 @@ Written by `tools/merge.py`; don't edit it by hand.
 - HNO: N=O
 - NH3D+: [2H][NH3+]
 - HMgCCCN: [MgH]C#CC#N
+- C8H: C#CC#CC#CC#[C]
+- C8H-: C#CC#CC#CC#[C-]
+- HC7O: C#CC#CC#C[C]=O
+- NCS: [S]C#N
+- C5S: [C]=C=C=C=C=S
+- HCCCHCCC: C#CC=C=C=[C]
 
 ## Without a structure (10)
 
