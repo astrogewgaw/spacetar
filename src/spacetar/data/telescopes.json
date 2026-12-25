@@ -28,7 +28,7 @@
   "origin": "astromol"
  },
  {
-  "name": "Spizter",
+  "name": "Spitzer",
   "nick": "Spitzer",
   "kind": "Space",
   "wavelengths": [
@@ -190,7 +190,7 @@
   "origin": "astromol"
  },
  {
-  "name": "Plateu de Bure Interferometer",
+  "name": "Plateau de Bure Interferometer",
   "nick": "PdBI",
   "kind": "Interferometer",
   "wavelengths": [
@@ -238,8 +238,9 @@
    "cm",
    "mm"
   ],
-  "latitude": 40525208,
+  "latitude": 40.525208,
   "longitude": -3.088725,
+  "diameter": 40,
   "built": 2007,
   "origin": "astromol"
  },

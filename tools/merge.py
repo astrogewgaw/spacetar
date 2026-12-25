@@ -209,6 +209,10 @@ class Merge:
         """
 
         molecules, sources, telescopes = astromol.load()
+        # Before anything else, since detections refer to telescopes by name.
+        named = {t["name"]: t for t in telescopes.values()}
+        for name, changes in OVERRIDES["telescopes"].items():
+            named[name].update(changes)
         for s in sources.values():
             self.sources[s["name"]] = {
                 "name": s["name"],

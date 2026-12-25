@@ -121,7 +121,6 @@
  "CH3C5N": "CC#CC#CC#N",
  "H2CCCHC3N": "C=C=CC#CC#N",
  "C6H4": "C1=CC=CC#C1",
- "CH3CHCHCN": "CC=CC#N",
  "HC9N": "C#CC#CC#CC#CC#N",
  "CH3C6H": "CC#CC#CC#C",
  "C10H-": "C#CC#CC#CC#CC#[C-]",
@@ -146,7 +145,6 @@
  "H3S+": "[SH3+]",
  "c-C3H3+": "[CH+]1C=C1",
  "l-H2C5": "C=C=C=C=[C]",
- "HNCHCN": "N=CC#N",
  "NCN": "[N]=C=[N]",
  "CH2+": "[CH2+]",
  "NH2+": "[NH2+]",
@@ -163,5 +161,10 @@
  "l-SiC3": "[Si]=C=C=[C]",
  "c-C3H2": "[C]1C=C1",
  "C3HCCH": "C#CC1=C[C]1",
- "NH4OCN": "[NH4+].[O-]C#N"
+ "NH4OCN": "[NH4+].[O-]C#N",
+ "E-HNCHCN": "[H]/N=C/C#N",
+ "Z-HNCHCN": "[H]/N=C\\C#N",
+ "E-CH3CHCHCN": "C/C=C/C#N",
+ "Z-CH3CHCHCN": "C/C=C\\C#N",
+ "HC3HNH": "[H]/N=C\\C#C"
 }

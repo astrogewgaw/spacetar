@@ -10,7 +10,7 @@ This release is a rewrite, so code that uses spacetar needs updating.
 ### Added
 
 - A terminal interface, which `spacetar` opens by itself, with themes.
-- Data up to 2026: 410 molecules, up from 240.
+- Data up to 2026: 412 molecules, up from 240.
 - Molecules in comets, and in more ices, disks and galaxies.
 - `Detection`: each molecule has one for every kind of environment it is found in, with
   its own year, status, sources and papers. Tentative and disputed ones are hidden unless

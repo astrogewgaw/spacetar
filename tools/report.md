@@ -115,7 +115,7 @@ Written by `tools/merge.py`; don't edit it by hand.
 - HHO (1998, comet page) is taken to be H2O (water)
 - HHO+ (2020, comet page) is taken to be H2O+ (oxidaniumyl)
 
-## New molecules from the ism page (46)
+## New molecules from the ism page (48)
 
 - LiH (LiH), 1998, disputed
 - c-C2H5N (aziridine), 2001, tentative
@@ -129,9 +129,11 @@ Written by `tools/merge.py`; don't edit it by hand.
 - NO+ (nitrosylium cation), 2011, tentative
 - NNOH+ (protonated NNO), 2011, tentative
 - CrO (chromium monoxide), 2015, confirmed
+- Z-HNCHCN (Z-cyanomethanimine), 2019, confirmed
 - HC5NH+ (protonated cyanodiacetylene), 2020, tentative
 - C2H5CONH2 (propionamide), 2021, disputed
 - C2H5NH2 (ethylamine), 2021, tentative
+- Z-CH3CHCHCN (cis-crotononitrile), 2022, confirmed
 - CH2CHCHNH (allylimine), 2023, tentative
 - C10H (decapentaynyl radical), 2023, tentative
 - NCCONH2 (cyanoformamide), 2024, tentative
@@ -252,19 +254,17 @@ Written by `tools/merge.py`; don't edit it by hand.
 - C22H14 (pentacene), 2023, disputed
 - C7H8 (toluene), 2023, disputed
 
-## Structures drawn by hand (165)
+## Structures drawn by hand (168)
 
 - SiS: S=[Si]
 - AlCl: Cl[Al]
 - AlF: F[Al]
-- PN: N#P
 - CP: [C]#P
 - NH: [NH]
 - SiN: N#[Si]
 - SO+: O=[S+]
 - CO+: [C]#[O+]
 - CF+: F[C+]
-- PO: O=[P]
 - SH+: [SH+]
 - HCl+: [ClH+]
 - ArH+: [ArH+]
@@ -276,7 +276,6 @@ Written by `tools/merge.py`; don't edit it by hand.
 - NaS: [Na][S]
 - HCO+: C#[O+]
 - N2H+: N#[NH+]
-- HNO: N=O
 - HCS+: C#[S+]
 - HOC+: O[C+]
 - SiC2: [Si]1C#C1
@@ -299,7 +298,6 @@ Written by `tools/merge.py`; don't edit it by hand.
 - NCS: [S]C#N
 - MgC2: [Mg]1C#C1
 - HSO: S[O]
-- CaC2: [Ca]1C#C1
 - HOCO+: O=C=[OH+]
 - C3O: [C]=C=C=O
 - l-C3H: C#C[C]
@@ -322,7 +320,6 @@ Written by `tools/merge.py`; don't edit it by hand.
 - H2CCC: C=C=[C]
 - H2COH+: C=[OH+]
 - C4H-: C#CC#[C-]
-- NH3D+: [2H][NH3+]
 - H2NCO+: NC#[O+]
 - NCCNH+: N#CC#[NH+]
 - MgC3N: [Mg]C#CC#N
@@ -345,7 +342,6 @@ Written by `tools/merge.py`; don't edit it by hand.
 - HCCNCH+: C#C[N+]#C
 - C5H+: C#CC#C[C+]
 - HC4S: C#CC#C[S]
-- HMgCCCN: [MgH]C#CC#N
 - MgC4H+: [Mg+]C#CC#C
 - H2C3H+: C#C[CH2+]
 - H2C3N: C=[C]C#N
@@ -374,7 +370,6 @@ Written by `tools/merge.py`; don't edit it by hand.
 - CH3C5N: CC#CC#CC#N
 - H2CCCHC3N: C=C=CC#CC#N
 - C6H4: C1=CC=CC#C1
-- CH3CHCHCN: CC=CC#N
 - HC9N: C#CC#CC#CC#CC#N
 - CH3C6H: CC#CC#CC#C
 - C10H-: C#CC#CC#CC#CC#[C-]
@@ -382,11 +377,13 @@ Written by `tools/merge.py`; don't edit it by hand.
 - HC11N: C#CC#CC#CC#CC#CC#N
 - 1-C5H5CCH: C1C=CC=C1C#C
 - 2-C5H5CCH: C1C=CC(=C1)C#C
-- cC5H4CCH2: C=C=C1C=CC=C1
+- E-HNCHCN: [H]/N=C/C#N
 - NCCHCS: N#CC=C=S
+- E-CH3CHCHCN: C/C=C/C#N
 - NCCP: N#CC#P
 - NNOH+: N#[N+]O
 - CrO: O=[Cr]
+- Z-HNCHCN: [H]/N=C\C#N
 - HC5NH+: C#CC#CC#[NH+]
 - C10H: C#CC#CC#CC#CC#[C]
 - HCCCHCN: C#C[CH]C#N
@@ -401,7 +398,6 @@ Written by `tools/merge.py`; don't edit it by hand.
 - NH4OCN: [NH4+].[O-]C#N
 - l-H2C5: C=C=C=C=[C]
 - C3HCCH: C#CC1=C[C]1
-- HNCHCN: N=CC#N
 - KS: [K][S]
 - HC7NH+: C#CC#CC#CC#[NH+]
 - NCN: [N]=C=[N]
@@ -419,6 +415,15 @@ Written by `tools/merge.py`; don't edit it by hand.
 - SiC6: [Si]=C=C=C=C=C=[C]
 - l-SiC3: [Si]=C=C=[C]
 - HC3O: C#C[C]=O
+- Z-CH3CHCHCN: C/C=C\C#N
+- HC3HNH: [H]/N=C\C#C
+- PN: N#P
+- PO: O=[P]
+- CaC2: [Ca]1C#C1
+- cC5H4CCH2: C=C=C1C=CC=C1
+- HNO: N=O
+- NH3D+: [2H][NH3+]
+- HMgCCCN: [MgH]C#CC#N
 
 ## Without a structure (10)
 

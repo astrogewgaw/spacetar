@@ -1485,70 +1485,6 @@
   ]
  },
  {
-  "label": "PN",
-  "name": "phosphorous mononitride",
-  "formula": "PN",
-  "B": 23495.0,
-  "mua": 2.7,
-  "smiles": "N#P",
-  "smilesfrom": "by hand",
-  "notes": "*Confirmed in Turner & Bally 1987 ApJ 321, L75 and Ziurys 1987 ApJ 321 L81",
-  "labrefs": [
-   "Wyse et al. 1972 JCP 57, 1106"
-  ],
-  "origin": "astromol",
-  "detections": [
-   {
-    "environment": "ism",
-    "year": 1987,
-    "sources": [
-     "TMC-1",
-     "Orion",
-     "W51",
-     "Sgr B2"
-    ],
-    "telescopes": [
-     "NRAO/ARO 12-m Telescope",
-     "Five College Radio Observatory 14-m Telescope",
-     "Caltech Owens Valley Radio Observatory Millimeter Array"
-    ],
-    "wavelengths": [
-     "mm"
-    ],
-    "references": [
-     "Sutton et al. 1985 ApJS 58, 341",
-     "Turner & Bally 1987 ApJ 321, L75",
-     "Ziurys 1987 ApJ 321, L81"
-    ],
-    "origin": "astromol"
-   },
-   {
-    "environment": "exgal",
-    "sources": [
-     "NGC 253"
-    ],
-    "references": [
-     "Haasler et al. 2022 A&A 659, A158"
-    ],
-    "origin": "astromol"
-   }
-  ],
-  "spectra": [
-   {
-    "catalog": "CDMS",
-    "tag": "045511",
-    "name": "PN v = 0 - 5",
-    "url": "https://cdms.astro.uni-koeln.de/cgi-bin/cdmsinfo?file=e045511.cat"
-   },
-   {
-    "catalog": "JPL",
-    "tag": "045013",
-    "name": "PN v=0-4",
-    "url": "https://spec.jpl.nasa.gov/ftp/pub/catalog/doc/d045013.pdf"
-   }
-  ]
- },
- {
   "label": "SiC",
   "name": "silicon carbide",
   "formula": "SiC",
@@ -2075,79 +2011,6 @@
     "tag": "031507",
     "name": "CF+, v = 0, 1",
     "url": "https://cdms.astro.uni-koeln.de/cgi-bin/cdmsinfo?file=e031507.cat"
-   }
-  ]
- },
- {
-  "label": "PO",
-  "name": "phosphorous monoxide",
-  "formula": "PO",
-  "B": 21900.0,
-  "mua": 1.9,
-  "smiles": "O=[P]",
-  "smilesfrom": "by hand",
-  "labrefs": [
-   "Bailleux et al. 2002 JMS 216, 465"
-  ],
-  "origin": "astromol",
-  "detections": [
-   {
-    "environment": "ism",
-    "year": 2007,
-    "sources": [
-     "VY Ca Maj"
-    ],
-    "telescopes": [
-     "ARO 10-m Submillimeter Telescope"
-    ],
-    "wavelengths": [
-     "mm"
-    ],
-    "references": [
-     "Tenenbaum et al. 2007 ApJ 666, L29"
-    ],
-    "origin": "astromol"
-   },
-   {
-    "environment": "comet",
-    "status": "confirmed",
-    "origin": "astrochymist",
-    "year": 2020,
-    "sources": [
-     "67P/Churyumov-Gerasimenko"
-    ],
-    "wavelengths": [
-     "Mass spec."
-    ],
-    "references": [
-     "Rivilla et al. 2020 MNRAS 492, 1180"
-    ]
-   }
-  ],
-  "spectra": [
-   {
-    "catalog": "CDMS",
-    "tag": "047507",
-    "name": "PO, v = 0",
-    "url": "https://cdms.astro.uni-koeln.de/cgi-bin/cdmsinfo?file=e047507.cat"
-   },
-   {
-    "catalog": "CDMS",
-    "tag": "047519",
-    "name": "PO, v = 1, 2",
-    "url": "https://cdms.astro.uni-koeln.de/cgi-bin/cdmsinfo?file=e047519.cat"
-   },
-   {
-    "catalog": "CDMS",
-    "tag": "047520",
-    "name": "PO, v = 3-5",
-    "url": "https://cdms.astro.uni-koeln.de/cgi-bin/cdmsinfo?file=e047520.cat"
-   },
-   {
-    "catalog": "JPL",
-    "tag": "047006",
-    "name": "PO",
-    "url": "https://spec.jpl.nasa.gov/ftp/pub/catalog/doc/d047006.pdf"
    }
   ]
  },
@@ -4181,53 +4044,6 @@
   "pubchem": 123370
  },
  {
-  "label": "HNO",
-  "name": "nitroxyl radical",
-  "formula": "HNO",
-  "A": 553899.0,
-  "B": 42313.0,
-  "C": 39165.0,
-  "mua": 1.0,
-  "mub": 1.3,
-  "smiles": "N=O",
-  "smilesfrom": "by hand",
-  "labrefs": [
-   "Saito & Takagi 1973 JMS 47, 99"
-  ],
-  "origin": "astromol",
-  "detections": [
-   {
-    "environment": "ism",
-    "year": 1977,
-    "sources": [
-     "Sgr B2",
-     "NGC 2024"
-    ],
-    "telescopes": [
-     "NRAO 36-ft Telescope"
-    ],
-    "wavelengths": [
-     "mm"
-    ],
-    "references": [
-     "Ulich et al. 1977 ApJ 217, L105",
-     "Hollis et al. 1991 Atoms ions molecules: New results in spectral line astrophysics ASP Conf Ser 16, 407",
-     "Snyder et al. 1993 ApJ 403, L17",
-     "Ziurys et al. 1994 ApJ 430, 706"
-    ],
-    "origin": "astromol"
-   }
-  ],
-  "spectra": [
-   {
-    "catalog": "JPL",
-    "tag": "031005",
-    "name": "HNO",
-    "url": "https://spec.jpl.nasa.gov/ftp/pub/catalog/doc/d031005.pdf"
-   }
-  ]
- },
- {
   "label": "HCS+",
   "name": "protonated carbon monosulfide",
   "formula": "HCS+",
@@ -5637,7 +5453,7 @@
     ],
     "telescopes": [
      "Submillimeter Array",
-     "Plateu de Bure Interferometer"
+     "Plateau de Bure Interferometer"
     ],
     "wavelengths": [
      "mm"
@@ -6099,51 +5915,6 @@
     "tag": "049512",
     "name": "HSO",
     "url": "https://cdms.astro.uni-koeln.de/cgi-bin/cdmsinfo?file=e049512.cat"
-   }
-  ]
- },
- {
-  "label": "CaC2",
-  "name": "Calcium dicarbide",
-  "formula": "CaC2",
-  "A": 52371.0,
-  "B": 7551.0,
-  "C": 6583.0,
-  "mua": 11.1,
-  "smiles": "[Ca]1C#C1",
-  "smilesfrom": "by hand",
-  "labrefs": [
-   "Gupta et al. 2024 ApJL 966, L28"
-  ],
-  "origin": "astromol",
-  "detections": [
-   {
-    "environment": "ism",
-    "year": 2024,
-    "sources": [
-     "IRC+10216"
-    ],
-    "telescopes": [
-     "Green Bank Telescope",
-     "Yebes RT40-m Telescope",
-     "IRAM 30-m"
-    ],
-    "wavelengths": [
-     "cm",
-     "mm"
-    ],
-    "references": [
-     "Gupta et al. 2024 ApJL 966, L28"
-    ],
-    "origin": "astromol"
-   }
-  ],
-  "spectra": [
-   {
-    "catalog": "CDMS",
-    "tag": "064528",
-    "name": "CaC2",
-    "url": "https://cdms.astro.uni-koeln.de/cgi-bin/cdmsinfo?file=e064528.cat"
    }
   ]
  },
@@ -9746,44 +9517,6 @@
   "pubchem": 123146
  },
  {
-  "label": "NH3D+",
-  "name": "ammonium ion",
-  "formula": "NH3D+",
-  "A": 175439.0,
-  "B": 131412.0,
-  "C": 131412.0,
-  "mua": 0.3,
-  "smiles": "[2H][NH3+]",
-  "smilesfrom": "by hand",
-  "notes": "*Confirmed in Marcelino et al. 2018 A&A 612, L10",
-  "labrefs": [
-   "Gupta et al. 2013 ApJ 778, L1"
-  ],
-  "origin": "astromol",
-  "detections": [
-   {
-    "environment": "ism",
-    "year": 2013,
-    "sources": [
-     "Orion",
-     "B1-b"
-    ],
-    "telescopes": [
-     "IRAM 30-m"
-    ],
-    "wavelengths": [
-     "mm"
-    ],
-    "references": [
-     "Gupta et al. 2013 ApJ 778, L1",
-     "Cernicharo et al. 2013 ApJ 771, L10",
-     "Doménech et al. 2013 ApJ 771, L11"
-    ],
-    "origin": "astromol"
-   }
-  ]
- },
- {
   "label": "H2NCO+",
   "name": "protonated isocyanic acid",
   "formula": "H2NCO+",
@@ -12030,47 +11763,6 @@
   ]
  },
  {
-  "label": "HMgCCCN",
-  "name": "hydrido magnesium cyanoacetylide",
-  "formula": "HMgCCCN",
-  "B": 1320.0,
-  "mua": 4.5,
-  "smiles": "[MgH]C#CC#N",
-  "smilesfrom": "by hand",
-  "notes": "Detection based on calculations",
-  "labrefs": [
-   "Cabezas et al. 2023 A&A 672, L12"
-  ],
-  "origin": "astromol",
-  "detections": [
-   {
-    "environment": "ism",
-    "year": 2023,
-    "sources": [
-     "IRC+10216"
-    ],
-    "telescopes": [
-     "Yebes RT40-m Telescope"
-    ],
-    "wavelengths": [
-     "cm"
-    ],
-    "references": [
-     "Cabezas et al. 2023 A&A 672, L12"
-    ],
-    "origin": "astromol"
-   }
-  ],
-  "spectra": [
-   {
-    "catalog": "CDMS",
-    "tag": "075520",
-    "name": "HMgC3N",
-    "url": "https://cdms.astro.uni-koeln.de/cgi-bin/cdmsinfo?file=e075520.cat"
-   }
-  ]
- },
- {
   "label": "MgC4H+",
   "name": "magnesium butadiynyl cation",
   "formula": "MgC4H+",
@@ -13071,59 +12763,6 @@
   "pubchem": 7857
  },
  {
-  "label": "HC3HNH",
-  "name": "propargylimine",
-  "formula": "HC3HNH",
-  "A": 54640.0,
-  "B": 4862.0,
-  "C": 4458.0,
-  "mua": 2.14,
-  "mub": 0.17,
-  "smiles": "C#CC=N",
-  "smilesfrom": "PubChem",
-  "labrefs": [
-   "Bizzocchi et al. 2020 A&A 640, A98",
-   "Kroto et al. 1984 J. Chem. Soc. Chem. Comm. 993",
-   "Sugie et al. 1985 JMS 111, 83",
-   "McNaughton et al. 1988 J. Mol. Struct. 190, 195."
-  ],
-  "origin": "astromol",
-  "detections": [
-   {
-    "environment": "ism",
-    "year": 2020,
-    "sources": [
-     "G+0.693-0.027"
-    ],
-    "telescopes": [
-     "IRAM 30-m"
-    ],
-    "wavelengths": [
-     "mm"
-    ],
-    "references": [
-     "Bizzocchi et al. 2020 A&A 640, A98"
-    ],
-    "origin": "astromol"
-   }
-  ],
-  "pubchem": 12913457,
-  "spectra": [
-   {
-    "catalog": "CDMS",
-    "tag": "053523",
-    "name": "Z-HC3HNH",
-    "url": "https://cdms.astro.uni-koeln.de/cgi-bin/cdmsinfo?file=e053523.cat"
-   },
-   {
-    "catalog": "CDMS",
-    "tag": "053524",
-    "name": "E-HC3HNH",
-    "url": "https://cdms.astro.uni-koeln.de/cgi-bin/cdmsinfo?file=e053524.cat"
-   }
-  ]
- },
- {
   "label": "MgC5N",
   "name": "magnesium cyanobutadiynyl radical",
   "formula": "MgC5N",
@@ -13959,7 +13598,7 @@
     ],
     "telescopes": [
      "IRAM 30-m",
-     "Plateu de Bure Interferometer",
+     "Plateau de Bure Interferometer",
      "Australia Telescope Compact Array"
     ],
     "wavelengths": [
@@ -14005,7 +13644,7 @@
   "smiles": "CC=N",
   "smilesfrom": "PubChem",
   "labrefs": [
-   "Loomis et al. 2013 ApJL 765, L10"
+   "Loomis et al. 2013 ApJL 765, L9"
   ],
   "origin": "astromol",
   "detections": [
@@ -14022,8 +13661,7 @@
      "cm"
     ],
     "references": [
-     "Loomis et al. 2013 ApJL 765, L10",
-     "Zaleski et al. 2013 ApJ 765, L9"
+     "Loomis et al. 2013 ApJL 765, L9"
     ],
     "origin": "astromol"
    }
@@ -14317,44 +13955,6 @@
    }
   ],
   "pubchem": 11642
- },
- {
-  "label": "HOCHCHOH",
-  "name": "1,2-ethenediol",
-  "formula": "HOCHCHOH",
-  "A": 19507.0,
-  "B": 6312.0,
-  "C": 4772.0,
-  "mua": 1.96,
-  "mub": 0.62,
-  "smiles": "C(=C\\O)\\O",
-  "smilesfrom": "PubChem",
-  "labrefs": [
-   "Melosso et al. 2022 Chem Comm 58, 2750"
-  ],
-  "origin": "astromol",
-  "detections": [
-   {
-    "environment": "ism",
-    "year": 2022,
-    "sources": [
-     "G+0.693-0.027"
-    ],
-    "telescopes": [
-     "Yebes RT40-m Telescope",
-     "IRAM 30-m"
-    ],
-    "wavelengths": [
-     "cm",
-     "mm"
-    ],
-    "references": [
-     "Rivilla et al. 2022 ApJL 929, L11"
-    ],
-    "origin": "astromol"
-   }
-  ],
-  "pubchem": 3036388
  },
  {
   "label": "HCCCHCCC",
@@ -15297,58 +14897,6 @@
   ]
  },
  {
-  "label": "HCCCHCHCN",
-  "name": "cyanovinylacetylene",
-  "formula": "HCCCHCHCN",
-  "A": 7098.0,
-  "B": 2683.0,
-  "C": 1943.0,
-  "mua": 4.2,
-  "mub": 0.6,
-  "smiles": "C#C/C=C/C#N",
-  "smilesfrom": "PubChem",
-  "labrefs": [
-   "Halter et al. 2001 JACS 123, 12353",
-   "Thorwirth et al. 2004 J Mol Spectrosc 225, 93",
-   "McCarthy et al. 2020 J Phys Chem A 124, 5170"
-  ],
-  "origin": "astromol",
-  "detections": [
-   {
-    "environment": "ism",
-    "year": 2021,
-    "sources": [
-     "TMC-1"
-    ],
-    "telescopes": [
-     "Green Bank Telescope"
-    ],
-    "wavelengths": [
-     "cm"
-    ],
-    "references": [
-     "Lee et al. 2021 ApJL 908, L11"
-    ],
-    "origin": "astromol"
-   }
-  ],
-  "pubchem": 14788964,
-  "spectra": [
-   {
-    "catalog": "CDMS",
-    "tag": "077507",
-    "name": "(E)-HC2CHCHCN",
-    "url": "https://cdms.astro.uni-koeln.de/cgi-bin/cdmsinfo?file=e077507.cat"
-   },
-   {
-    "catalog": "CDMS",
-    "tag": "077508",
-    "name": "(Z)-HC2CHCHCN",
-    "url": "https://cdms.astro.uni-koeln.de/cgi-bin/cdmsinfo?file=e077508.cat"
-   }
-  ]
- },
- {
   "label": "H2CCHC3N",
   "name": "vinylcyanoacetylene",
   "formula": "H2CCHC3N",
@@ -15998,51 +15546,6 @@
     "tag": "071508",
     "name": "C2H5NCO",
     "url": "https://cdms.astro.uni-koeln.de/cgi-bin/cdmsinfo?file=e071508.cat"
-   }
-  ]
- },
- {
-  "label": "CH3CHCHCN",
-  "name": "crotonitrile",
-  "formula": "CH3CHCHCN",
-  "A": 38054.0,
-  "B": 2297.0,
-  "C": 2195.0,
-  "mua": 4.35,
-  "smiles": "CC=CC#N",
-  "smilesfrom": "by hand",
-  "notes": "Both the trans- and cis-conformers are reported. Parameters here are for the A-state of the trans version, which is lower in energy.  Dipole moments obtained from Beaudet 1963 J Chem Phys 38, 2548 and Suzuki & Kozima 1970 JMS 33, 407",
-  "labrefs": [
-   "Lesarri et al. 1995 JMS 172, 520",
-   "McCarthy et al. 2020 J Phys Chem A 124, 5170"
-  ],
-  "origin": "astromol",
-  "detections": [
-   {
-    "environment": "ism",
-    "year": 2022,
-    "sources": [
-     "TMC-1"
-    ],
-    "telescopes": [
-     "Yebes RT40-m Telescope"
-    ],
-    "wavelengths": [
-     "cm"
-    ],
-    "references": [
-     "Cernicharo et al. 2022 A&A 663, L5"
-    ],
-    "origin": "astromol"
-   }
-  ],
-  "pubchem": 2,
-  "spectra": [
-   {
-    "catalog": "CDMS",
-    "tag": "067513",
-    "name": "E-CH3CHCHCN",
-    "url": "https://cdms.astro.uni-koeln.de/cgi-bin/cdmsinfo?file=e067513.cat"
    }
   ]
  },
@@ -17279,51 +16782,6 @@
   ]
  },
  {
-  "label": "cC5H4CCH2",
-  "name": "fulveneallene",
-  "formula": "C5H4CCH2",
-  "cyclic": true,
-  "A": 8181.0,
-  "B": 1887.0,
-  "C": 1549.0,
-  "mua": 0.69,
-  "smiles": "C=C=C1C=CC=C1",
-  "smilesfrom": "by hand",
-  "labrefs": [
-   "Sakaizumi et al. 1993 JMS 159, 112",
-   "McCarthy et al. 2020 J Phys Chem A 124, 5170"
-  ],
-  "origin": "astromol",
-  "detections": [
-   {
-    "environment": "ism",
-    "year": 2022,
-    "sources": [
-     "TMC-1"
-    ],
-    "telescopes": [
-     "Yebes RT40-m Telescope"
-    ],
-    "wavelengths": [
-     "cm"
-    ],
-    "references": [
-     "Cernicharo et al. 2022 A&A 663, L9"
-    ],
-    "origin": "astromol"
-   }
-  ],
-  "pubchem": 1,
-  "spectra": [
-   {
-    "catalog": "CDMS",
-    "tag": "090502",
-    "name": "c-C5H4C2H2",
-    "url": "https://cdms.astro.uni-koeln.de/cgi-bin/cdmsinfo?file=e090502.cat"
-   }
-  ]
- },
- {
   "label": "CH3OCH2CH2OH",
   "name": "2-methoxyethanol",
   "formula": "CH3OCH2CH2OH",
@@ -17784,7 +17242,7 @@
      "NGC 7023"
     ],
     "telescopes": [
-     "Spizter"
+     "Spitzer"
     ],
     "wavelengths": [
      "IR"
@@ -17817,7 +17275,7 @@
      "NGC 7023"
     ],
     "telescopes": [
-     "Spizter"
+     "Spitzer"
     ],
     "wavelengths": [
      "IR"
@@ -17852,7 +17310,7 @@
      "TC 1"
     ],
     "telescopes": [
-     "Spizter"
+     "Spitzer"
     ],
     "wavelengths": [
      "IR"
@@ -17915,6 +17373,49 @@
   "pubchem": 8255
  },
  {
+  "label": "E-HNCHCN",
+  "name": "E-cyanomethanimine",
+  "formula": "HNCHCN",
+  "A": 62700.4,
+  "B": 4972.046,
+  "C": 4600.295,
+  "mua": 3.3,
+  "mub": 2.5,
+  "smiles": "[H]/N=C/C#N",
+  "smilesfrom": "by hand",
+  "labrefs": [
+   "Zaleski et al. 2013 ApJ 765, L10"
+  ],
+  "origin": "astromol",
+  "detections": [
+   {
+    "environment": "ism",
+    "year": 2013,
+    "sources": [
+     "Sgr B2"
+    ],
+    "telescopes": [
+     "Green Bank Telescope"
+    ],
+    "wavelengths": [
+     "cm"
+    ],
+    "references": [
+     "Zaleski et al. 2013 ApJ 765, L10"
+    ],
+    "origin": "astromol"
+   }
+  ],
+  "spectra": [
+   {
+    "catalog": "CDMS",
+    "tag": "054512",
+    "name": "E-HNCHCN",
+    "url": "https://cdms.astro.uni-koeln.de/cgi-bin/cdmsinfo?file=e054512.cat"
+   }
+  ]
+ },
+ {
   "label": "NCCHCS",
   "name": "cyanothioketene",
   "formula": "NCCHCS",
@@ -17955,6 +17456,51 @@
     "tag": "083508",
     "name": "NCHCCS",
     "url": "https://cdms.astro.uni-koeln.de/cgi-bin/cdmsinfo?file=e083508.cat"
+   }
+  ]
+ },
+ {
+  "label": "E-CH3CHCHCN",
+  "name": "trans-crotononitrile",
+  "formula": "CH3CHCHCN",
+  "A": 38054.0,
+  "B": 2297.0,
+  "C": 2195.0,
+  "mua": 4.35,
+  "smiles": "C/C=C/C#N",
+  "smilesfrom": "by hand",
+  "notes": "Both the trans- and cis-conformers are reported. Parameters here are for the A-state of the trans version, which is lower in energy.  Dipole moments obtained from Beaudet 1963 J Chem Phys 38, 2548 and Suzuki & Kozima 1970 JMS 33, 407",
+  "labrefs": [
+   "Lesarri et al. 1995 JMS 172, 520",
+   "McCarthy et al. 2020 J Phys Chem A 124, 5170"
+  ],
+  "origin": "astromol",
+  "detections": [
+   {
+    "environment": "ism",
+    "year": 2022,
+    "sources": [
+     "TMC-1"
+    ],
+    "telescopes": [
+     "Yebes RT40-m Telescope"
+    ],
+    "wavelengths": [
+     "cm"
+    ],
+    "references": [
+     "Cernicharo et al. 2022 A&A 663, L5"
+    ],
+    "origin": "astromol"
+   }
+  ],
+  "pubchem": 637921,
+  "spectra": [
+   {
+    "catalog": "CDMS",
+    "tag": "067513",
+    "name": "E-CH3CHCHCN",
+    "url": "https://cdms.astro.uni-koeln.de/cgi-bin/cdmsinfo?file=e067513.cat"
    }
   ]
  },
@@ -18159,6 +17705,36 @@
    }
   ],
   "smiles": "O=[Cr]",
+  "smilesfrom": "by hand"
+ },
+ {
+  "label": "Z-HNCHCN",
+  "name": "Z-cyanomethanimine",
+  "formula": "HNCHCN",
+  "origin": "astrochymist",
+  "detections": [
+   {
+    "environment": "ism",
+    "status": "confirmed",
+    "origin": "astrochymist",
+    "year": 2019,
+    "sources": [
+     "G+0.693"
+    ],
+    "references": [
+     "Rivilla et al. 2019 MNRASL 483, L114"
+    ]
+   }
+  ],
+  "spectra": [
+   {
+    "catalog": "CDMS",
+    "tag": "054513",
+    "name": "Z-HNCHCN",
+    "url": "https://cdms.astro.uni-koeln.de/cgi-bin/cdmsinfo?file=e054513.cat"
+   }
+  ],
+  "smiles": "[H]/N=C\\C#N",
   "smilesfrom": "by hand"
  },
  {
@@ -18465,38 +18041,6 @@
   "smilesfrom": "PubChem"
  },
  {
-  "label": "c-C3H2S",
-  "name": "cyclopropenthione",
-  "formula": "C3H2S",
-  "cyclic": true,
-  "origin": "astrochymist",
-  "detections": [
-   {
-    "environment": "ism",
-    "status": "confirmed",
-    "origin": "astrochymist",
-    "year": 2025,
-    "sources": [
-     "TMC-1"
-    ],
-    "references": [
-     "Remijan et al. 2025 ApJ 982, 191"
-    ]
-   }
-  ],
-  "pubchem": 23201542,
-  "spectra": [
-   {
-    "catalog": "CDMS",
-    "tag": "070516",
-    "name": "c-H2C3S",
-    "url": "https://cdms.astro.uni-koeln.de/cgi-bin/cdmsinfo?file=e070516.cat"
-   }
-  ],
-  "smiles": "C1=CC1=S",
-  "smilesfrom": "PubChem"
- },
- {
   "label": "2-C4H5CN",
   "name": "2-cyano-1,3-butadiene",
   "formula": "C4H5CN",
@@ -18610,38 +18154,6 @@
    }
   ],
   "smiles": "C=C=C=O",
-  "smilesfrom": "PubChem"
- },
- {
-  "label": "c-C11H8",
-  "name": "cyclopent(c,d)indene",
-  "formula": "C11H8",
-  "cyclic": true,
-  "origin": "astrochymist",
-  "detections": [
-   {
-    "environment": "ism",
-    "status": "confirmed",
-    "origin": "astrochymist",
-    "year": 2026,
-    "sources": [
-     "TMC-1"
-    ],
-    "references": [
-     "Fuentetaja et al. 2026 A&A 706, L10"
-    ]
-   }
-  ],
-  "pubchem": 12578198,
-  "spectra": [
-   {
-    "catalog": "CDMS",
-    "tag": "140502",
-    "name": "1H-cyclopent[cd]indene, c-C11H8",
-    "url": "https://cdms.astro.uni-koeln.de/cgi-bin/cdmsinfo?file=e140502.cat"
-   }
-  ],
-  "smiles": "C1C=C2C=CC3=CC=CC1=C23",
   "smilesfrom": "PubChem"
  },
  {
@@ -19624,67 +19136,6 @@
   ]
  },
  {
-  "label": "HNCHCN",
-  "name": "C-cyanomethanimine",
-  "formula": "HNCHCN",
-  "B": 1389.0,
-  "mua": 3.3,
-  "mub": 2.5,
-  "smiles": "N=CC#N",
-  "smilesfrom": "by hand",
-  "labrefs": [
-   "Zaleski et al. 2013 ApJ 765, L9"
-  ],
-  "origin": "astromol",
-  "detections": [
-   {
-    "environment": "ism",
-    "year": 2013,
-    "sources": [
-     "Sgr B2"
-    ],
-    "telescopes": [
-     "Green Bank Telescope"
-    ],
-    "wavelengths": [
-     "cm"
-    ],
-    "references": [
-     "Zaleski et al. 2013 ApJ 765, L9",
-     "Loomis et al. 2013 ApJL 765, L10"
-    ],
-    "origin": "astromol"
-   },
-   {
-    "environment": "ism",
-    "notes": "Z isomer",
-    "status": "confirmed",
-    "origin": "astrochymist",
-    "year": 2019,
-    "sources": [
-     "G+0.693"
-    ],
-    "references": [
-     "Rivilla et al. 2019 MNRASL 483, L114"
-    ]
-   }
-  ],
-  "spectra": [
-   {
-    "catalog": "CDMS",
-    "tag": "054512",
-    "name": "E-HNCHCN",
-    "url": "https://cdms.astro.uni-koeln.de/cgi-bin/cdmsinfo?file=e054512.cat"
-   },
-   {
-    "catalog": "CDMS",
-    "tag": "054513",
-    "name": "Z-HNCHCN",
-    "url": "https://cdms.astro.uni-koeln.de/cgi-bin/cdmsinfo?file=e054513.cat"
-   }
-  ]
- },
- {
   "label": "CaS",
   "name": "calcium sulfide",
   "formula": "CaS",
@@ -19955,7 +19406,7 @@
  },
  {
   "label": "CO(CH2OH)2",
-  "name": "dihydroxyacetone",
+  "name": "1,3-dihydroxyacetone",
   "formula": "CO(CH2OH)2",
   "origin": "astrochymist",
   "detections": [
@@ -20016,7 +19467,7 @@
  },
  {
   "label": "NCN",
-  "name": "cyanonitrene",
+  "name": "cyanonitrene radical",
   "formula": "NCN",
   "origin": "astrochymist",
   "detections": [
@@ -20930,5 +20381,577 @@
     "url": "https://cdms.astro.uni-koeln.de/cgi-bin/cdmsinfo?file=e075501.cat"
    }
   ]
+ },
+ {
+  "label": "Z-CH3CHCHCN",
+  "name": "cis-crotononitrile",
+  "formula": "CH3CHCHCN",
+  "origin": "astrochymist",
+  "detections": [
+   {
+    "environment": "ism",
+    "status": "confirmed",
+    "origin": "astrochymist",
+    "year": 2022,
+    "sources": [
+     "TMC-1"
+    ],
+    "references": [
+     "Cernicharo et al. 2022 A&A 663, L5"
+    ]
+   }
+  ],
+  "pubchem": 643774,
+  "smiles": "C/C=C\\C#N",
+  "smilesfrom": "by hand"
+ },
+ {
+  "label": "HC3HNH",
+  "name": "Z-propargylimine",
+  "formula": "HC3HNH",
+  "A": 54640.0,
+  "B": 4862.0,
+  "C": 4458.0,
+  "mua": 2.14,
+  "mub": 0.17,
+  "smiles": "[H]/N=C\\C#C",
+  "smilesfrom": "by hand",
+  "labrefs": [
+   "Bizzocchi et al. 2020 A&A 640, A98",
+   "Kroto et al. 1984 J. Chem. Soc. Chem. Comm. 993",
+   "Sugie et al. 1985 JMS 111, 83",
+   "McNaughton et al. 1988 J. Mol. Struct. 190, 195."
+  ],
+  "origin": "astromol",
+  "detections": [
+   {
+    "environment": "ism",
+    "year": 2020,
+    "sources": [
+     "G+0.693-0.027"
+    ],
+    "telescopes": [
+     "IRAM 30-m"
+    ],
+    "wavelengths": [
+     "mm"
+    ],
+    "references": [
+     "Bizzocchi et al. 2020 A&A 640, A98"
+    ],
+    "origin": "astromol"
+   }
+  ],
+  "pubchem": 12913457,
+  "spectra": [
+   {
+    "catalog": "CDMS",
+    "tag": "053523",
+    "name": "Z-HC3HNH",
+    "url": "https://cdms.astro.uni-koeln.de/cgi-bin/cdmsinfo?file=e053523.cat"
+   }
+  ]
+ },
+ {
+  "label": "HOCHCHOH",
+  "name": "Z-1,2-ethenediol",
+  "formula": "HOCHCHOH",
+  "A": 19507.0,
+  "B": 6312.0,
+  "C": 4772.0,
+  "mua": 1.96,
+  "mub": 0.62,
+  "smiles": "C(=C\\O)\\O",
+  "smilesfrom": "PubChem",
+  "labrefs": [
+   "Melosso et al. 2022 Chem Comm 58, 2750"
+  ],
+  "origin": "astromol",
+  "detections": [
+   {
+    "environment": "ism",
+    "year": 2022,
+    "sources": [
+     "G+0.693-0.027"
+    ],
+    "telescopes": [
+     "Yebes RT40-m Telescope",
+     "IRAM 30-m"
+    ],
+    "wavelengths": [
+     "cm",
+     "mm"
+    ],
+    "references": [
+     "Rivilla et al. 2022 ApJL 929, L11"
+    ],
+    "origin": "astromol"
+   }
+  ],
+  "pubchem": 3036388
+ },
+ {
+  "label": "HCCCHCHCN",
+  "name": "trans-cyanovinylacetylene",
+  "formula": "HCCCHCHCN",
+  "A": 46226.0,
+  "B": 1472.154,
+  "C": 1426.249,
+  "mua": 4.2,
+  "mub": 0.6,
+  "smiles": "C#C/C=C/C#N",
+  "smilesfrom": "PubChem",
+  "labrefs": [
+   "Halter et al. 2001 JACS 123, 12353",
+   "Thorwirth et al. 2004 J Mol Spectrosc 225, 93",
+   "McCarthy et al. 2020 J Phys Chem A 124, 5170"
+  ],
+  "origin": "astromol",
+  "detections": [
+   {
+    "environment": "ism",
+    "year": 2021,
+    "sources": [
+     "TMC-1"
+    ],
+    "telescopes": [
+     "Green Bank Telescope"
+    ],
+    "wavelengths": [
+     "cm"
+    ],
+    "references": [
+     "Lee et al. 2021 ApJL 908, L11"
+    ],
+    "origin": "astromol"
+   }
+  ],
+  "pubchem": 14788964,
+  "spectra": [
+   {
+    "catalog": "CDMS",
+    "tag": "077507",
+    "name": "(E)-HC2CHCHCN",
+    "url": "https://cdms.astro.uni-koeln.de/cgi-bin/cdmsinfo?file=e077507.cat"
+   }
+  ]
+ },
+ {
+  "label": "c-C11H8",
+  "name": "cyclopent(c,d)indene",
+  "formula": "C11H8",
+  "cyclic": true,
+  "origin": "astrochymist",
+  "detections": [
+   {
+    "environment": "ism",
+    "status": "confirmed",
+    "origin": "astrochymist",
+    "year": 2026,
+    "sources": [
+     "TMC-1"
+    ],
+    "references": [
+     "Fuentetaja et al. 2026 A&A 706, L10"
+    ]
+   }
+  ],
+  "pubchem": 12578198,
+  "pah": true,
+  "spectra": [
+   {
+    "catalog": "CDMS",
+    "tag": "140502",
+    "name": "1H-cyclopent[cd]indene, c-C11H8",
+    "url": "https://cdms.astro.uni-koeln.de/cgi-bin/cdmsinfo?file=e140502.cat"
+   }
+  ],
+  "smiles": "C1C=C2C=CC3=CC=CC1=C23",
+  "smilesfrom": "PubChem"
+ },
+ {
+  "label": "PN",
+  "name": "phosphorus nitride",
+  "formula": "PN",
+  "B": 23495.0,
+  "mua": 2.7,
+  "smiles": "N#P",
+  "smilesfrom": "by hand",
+  "notes": "*Confirmed in Turner & Bally 1987 ApJ 321, L75 and Ziurys 1987 ApJ 321 L81",
+  "labrefs": [
+   "Wyse et al. 1972 JCP 57, 1106"
+  ],
+  "origin": "astromol",
+  "detections": [
+   {
+    "environment": "ism",
+    "year": 1987,
+    "sources": [
+     "TMC-1",
+     "Orion",
+     "W51",
+     "Sgr B2"
+    ],
+    "telescopes": [
+     "NRAO/ARO 12-m Telescope",
+     "Five College Radio Observatory 14-m Telescope",
+     "Caltech Owens Valley Radio Observatory Millimeter Array"
+    ],
+    "wavelengths": [
+     "mm"
+    ],
+    "references": [
+     "Sutton et al. 1985 ApJS 58, 341",
+     "Turner & Bally 1987 ApJ 321, L75",
+     "Ziurys 1987 ApJ 321, L81"
+    ],
+    "origin": "astromol"
+   },
+   {
+    "environment": "exgal",
+    "sources": [
+     "NGC 253"
+    ],
+    "references": [
+     "Haasler et al. 2022 A&A 659, A158"
+    ],
+    "origin": "astromol"
+   }
+  ],
+  "spectra": [
+   {
+    "catalog": "CDMS",
+    "tag": "045511",
+    "name": "PN v = 0 - 5",
+    "url": "https://cdms.astro.uni-koeln.de/cgi-bin/cdmsinfo?file=e045511.cat"
+   },
+   {
+    "catalog": "JPL",
+    "tag": "045013",
+    "name": "PN v=0-4",
+    "url": "https://spec.jpl.nasa.gov/ftp/pub/catalog/doc/d045013.pdf"
+   }
+  ]
+ },
+ {
+  "label": "PO",
+  "name": "phosphorus oxide",
+  "formula": "PO",
+  "B": 21900.0,
+  "mua": 1.9,
+  "smiles": "O=[P]",
+  "smilesfrom": "by hand",
+  "labrefs": [
+   "Bailleux et al. 2002 JMS 216, 465"
+  ],
+  "origin": "astromol",
+  "detections": [
+   {
+    "environment": "ism",
+    "year": 2007,
+    "sources": [
+     "VY Ca Maj"
+    ],
+    "telescopes": [
+     "ARO 10-m Submillimeter Telescope"
+    ],
+    "wavelengths": [
+     "mm"
+    ],
+    "references": [
+     "Tenenbaum et al. 2007 ApJ 666, L29"
+    ],
+    "origin": "astromol"
+   },
+   {
+    "environment": "comet",
+    "status": "confirmed",
+    "origin": "astrochymist",
+    "year": 2020,
+    "sources": [
+     "67P/Churyumov-Gerasimenko"
+    ],
+    "wavelengths": [
+     "Mass spec."
+    ],
+    "references": [
+     "Rivilla et al. 2020 MNRAS 492, 1180"
+    ]
+   }
+  ],
+  "spectra": [
+   {
+    "catalog": "CDMS",
+    "tag": "047507",
+    "name": "PO, v = 0",
+    "url": "https://cdms.astro.uni-koeln.de/cgi-bin/cdmsinfo?file=e047507.cat"
+   },
+   {
+    "catalog": "CDMS",
+    "tag": "047519",
+    "name": "PO, v = 1, 2",
+    "url": "https://cdms.astro.uni-koeln.de/cgi-bin/cdmsinfo?file=e047519.cat"
+   },
+   {
+    "catalog": "CDMS",
+    "tag": "047520",
+    "name": "PO, v = 3-5",
+    "url": "https://cdms.astro.uni-koeln.de/cgi-bin/cdmsinfo?file=e047520.cat"
+   },
+   {
+    "catalog": "JPL",
+    "tag": "047006",
+    "name": "PO",
+    "url": "https://spec.jpl.nasa.gov/ftp/pub/catalog/doc/d047006.pdf"
+   }
+  ]
+ },
+ {
+  "label": "CaC2",
+  "name": "calcium dicarbide",
+  "formula": "CaC2",
+  "A": 52371.0,
+  "B": 7551.0,
+  "C": 6583.0,
+  "mua": 11.1,
+  "smiles": "[Ca]1C#C1",
+  "smilesfrom": "by hand",
+  "labrefs": [
+   "Gupta et al. 2024 ApJL 966, L28"
+  ],
+  "origin": "astromol",
+  "detections": [
+   {
+    "environment": "ism",
+    "year": 2024,
+    "sources": [
+     "IRC+10216"
+    ],
+    "telescopes": [
+     "Green Bank Telescope",
+     "Yebes RT40-m Telescope",
+     "IRAM 30-m"
+    ],
+    "wavelengths": [
+     "cm",
+     "mm"
+    ],
+    "references": [
+     "Gupta et al. 2024 ApJL 966, L28"
+    ],
+    "origin": "astromol"
+   }
+  ],
+  "spectra": [
+   {
+    "catalog": "CDMS",
+    "tag": "064528",
+    "name": "CaC2",
+    "url": "https://cdms.astro.uni-koeln.de/cgi-bin/cdmsinfo?file=e064528.cat"
+   }
+  ]
+ },
+ {
+  "label": "cC5H4CCH2",
+  "name": "fulvenallene",
+  "formula": "C5H4CCH2",
+  "cyclic": true,
+  "A": 8181.0,
+  "B": 1887.0,
+  "C": 1549.0,
+  "mua": 0.69,
+  "smiles": "C=C=C1C=CC=C1",
+  "smilesfrom": "by hand",
+  "labrefs": [
+   "Sakaizumi et al. 1993 JMS 159, 112",
+   "McCarthy et al. 2020 J Phys Chem A 124, 5170"
+  ],
+  "origin": "astromol",
+  "detections": [
+   {
+    "environment": "ism",
+    "year": 2022,
+    "sources": [
+     "TMC-1"
+    ],
+    "telescopes": [
+     "Yebes RT40-m Telescope"
+    ],
+    "wavelengths": [
+     "cm"
+    ],
+    "references": [
+     "Cernicharo et al. 2022 A&A 663, L9"
+    ],
+    "origin": "astromol"
+   }
+  ],
+  "pubchem": 1,
+  "spectra": [
+   {
+    "catalog": "CDMS",
+    "tag": "090502",
+    "name": "c-C5H4C2H2",
+    "url": "https://cdms.astro.uni-koeln.de/cgi-bin/cdmsinfo?file=e090502.cat"
+   }
+  ]
+ },
+ {
+  "label": "HNO",
+  "name": "nitroxyl",
+  "formula": "HNO",
+  "A": 553899.0,
+  "B": 42313.0,
+  "C": 39165.0,
+  "mua": 1.0,
+  "mub": 1.3,
+  "smiles": "N=O",
+  "smilesfrom": "by hand",
+  "labrefs": [
+   "Saito & Takagi 1973 JMS 47, 99"
+  ],
+  "origin": "astromol",
+  "detections": [
+   {
+    "environment": "ism",
+    "year": 1977,
+    "sources": [
+     "Sgr B2",
+     "NGC 2024"
+    ],
+    "telescopes": [
+     "NRAO 36-ft Telescope"
+    ],
+    "wavelengths": [
+     "mm"
+    ],
+    "references": [
+     "Ulich et al. 1977 ApJ 217, L105",
+     "Hollis et al. 1991 Atoms ions molecules: New results in spectral line astrophysics ASP Conf Ser 16, 407",
+     "Snyder et al. 1993 ApJ 403, L17",
+     "Ziurys et al. 1994 ApJ 430, 706"
+    ],
+    "origin": "astromol"
+   }
+  ],
+  "spectra": [
+   {
+    "catalog": "JPL",
+    "tag": "031005",
+    "name": "HNO",
+    "url": "https://spec.jpl.nasa.gov/ftp/pub/catalog/doc/d031005.pdf"
+   }
+  ]
+ },
+ {
+  "label": "NH3D+",
+  "name": "deuterated ammonium ion",
+  "formula": "NH3D+",
+  "A": 175439.0,
+  "B": 131412.0,
+  "C": 131412.0,
+  "mua": 0.3,
+  "smiles": "[2H][NH3+]",
+  "smilesfrom": "by hand",
+  "notes": "*Confirmed in Marcelino et al. 2018 A&A 612, L10",
+  "labrefs": [
+   "Gupta et al. 2013 ApJ 778, L1"
+  ],
+  "origin": "astromol",
+  "detections": [
+   {
+    "environment": "ism",
+    "year": 2013,
+    "sources": [
+     "Orion",
+     "B1-b"
+    ],
+    "telescopes": [
+     "IRAM 30-m"
+    ],
+    "wavelengths": [
+     "mm"
+    ],
+    "references": [
+     "Gupta et al. 2013 ApJ 778, L1",
+     "Cernicharo et al. 2013 ApJ 771, L10",
+     "Doménech et al. 2013 ApJ 771, L11"
+    ],
+    "origin": "astromol"
+   }
+  ]
+ },
+ {
+  "label": "HMgCCCN",
+  "name": "hydromagnesium cyanoacetylide",
+  "formula": "HMgCCCN",
+  "B": 1320.0,
+  "mua": 4.5,
+  "smiles": "[MgH]C#CC#N",
+  "smilesfrom": "by hand",
+  "notes": "Detection based on calculations",
+  "labrefs": [
+   "Cabezas et al. 2023 A&A 672, L12"
+  ],
+  "origin": "astromol",
+  "detections": [
+   {
+    "environment": "ism",
+    "year": 2023,
+    "sources": [
+     "IRC+10216"
+    ],
+    "telescopes": [
+     "Yebes RT40-m Telescope"
+    ],
+    "wavelengths": [
+     "cm"
+    ],
+    "references": [
+     "Cabezas et al. 2023 A&A 672, L12"
+    ],
+    "origin": "astromol"
+   }
+  ],
+  "spectra": [
+   {
+    "catalog": "CDMS",
+    "tag": "075520",
+    "name": "HMgC3N",
+    "url": "https://cdms.astro.uni-koeln.de/cgi-bin/cdmsinfo?file=e075520.cat"
+   }
+  ]
+ },
+ {
+  "label": "c-C3H2S",
+  "name": "cyclopropenethione",
+  "formula": "C3H2S",
+  "cyclic": true,
+  "origin": "astrochymist",
+  "detections": [
+   {
+    "environment": "ism",
+    "status": "confirmed",
+    "origin": "astrochymist",
+    "year": 2025,
+    "sources": [
+     "TMC-1"
+    ],
+    "references": [
+     "Remijan et al. 2025 ApJ 982, 191"
+    ]
+   }
+  ],
+  "pubchem": 23201542,
+  "spectra": [
+   {
+    "catalog": "CDMS",
+    "tag": "070516",
+    "name": "c-H2C3S",
+    "url": "https://cdms.astro.uni-koeln.de/cgi-bin/cdmsinfo?file=e070516.cat"
+   }
+  ],
+  "smiles": "C1=CC1=S",
+  "smilesfrom": "PubChem"
  }
 ]

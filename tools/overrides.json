@@ -12,7 +12,11 @@
       "name": "ethynyl cyclopropenylidene"
     },
     "HNCHCN": {
-      "name": "C-cyanomethanimine"
+      "label": "E-HNCHCN",
+      "name": "E-cyanomethanimine",
+      "A": 62700.4,
+      "B": 4972.046,
+      "C": 4600.295
     },
     "CaS": {
       "name": "calcium sulfide"
@@ -36,13 +40,13 @@
       "name": "iron monoxide"
     },
     "CO(CH2OH)2": {
-      "name": "dihydroxyacetone"
+      "name": "1,3-dihydroxyacetone"
     },
     "S2": {
       "name": "disulfur"
     },
     "NCN": {
-      "name": "cyanonitrene"
+      "name": "cyanonitrene radical"
     },
     "CH2+": {
       "name": "methylene cation"
@@ -152,9 +156,69 @@
     },
     "HC4NC": {
       "name": "isocyanodiacetylene"
+    },
+    "CH3CHCHCN": {
+      "label": "E-CH3CHCHCN",
+      "name": "trans-crotononitrile",
+      "pubchem": 637921
+    },
+    "Z-CH3CHCHCN": {
+      "cyclic": false,
+      "pubchem": 643774
+    },
+    "HC3HNH": {
+      "name": "Z-propargylimine"
+    },
+    "HOCHCHOH": {
+      "name": "Z-1,2-ethenediol"
+    },
+    "HCCCHCHCN": {
+      "name": "trans-cyanovinylacetylene",
+      "A": 46226.0,
+      "B": 1472.154,
+      "C": 1426.249
+    },
+    "c-C11H8": {
+      "pah": true
+    },
+    "PN": {
+      "name": "phosphorus nitride"
+    },
+    "PO": {
+      "name": "phosphorus oxide"
+    },
+    "CaC2": {
+      "name": "calcium dicarbide"
+    },
+    "cC5H4CCH2": {
+      "name": "fulvenallene"
+    },
+    "HNO": {
+      "name": "nitroxyl"
+    },
+    "NH3D+": {
+      "name": "deuterated ammonium ion"
+    },
+    "HMgCCCN": {
+      "name": "hydromagnesium cyanoacetylide"
+    },
+    "c-C3H2S": {
+      "name": "cyclopropenethione"
     }
   },
   "sources": {},
+  "telescopes": {
+    "Spizter": {
+      "name": "Spitzer"
+    },
+    "Plateu de Bure Interferometer": {
+      "name": "Plateau de Bure Interferometer"
+    },
+    "Yebes RT40-m Telescope": {
+      "diameter": 40,
+      "latitude": 40.525208
+    }
+  },
   "citations": {
     "Saito and Amano 1970 JMS34, 383": "Saito & Amano 1970 JMS 34, 383",
     "McCarthy et al. JCP 110, 1064": "McCarthy et al. 1999 JCP 110, 1064",
@@ -162,6 +226,8 @@
     "Kessler et al. Phys Rev 79, 54": "Kessler et al. 1950 Phys Rev 79, 54",
     "Avery et al. 1976 ApJ 205 L173": "Avery et al. 1976 ApJ 205, L173",
     "Kasai & Myers JCP 30, 1096": "Kasai & Myers 1959 JCP 30, 1096",
-    "Lindenmayer et al. 1988 JMS 128 172": "Lindenmayer et al. 1988 JMS 128, 172"
+    "Lindenmayer et al. 1988 JMS 128 172": "Lindenmayer et al. 1988 JMS 128, 172",
+    "Zaleski et al. 2013 ApJ 765, L9": "Zaleski et al. 2013 ApJ 765, L10",
+    "Loomis et al. 2013 ApJL 765, L10": "Loomis et al. 2013 ApJL 765, L9"
   }
 }
