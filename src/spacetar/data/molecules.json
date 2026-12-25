@@ -20571,7 +20571,7 @@
  },
  {
   "label": "PN",
-  "name": "phosphorus nitride",
+  "name": "phosphorus mononitride",
   "formula": "PN",
   "B": 23495.0,
   "mua": 2.7,
@@ -20635,7 +20635,7 @@
  },
  {
   "label": "PO",
-  "name": "phosphorus oxide",
+  "name": "phosphorus monoxide",
   "formula": "PO",
   "B": 21900.0,
   "mua": 1.9,
