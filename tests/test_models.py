@@ -1,4 +1,6 @@
-"""Tests for spacetar.models: what records can do, besides holding data."""
+"""
+Tests for spacetar.models: what records can do, besides holding data.
+"""
 
 import sys
 

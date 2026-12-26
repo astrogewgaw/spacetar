@@ -1,4 +1,6 @@
-"""Tests for spacetar.database, and for the data itself."""
+"""
+Tests for spacetar.database, and for the data itself.
+"""
 
 import json
 import shutil

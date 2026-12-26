@@ -1,4 +1,6 @@
-"""Tests for spacetar.search."""
+"""
+Tests for spacetar.search.
+"""
 
 import pytest
 

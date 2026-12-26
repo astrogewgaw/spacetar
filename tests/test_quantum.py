@@ -1,4 +1,6 @@
-"""Tests for spacetar.quantum."""
+"""
+Tests for spacetar.quantum.
+"""
 
 import math
 

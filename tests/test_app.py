@@ -1,4 +1,6 @@
-"""Tests for the CLI."""
+"""
+Tests for the CLI.
+"""
 
 import json
 

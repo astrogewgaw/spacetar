@@ -1,1 +1,3 @@
-"""The command line interface."""
+"""
+The command line interface.
+"""

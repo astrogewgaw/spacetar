@@ -1,4 +1,6 @@
-"""Tests for spacetar.chimie."""
+"""
+Tests for spacetar.chimie.
+"""
 
 import pytest
 
