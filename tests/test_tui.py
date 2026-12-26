@@ -55,15 +55,15 @@ async def test_tabs():
             counts[name] = screen.table.row_count
             await pilot.press("tab")
         await pilot.pause()
-        assert screen.tab == "Everything"
+        assert screen.tab == "Molecules"
         await pilot.press("shift+tab")
         await pilot.pause()
         assert screen.tab == "References"
     lib = library()
     assert counts["Molecules"] == len([m for m in lib.molecules if not m.parent])
-    assert counts["Everything"] == sum(
-        v for k, v in counts.items() if k != "Everything"
-    )
+    assert counts["Sources"] == len(lib.sources)
+    assert counts["Telescopes"] == len(lib.telescopes)
+    assert counts["References"] == len(lib.references)
 
 
 async def test_search():
@@ -76,7 +76,7 @@ async def test_search():
         assert isinstance(screen, MainScreen)
         await search(pilot, "ethanol")
         found = find("ethanol")
-        assert screen.table.row_count == len(found["Everything"])
+        assert screen.table.row_count == len(found["Molecules"])
         label = screen.query_one("Tabs #molecules", Tab).label_text
         assert label == f"Molecules ({len(found['Molecules'])})"
         assert screen.query_one("Tabs #sources").has_class("empty")
@@ -86,7 +86,7 @@ async def test_search():
         await pilot.app.workers.wait_for_complete()
         await pilot.pause(0.1)
         assert screen.query_one(Input).value == ""
-        assert screen.table.row_count == len(find("")["Everything"])
+        assert screen.table.row_count == len(find("")["Molecules"])
 
 
 async def test_typing():
@@ -148,7 +148,7 @@ async def test_save(tmp_path):
 
     async with Spacetar().run_test() as pilot:
         await search(pilot, "ethanol")
-        await pilot.press("enter", "tab", "ctrl+s", "ctrl+s")
+        await pilot.press("enter", "ctrl+s", "ctrl+s")
         await pilot.pause()
         status = str(pilot.app.screen.query_one(StatusBar).render())
     saved = json.loads((tmp_path / "spacetar.json").read_text(encoding="utf-8"))
@@ -194,7 +194,7 @@ async def test_small():
         screen = pilot.app.screen
         assert not screen.query_one("#legend").display
         assert screen.query_one("#status").region.bottom == 24
-        assert screen.query_one("#everything").region.height >= 8
+        assert screen.query_one("#molecules").region.height >= 8
         assert screen.query_one(Tabs).region.width <= 80
 
 
@@ -206,7 +206,7 @@ def test_find():
     assert find("ethanol")["Molecules"][0].name == "ethanol"
     for formula in ("C2H5OH", "CH₃CH₂OH"):
         assert "ethanol" in [m.name for m in find(formula)["Molecules"]]
-    assert find("CO")["Everything"][0].name == "carbon monoxide"
+    assert find("CO")["Molecules"][0].name == "carbon monoxide"
     assert find("snyder 1969")["References"]
 
 

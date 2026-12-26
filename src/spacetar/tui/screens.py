@@ -67,12 +67,12 @@ class MainScreen(Screen):
         yield Static("🧪 spacetar ⚗️", id="title")
         yield Tabs(*(Tab(name, id=name.lower()) for name in TABS))
         yield Input(placeholder="A name, a formula, a place, an author…", id="finder")
-        with ContentSwitcher(initial="everything", id="tables"):
+        with ContentSwitcher(initial="molecules", id="tables"):
             for name in TABS:
                 yield Records(name)
         with Horizontal(id="boxes"):
             yield Static(KEYS, id="keys", markup=False)
-            yield Static(LEGENDS["Everything"], id="legend", markup=False)
+            yield Static(LEGENDS["Molecules"], id="legend", markup=False)
         yield StatusBar(id="status")
 
     def on_mount(self) -> None:
@@ -94,7 +94,7 @@ class MainScreen(Screen):
         """
 
         active = self.query_one(Tabs).active
-        return next((name for name in TABS if name.lower() == active), "Everything")
+        return next((name for name in TABS if name.lower() == active), "Molecules")
 
     @property
     def table(self) -> Records:

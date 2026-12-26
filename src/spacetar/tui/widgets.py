@@ -12,9 +12,8 @@ from spacetar.chimie import pretty
 from spacetar.display import COLUMNS, Record
 from spacetar.models import Environment, Molecule, Reference, Source, Telescope
 
-# The tabs, and what is in each. Everything is on the first.
-TABS: dict[str, type | None] = {
-    "Everything": None,
+# The tabs, and what is in each.
+TABS: dict[str, type] = {
     "Molecules": Molecule,
     "Sources": Source,
     "Telescopes": Telescope,
@@ -22,8 +21,6 @@ TABS: dict[str, type | None] = {
 }
 
 LEGENDS = {
-    "Everything": "Molecules, the sources they are in, the telescopes that saw them, "
-    "and the papers about them.",
     "Molecules": "Year: first detected, outside the Solar System if possible\n"
     "Mass: in a.m.u.\nFound in: " + ", ".join(e.title for e in Environment),
     "Sources": "RA, Dec: position in the sky\nMolecules: how many were found there",
@@ -45,29 +42,6 @@ def title(record: Record) -> str:
             return record.citation
         case _:
             return record.name
-
-
-def about(record: Record) -> str:
-    """
-    A few words about a record.
-    """
-
-    match record:
-        case Molecule():
-            return ", ".join(e.title for e in record.environments)
-        case Source():
-            return record.kind or record.environment.title
-        case Telescope():
-            return record.kind or ""
-        case _:
-            return record.title or ""
-
-
-EVERYTHING = {
-    "Name": title,
-    "What": lambda r: type(r).__name__,
-    "About": about,
-}
 
 
 def clip(value: str, width: int = 48) -> Text:
@@ -95,8 +69,7 @@ class Records(DataTable):
         Set the columns up.
         """
 
-        kind = TABS[self.tab]
-        self.cells = EVERYTHING if kind is None else COLUMNS[kind]
+        self.cells = COLUMNS[TABS[self.tab]]
         self.add_columns(*self.cells)
 
     def fill(self, records: Sequence[Record]) -> None:

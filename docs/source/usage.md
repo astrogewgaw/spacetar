@@ -2,8 +2,8 @@
 
 ## Browsing
 
-Run `spacetar` by itself to open the terminal interface. There is one tab for
-everything, and one each for molecules, sources, telescopes and references.
+Run `spacetar` by itself to open the terminal interface. There is one tab each
+for molecules, sources, telescopes and references.
 
 | Key | What it does |
 |---|---|

@@ -32,8 +32,6 @@ Sleep 1.5s
 Tab
 Sleep 1.5s
 Tab
-Sleep 1.5s
-Tab
 Sleep 1s
 
 # Look for a drink.

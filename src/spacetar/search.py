@@ -405,9 +405,8 @@ def find(term: str) -> dict[str, Results]:
             and sameatoms(record.formula, term.strip())
         ):
             rest.append(record)
-    found = Results([*first, *rest])
+    found = [*first, *rest]
     return {
-        "Everything": found,
         "Molecules": Results(r for r in found if isinstance(r, Molecule)),
         "Sources": Results(r for r in found if isinstance(r, Source)),
         "Telescopes": Results(r for r in found if isinstance(r, Telescope)),
