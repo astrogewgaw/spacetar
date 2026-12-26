@@ -34,7 +34,7 @@
      "Swings & Rosenfeld 1937 ApJ 86, 483",
      "McKellar 1940 PASP 52, 187",
      "Adams 1941 ApJ 93, 11",
-     "Rydbeck et al. 1974 Nature 34, 479",
+     "Rydbeck et al. 1974 A&A 34, 479",
      "Sheffer & Federman 2007 ApJ 659, 1352"
     ],
     "origin": "astromol"
@@ -1576,7 +1576,8 @@
   "multiplicityfrom": "CDMS",
   "notes": "*First radio in Cernicharo et al. 2000 ApJ 534, L199",
   "labrefs": [
-   "Dixon 1959 Can J. Phys. 37, 1171 and Klaus et al. 1997 A&A 322, L1"
+   "Dixon 1959 Can J. Phys. 37, 1171",
+   "Klaus et al. 1997 A&A 322, L1"
   ],
   "origin": "astromol",
   "detections": [
@@ -1927,7 +1928,6 @@
      "UV"
     ],
     "references": [
-     "Knauth et al. 2004 Nature 409, 636",
      "Knauth et al. 2004 Nature 429, 636"
     ],
     "origin": "astromol"
@@ -2137,7 +2137,6 @@
      "mm"
     ],
     "references": [
-     "Tenenbaum & Ziurys 2009 ApJ 693, L59",
      "Tenenbaum & Ziurys 2009 ApJ 694, L59"
     ],
     "origin": "astromol"
@@ -2493,7 +2492,7 @@
     "references": [
      "Haynes et al. 2015 ApJ 806, 146",
      "Sedaghati et al. 2017 Nature 549, 238",
-     "Nugroho et al. 2017 ApJ 154, 221"
+     "Nugroho et al. 2017 AJ 154, 221"
     ],
     "origin": "astromol"
    }
@@ -2741,8 +2740,7 @@
      "mm"
     ],
     "references": [
-     "Rivilla et al. 2022 Frontiers Astron. Space Sci. 9, 829288",
-     "Rivilla et al. 2022 Front Astron Space Sci 9, 9288"
+     "Rivilla et al. 2022 Frontiers Astron. Space Sci. 9, 829288"
     ],
     "origin": "astromol"
    }
@@ -3539,7 +3537,7 @@
      "LMC"
     ],
     "references": [
-     "Hekkila et al. 1999 A&A 344, 817"
+     "Heikkilä et al. 1999 A&A 344, 817"
     ],
     "origin": "astromol"
    },
@@ -3814,7 +3812,7 @@
    {
     "environment": "ppd",
     "references": [
-     "Booth et al. 2021 ApJL 651, L6"
+     "Booth et al. 2021 A&A 651, L6"
     ],
     "origin": "astromol"
    },
@@ -5222,7 +5220,6 @@
      "mm"
     ],
     "references": [
-     "Pulliam et al. 2010 ApJ 727, L181",
      "Pulliam et al. 2010 ApJ 725, L181"
     ],
     "origin": "astromol"
@@ -5824,7 +5821,6 @@
      "cm"
     ],
     "references": [
-     "Cheung et al. 1968 PRL 25, 1701",
      "Cheung et al. 1968 Phys Rev Lett 21, 1701"
     ],
     "origin": "astromol"
@@ -7467,7 +7463,6 @@
      "mm"
     ],
     "references": [
-     "Pety et al. 2012 A&A 549, A68",
      "Pety et al. 2012 A&A 548, A68",
      "Huang et al. 2013 ApJ 768, L25",
      "Brunken et al. 2014 ApJ 783, L4"
@@ -7520,7 +7515,7 @@
   "multiplicity": 1,
   "multiplicityfrom": "electron count",
   "labrefs": [
-   "Cabezas et al. 2013 ApJ 75, 133"
+   "Cabezas et al. 2013 ApJ 775, 133"
   ],
   "origin": "astromol",
   "detections": [
@@ -7537,7 +7532,6 @@
      "mm"
     ],
     "references": [
-     "Cabezas et al. 2013 ApJ 75, 133",
      "Cabezas et al. 2013 ApJ 775, 133"
     ],
     "origin": "astromol"
@@ -8337,7 +8331,7 @@
   "multiplicityfrom": "electron count",
   "notes": "*Confirmed in Winnewisser & Churchwell 1975 ApJ 200, L33",
   "labrefs": [
-   "Zukerman et al. 1971 ApJ 163, L41",
+   "Zuckerman et al. 1971 ApJ 163, L41",
    "Bellet et al. 1971 J Mol Struct 9, 49",
    "Bellet et al. 1971 J Mol Struct 9, 65",
    "Schutte et al. 1999 A&A 343, 966"
@@ -8357,7 +8351,7 @@
      "cm"
     ],
     "references": [
-     "Zukerman et al. 1971 ApJ 163, L41",
+     "Zuckerman et al. 1971 ApJ 163, L41",
      "Winnewisser & Churchwell 1975 ApJ 200, L33",
      "Cuadrado et al. 2016 A&A 596, L1",
      "Molpeceres et al. 2025 A&A 703, A164"
@@ -8618,7 +8612,7 @@
      "C/2021 A1 (Leonard)"
     ],
     "references": [
-     "Biver et al. 2015 Sci Adv 1, 15863",
+     "Biver et al. 2015 Sci Adv 1, e1500863",
      "Biver et al. 2024 A&A 690, A271"
     ]
    }
@@ -8760,7 +8754,7 @@
   "multiplicity": 1,
   "multiplicityfrom": "electron count",
   "labrefs": [
-   "Goldhaber and Betz 1977 ApJ 279, L55"
+   "Goldhaber & Betz 1984 ApJ 279, L55"
   ],
   "origin": "astromol",
   "detections": [
@@ -8777,7 +8771,6 @@
      "IR"
     ],
     "references": [
-     "Goldhaber and Betz 1977 ApJ 279, L55",
      "Goldhaber & Betz 1984 ApJ 279, L55"
     ],
     "origin": "astromol"
@@ -8881,7 +8874,7 @@
   "multiplicityfrom": "electron count",
   "labrefs": [
    "Saito et al. 1988 ApJ 334, L113",
-   "Cabezas et al. 2021 A&A 646, 1"
+   "Cabezas et al. 2021 A&A 646, L1"
   ],
   "origin": "astromol",
   "detections": [
@@ -9611,7 +9604,6 @@
      "mm"
     ],
     "references": [
-     "Fayolle et al. 2017 Nature Astron. 1, 702",
      "Fayolle et al. 2017 Nature Astron 1, 703"
     ],
     "origin": "astromol"
@@ -11034,7 +11026,6 @@
      "cm"
     ],
     "references": [
-     "Guélin et al. 1998 A&A 355, L1",
      "Guélin et al. 1998 A&A 335, L1"
     ],
     "origin": "astromol"
@@ -12695,7 +12686,7 @@
      "Mass spec."
     ],
     "references": [
-     "Goesmann et al. 2015 Science 349, B689"
+     "Goesmann et al. 2015 Science 349, aab0689"
     ]
    }
   ],
@@ -13069,7 +13060,8 @@
    "Hirota & Morino 1960 Bull. Chem. Soc. Japan. 33, 158",
    "Cook et al. 1974 JMS 53, 370",
    "Burie et al. 1982 J Phys France 43, 1319",
-   "Cox et al. 1985 Z Natur 40a, 361;Motiyenko et al. 2019 A&A 623, A162"
+   "Cox et al. 1985 Z Natur 40a, 361",
+   "Motiyenko et al. 2019 A&A 623, A162"
   ],
   "origin": "astromol",
   "detections": [
@@ -13486,7 +13478,7 @@
      "C/2014 Q2 (Lovejoy)"
     ],
     "references": [
-     "Biver et al. 2015 Sci Adv 1, 15863"
+     "Biver et al. 2015 Sci Adv 1, e1500863"
     ]
    }
   ],
@@ -14053,7 +14045,6 @@
      "mm"
     ],
     "references": [
-     "Zeng et al. 2021 ApJL 920, L17",
      "Zeng et al. 2021 ApJ 920, L27"
     ],
     "origin": "astromol"
@@ -14351,7 +14342,7 @@
      "mm"
     ],
     "references": [
-     "Zukerman et al. 1975 ApJ 196, L99",
+     "Zuckerman et al. 1975 ApJ 196, L99",
      "Pearson et al. 1997 ApJ 480, 420"
     ],
     "origin": "astromol"
@@ -14391,7 +14382,7 @@
      "C/2014 Q2 (Lovejoy)"
     ],
     "references": [
-     "Biver et al. 2015 Sci Adv 1, 15863"
+     "Biver et al. 2015 Sci Adv 1, e1500863"
     ]
    }
   ],
@@ -14653,7 +14644,7 @@
      "Mass spec."
     ],
     "references": [
-     "Goesmann et al. 2015 Science 349, B689"
+     "Goesmann et al. 2015 Science 349, aab0689"
     ]
    }
   ],
@@ -15134,7 +15125,7 @@
      "Mass spec."
     ],
     "references": [
-     "Goesmann et al. 2015 Science 349, B689"
+     "Goesmann et al. 2015 Science 349, aab0689"
     ]
    }
   ],
@@ -15260,7 +15251,7 @@
      "Mass spec."
     ],
     "references": [
-     "Goesmann et al. 2015 Science 349, B689"
+     "Goesmann et al. 2015 Science 349, aab0689"
     ]
    }
   ],
@@ -16075,8 +16066,7 @@
      "mm"
     ],
     "references": [
-     "Rivilla et al. 2021 PNAS 118, e2101314118",
-     "Rivilla et al. 2021 Proc Nat Acad Sci 118, 1314"
+     "Rivilla et al. 2021 PNAS 118, e2101314118"
     ],
     "origin": "astromol"
    }
@@ -17067,7 +17057,6 @@
     ],
     "references": [
      "Burkhardt et al. 2021 ApJL 913, L18",
-     "Cernicharo et al. 2021 A&AL 649, 15",
      "Cernicharo et al. 2021 A&A 649, L15"
     ],
     "origin": "astromol"
@@ -17389,7 +17378,7 @@
     ],
     "references": [
      "Berné et al. 2013 A&A 550, L4",
-     "Galazutidinov et al. 2000 MNRAS 317, 750",
+     "Galazutdinov et al. 2000 MNRAS 317, 750",
      "Foing & Ehrenfreund 1994 Nature 369, 296",
      "Campbell et al. 2015 Nature 523, 322"
     ],
@@ -17754,7 +17743,7 @@
     ],
     "references": [
      "Cernicharo et al. 2014 ApJ 795, 40",
-     "Rivilla et al. 2022 Front Astron Space Sci 9, 9288"
+     "Rivilla et al. 2022 Frontiers Astron. Space Sci. 9, 829288"
     ]
    }
   ],
@@ -18987,7 +18976,7 @@
      "Mass spec."
     ],
     "references": [
-     "Altwegg et al. 2016 Sci Adv 2, E285",
+     "Altwegg et al. 2016 Sci Adv 2, e1600285",
      "Elsila et al. 2009 Meteor Planet Sci 44, 1323"
     ]
    },
@@ -20422,7 +20411,7 @@
     ],
     "references": [
      "Venkataraman et al. 2023 Astrophys Astron 44, 89",
-     "Rouillé. J 2025 Astrophys Astron 46, 71"
+     "Rouillé 2025 J Astrophys Astron 46, 71"
     ]
    }
   ]
@@ -20570,7 +20559,7 @@
     ],
     "references": [
      "Venkataraman et al. 2023 Astrophys Astron 44, 89",
-     "Rouillé. J 2025 Astrophys Astron 46, 71"
+     "Rouillé 2025 J Astrophys Astron 46, 71"
     ]
    }
   ]
@@ -23672,7 +23661,7 @@
    {
     "environment": "ism",
     "references": [
-     "Cabezas et al. 2021 A&A 646, 1"
+     "Cabezas et al. 2021 A&A 646, L1"
     ],
     "origin": "astromol"
    }

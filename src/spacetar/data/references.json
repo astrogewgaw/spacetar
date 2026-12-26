@@ -1540,7 +1540,7 @@
   "bibcode": "2004ApJ...613..247G"
  },
  {
-  "citation": "Dixon 1959 Can J. Phys. 37, 1171 and Klaus et al. 1997 A&A 322, L1",
+  "citation": "Dixon 1959 Can J. Phys. 37, 1171",
   "year": 1959,
   "journal": "Can J. Phys.",
   "volume": "37",
@@ -1551,6 +1551,14 @@
   "authors": [
    "Dixon, R. N."
   ]
+ },
+ {
+  "citation": "Klaus et al. 1997 A&A 322, L1",
+  "year": 1997,
+  "journal": "A&A",
+  "volume": "322",
+  "page": "L1",
+  "origin": "astromol"
  },
  {
   "citation": "Turner 1992 ApJ 388, L35",
@@ -1829,14 +1837,6 @@
   ]
  },
  {
-  "citation": "Knauth et al. 2004 Nature 409, 636",
-  "year": 2004,
-  "journal": "Nature",
-  "volume": "409",
-  "page": "636",
-  "origin": "astromol"
- },
- {
   "citation": "Stark et al. 2000 ApJ 531, 321",
   "year": 2000,
   "journal": "ApJ",
@@ -2001,14 +2001,6 @@
   "journal": "J Quant Spec Rad Transf",
   "volume": "111",
   "page": "1167",
-  "origin": "astromol"
- },
- {
-  "citation": "Tenenbaum & Ziurys 2009 ApJ 693, L59",
-  "year": 2009,
-  "journal": "ApJ",
-  "volume": "693",
-  "page": "L59",
   "origin": "astromol"
  },
  {
@@ -2483,9 +2475,9 @@
   "bibcode": "2017Natur.549..238S"
  },
  {
-  "citation": "Nugroho et al. 2017 ApJ 154, 221",
+  "citation": "Nugroho et al. 2017 AJ 154, 221",
   "year": 2017,
-  "journal": "ApJ",
+  "journal": "AJ",
   "volume": "154",
   "page": "221",
   "origin": "astromol",
@@ -2731,7 +2723,8 @@
    "Rico-Villas, F.",
    "Requena-Torres, M. A.",
    "Cosentino, G."
-  ]
+  ],
+  "bibcode": "2022FrASS...9.9288R"
  },
  {
   "citation": "Petrmichl et al. 1991 J Chem Phys 94, 3504",
@@ -3525,7 +3518,7 @@
   "bibcode": "2018A&A...616L...5P"
  },
  {
-  "citation": "Hekkila et al. 1999 A&A 344, 817",
+  "citation": "Heikkilä et al. 1999 A&A 344, 817",
   "year": 1999,
   "journal": "A&A",
   "volume": "344",
@@ -3724,9 +3717,9 @@
   "doi": "10.1086/181817"
  },
  {
-  "citation": "Booth et al. 2021 ApJL 651, L6",
+  "citation": "Booth et al. 2021 A&A 651, L6",
   "year": 2021,
-  "journal": "ApJL",
+  "journal": "A&A",
   "volume": "651",
   "page": "L6",
   "origin": "astromol",
@@ -5142,14 +5135,6 @@
   ]
  },
  {
-  "citation": "Pulliam et al. 2010 ApJ 727, L181",
-  "year": 2010,
-  "journal": "ApJ",
-  "volume": "727",
-  "page": "L181",
-  "origin": "astromol"
- },
- {
   "citation": "Torring et al. 1980 JCP 73, 4875",
   "year": 1980,
   "journal": "JCP",
@@ -5700,14 +5685,6 @@
   "title": "Calcium Chemistry in Carbon-rich Circumstellar Environments: The Laboratory and Astronomical Discovery of Calcium Dicarbide, CaC2",
   "bibcode": "2024ApJ...966L..28G",
   "doi": "10.3847/2041-8213/ad3336"
- },
- {
-  "citation": "Cheung et al. 1968 PRL 25, 1701",
-  "year": 1968,
-  "journal": "PRL",
-  "volume": "25",
-  "page": "1701",
-  "origin": "astromol"
  },
  {
   "citation": "Lacy et al. 1998 ApJ 501, L105",
@@ -6904,14 +6881,6 @@
   ]
  },
  {
-  "citation": "Pety et al. 2012 A&A 549, A68",
-  "year": 2012,
-  "journal": "A&A",
-  "volume": "549",
-  "page": "A68",
-  "origin": "astromol"
- },
- {
   "citation": "Brunken et al. 2014 ApJ 783, L4",
   "year": 2014,
   "journal": "ApJ",
@@ -6928,14 +6897,6 @@
   "title": "Laboratory Rotational Spectrum of l-C3H+ and Confirmation of its Astronomical Detection",
   "bibcode": "2014ApJ...783L...4B",
   "doi": "10.1088/2041-8205/783/1/l4"
- },
- {
-  "citation": "Cabezas et al. 2013 ApJ 75, 133",
-  "year": 2013,
-  "journal": "ApJ",
-  "volume": "75",
-  "page": "133",
-  "origin": "astromol"
  },
  {
   "citation": "Agúndez et al. 2015 A&A 577, L5",
@@ -7561,7 +7522,7 @@
   ]
  },
  {
-  "citation": "Zukerman et al. 1971 ApJ 163, L41",
+  "citation": "Zuckerman et al. 1971 ApJ 163, L41",
   "year": 1971,
   "journal": "ApJ",
   "volume": "163",
@@ -7573,7 +7534,8 @@
    "Gottlieb, C. A."
   ],
   "title": "Microwave Detection of Interstellar Formic Acid",
-  "bibcode": "1971ApJ...163L..41Z"
+  "bibcode": "1971ApJ...163L..41Z",
+  "doi": "10.1086/180663"
  },
  {
   "citation": "Schutte et al. 1999 A&A 343, 966",
@@ -7825,14 +7787,6 @@
   "doi": "10.1086/182751"
  },
  {
-  "citation": "Goldhaber and Betz 1977 ApJ 279, L55",
-  "year": 1977,
-  "journal": "ApJ",
-  "volume": "279",
-  "page": "L55",
-  "origin": "astromol"
- },
- {
   "citation": "Thaddeus et al. 1985 ApJ 299, L63",
   "year": 1985,
   "journal": "ApJ",
@@ -7909,12 +7863,23 @@
   "doi": "10.1086/185323"
  },
  {
-  "citation": "Cabezas et al. 2021 A&A 646, 1",
+  "citation": "Cabezas et al. 2021 A&A 646, L1",
   "year": 2021,
   "journal": "A&A",
   "volume": "646",
-  "page": "1",
-  "origin": "astromol"
+  "page": "L1",
+  "origin": "astromol",
+  "doi": "10.1051/0004-6361/202040210",
+  "title": "Space and laboratory observation of the deuterated cyanomethyl radical HDCCN",
+  "authors": [
+   "Cabezas, C.",
+   "Endo, Y.",
+   "Roueff, E.",
+   "Marcelino, N.",
+   "Agúndez, M.",
+   "Tercero, B.",
+   "Cernicharo, J."
+  ]
  },
  {
   "citation": "Canta et al. 2021 ApJ 922, 62",
@@ -8561,14 +8526,6 @@
    "Thaddeus, P.",
    "Linnartz, H."
   ]
- },
- {
-  "citation": "Fayolle et al. 2017 Nature Astron. 1, 702",
-  "year": 2017,
-  "journal": "Nature Astron.",
-  "volume": "1",
-  "page": "702",
-  "origin": "astromol"
  },
  {
   "citation": "Wlodarczak et al. 1986 JMS 116, 251",
@@ -9566,14 +9523,6 @@
  {
   "citation": "Lee & Amano 1987 ApJ 323",
   "year": 1987,
-  "origin": "astromol"
- },
- {
-  "citation": "Guélin et al. 1998 A&A 355, L1",
-  "year": 1998,
-  "journal": "A&A",
-  "volume": "355",
-  "page": "L1",
   "origin": "astromol"
  },
  {
@@ -11213,12 +11162,37 @@
   ]
  },
  {
-  "citation": "Cox et al. 1985 Z Natur 40a, 361;Motiyenko et al. 2019 A&A 623, A162",
+  "citation": "Cox et al. 1985 Z Natur 40a, 361",
   "year": 1985,
-  "journal": "Z Natur 40a, 361;Motiyenko et al. 2019 A&A",
+  "journal": "Z Natur",
+  "volume": "40a",
+  "page": "361",
+  "origin": "astromol",
+  "doi": "10.1515/zna-1985-0408",
+  "title": "Nitrogen-14 Quadrupole Coupling Constants in Propanedinitrile, CH2(CN)2, by Microwave Spectroscopy",
+  "authors": [
+   "Cox, A. Peter",
+   "Kawashima, Yoshiyuki",
+   "Fliege, H.",
+   "Dreizler, Helmut"
+  ]
+ },
+ {
+  "citation": "Motiyenko et al. 2019 A&A 623, A162",
+  "year": 2019,
+  "journal": "A&A",
   "volume": "623",
   "page": "A162",
-  "origin": "astromol"
+  "origin": "astromol",
+  "doi": "10.1051/0004-6361/201834587",
+  "title": "Rotational spectroscopy of malononitrile and its corresponding monoisocyanide isomer, isocyanoacetonitrile",
+  "authors": [
+   "Motiyenko, Roman A.",
+   "Armieieva, I. A.",
+   "Margulès, L.",
+   "Alekseev, E. A.",
+   "Guillemin, Jean-Claude"
+  ]
  },
  {
   "citation": "Churchwell & Winnewisser 1975 A&A 45, 229",
@@ -11881,14 +11855,6 @@
   "origin": "astromol"
  },
  {
-  "citation": "Zeng et al. 2021 ApJL 920, L17",
-  "year": 2021,
-  "journal": "ApJL",
-  "volume": "920",
-  "page": "L17",
-  "origin": "astromol"
- },
- {
   "citation": "Brown et al. 1990 JMS 142, 195",
   "year": 1990,
   "journal": "JMS",
@@ -12212,7 +12178,7 @@
   ]
  },
  {
-  "citation": "Zukerman et al. 1975 ApJ 196, L99",
+  "citation": "Zuckerman et al. 1975 ApJ 196, L99",
   "year": 1975,
   "journal": "ApJ",
   "volume": "196",
@@ -12233,7 +12199,8 @@
    "Penfield, H."
   ],
   "title": "Detection of Interstellar trans-Ethyl Alcohol",
-  "bibcode": "1975ApJ...196L..99Z"
+  "bibcode": "1975ApJ...196L..99Z",
+  "doi": "10.1086/181753"
  },
  {
   "citation": "Takano et al. 1986 JMS 26, 157",
@@ -13603,7 +13570,8 @@
    "de Vicente, P.",
    "Martín, S.",
    "Requena-Torres, M. A."
-  ]
+  ],
+  "bibcode": "2021PNAS..11801314R"
  },
  {
   "citation": "Penn & Curl 1971 JCP 53, 651",
@@ -14371,14 +14339,6 @@
   "doi": "10.3847/2041-8213/abfd3a"
  },
  {
-  "citation": "Cernicharo et al. 2021 A&AL 649, 15",
-  "year": 2021,
-  "journal": "A&AL",
-  "volume": "649",
-  "page": "15",
-  "origin": "astromol"
- },
- {
   "citation": "Li et al. 1979 J Mol Struct 51, 171",
   "year": 1979,
   "journal": "J Mol Struct",
@@ -14605,7 +14565,7 @@
   "doi": "10.1086/144237"
  },
  {
-  "citation": "Rydbeck et al. 1974 Nature 34, 479",
+  "citation": "Rydbeck et al. 1974 A&A 34, 479",
   "origin": "astrochymist",
   "authors": [
    "Rydbeck, O. E. H.",
@@ -14613,7 +14573,7 @@
    "Irvine, W. M."
   ],
   "year": 1974,
-  "journal": "Nature",
+  "journal": "A&A",
   "volume": "34",
   "page": "479",
   "title": "Radio Detection of Interstellar CH",
@@ -15701,10 +15661,10 @@
   "doi": "10.1088/2041-8205/768/2/l25"
  },
  {
-  "citation": "Galazutidinov et al. 2000 MNRAS 317, 750",
+  "citation": "Galazutdinov et al. 2000 MNRAS 317, 750",
   "origin": "astrochymist",
   "authors": [
-   "Galazutidinov, G. A.",
+   "Galazutdinov, G. A.",
    "Krełowski, K.",
    "Musaev, F. A.",
    "Ehrenfruend, P.",
@@ -15715,7 +15675,8 @@
   "volume": "317",
   "page": "750",
   "title": "On the identification of the C60+ interstellar features",
-  "bibcode": "2000MNRAS.317..750G"
+  "bibcode": "2000MNRAS.317..750G",
+  "doi": "10.1046/j.1365-8711.2000.03566.x"
  },
  {
   "citation": "Foing & Ehrenfreund 1994 Nature 369, 296",
@@ -15813,34 +15774,6 @@
   "title": "Tentative Detection of the Nitrosylium Ion in Space",
   "bibcode": "2014ApJ...795...40C",
   "doi": "10.1088/0004-637x/795/1/40"
- },
- {
-  "citation": "Rivilla et al. 2022 Front Astron Space Sci 9, 9288",
-  "origin": "astrochymist",
-  "authors": [
-   "Rivilla, V. M.",
-   "García De La Concepción, J.",
-   "Jiménez-Serra, I.",
-   "Martín-Pintado, J.",
-   "Colzi, L.",
-   "Tercero, B.",
-   "Megías, A.",
-   "López-Gallifa, Á.",
-   "Martínez-Henares, A.",
-   "Massalkhi, S.",
-   "Martín, S.",
-   "Zeng, S.",
-   "De Vicente, P.",
-   "Rico-Villas, F.",
-   "Requena-Torres, M. A.",
-   "Cosentino, G."
-  ],
-  "year": 2022,
-  "journal": "Front Astron Space Sci",
-  "volume": "9",
-  "page": "9288",
-  "title": "Ionize Hard: Interstellar PO+ Detection",
-  "bibcode": "2022FrASS...9.9288R"
  },
  {
   "citation": "Campbell et al. 2015 Nature 523, 322",
@@ -16090,30 +16023,6 @@
   "title": "Tentative detection of HC5NH+ in TMC-1",
   "bibcode": "2020A&A...643L...6M",
   "doi": "10.1051/0004-6361/202039251"
- },
- {
-  "citation": "Rivilla et al. 2021 Proc Nat Acad Sci 118, 1314",
-  "origin": "astrochymist",
-  "authors": [
-   "Rivilla, V. M.",
-   "Jiménez-Serra, I.",
-   "Martín-Pintado, J.",
-   "Briones, C.",
-   "Rodríguez-Almeida, L. F.",
-   "Rico-Villas, F.",
-   "Tercero, B.",
-   "Zeng, S.",
-   "Colzi, L.",
-   "de Vicente, P.",
-   "Martín, S.",
-   "Requena-Torres, M. A."
-  ],
-  "year": 2021,
-  "journal": "Proc Nat Acad Sci",
-  "volume": "118",
-  "page": "1314",
-  "title": "Discovery in space of ethanolamine, the simplest phospholipid head group",
-  "bibcode": "2021PNAS..11801314R"
  },
  {
   "citation": "Li et al. 2021 ApJ 919, 4",
@@ -18226,7 +18135,7 @@
   "doi": "10.1126/science.aaa6100"
  },
  {
-  "citation": "Goesmann et al. 2015 Science 349, B689",
+  "citation": "Goesmann et al. 2015 Science 349, aab0689",
   "origin": "astrochymist",
   "authors": [
    "Goesmann, F.",
@@ -18254,12 +18163,13 @@
   "year": 2015,
   "journal": "Science",
   "volume": "349",
-  "page": "B689",
+  "page": "aab0689",
   "title": "Organic compounds on comet 67P/Churyumov-Gerasimenko revealed by COSAC mass spectrometry",
-  "bibcode": "2015Sci...349b0689G"
+  "bibcode": "2015Sci...349b0689G",
+  "doi": "10.1126/science.aab0689"
  },
  {
-  "citation": "Biver et al. 2015 Sci Adv 1, 15863",
+  "citation": "Biver et al. 2015 Sci Adv 1, e1500863",
   "origin": "astrochymist",
   "authors": [
    "Biver, N.",
@@ -18276,9 +18186,10 @@
   "year": 2015,
   "journal": "Sci Adv",
   "volume": "1",
-  "page": "15863",
+  "page": "e1500863",
   "title": "Ethyl alcohol and sugar in comet C/2014 Q2 (Lovejoy)",
-  "bibcode": "2015SciA....115863B"
+  "bibcode": "2015SciA....115863B",
+  "doi": "10.1126/sciadv.1500863"
  },
  {
   "citation": "Biver et al. 2024 A&A 690, A271",
@@ -18374,7 +18285,7 @@
   "doi": "10.1088/2041-8205/815/1/l11"
  },
  {
-  "citation": "Altwegg et al. 2016 Sci Adv 2, E285",
+  "citation": "Altwegg et al. 2016 Sci Adv 2, e1600285",
   "origin": "astrochymist",
   "authors": [
    "Altwegg, K.",
@@ -18413,9 +18324,10 @@
   "year": 2016,
   "journal": "Sci Adv",
   "volume": "2",
-  "page": "E285",
+  "page": "e1600285",
   "title": "Prebiotic chemicals-amino acid and phosphorus-in the coma of comet 67P/Churyumov-Gerasimenko",
-  "bibcode": "2016SciA....2E0285A"
+  "bibcode": "2016SciA....2E0285A",
+  "doi": "10.1126/sciadv.1600285"
  },
  {
   "citation": "Elsila et al. 2009 Meteor Planet Sci 44, 1323",
@@ -18711,17 +18623,18 @@
   "doi": "10.1007/s12036-023-09977-1"
  },
  {
-  "citation": "Rouillé. J 2025 Astrophys Astron 46, 71",
+  "citation": "Rouillé 2025 J Astrophys Astron 46, 71",
   "origin": "astrochymist",
   "authors": [
-   "Rouillé. J, G."
+   "Rouillé, G."
   ],
   "year": 2025,
-  "journal": "Astrophys Astron",
+  "journal": "J Astrophys Astron",
   "volume": "46",
   "page": "71",
   "title": "Ultraviolet spectra of comets: Rejecting the detection of pentacene, toluene and Fe+",
-  "bibcode": "2025JApA...46...71R"
+  "bibcode": "2025JApA...46...71R",
+  "doi": "10.1007/s12036-025-10092-6"
  },
  {
   "citation": "Chuang et al. 2024 MNRAS 534, 3439",

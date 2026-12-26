@@ -211,3 +211,24 @@ def test_constants():
     for m in known:
         if m.natoms == 3:
             assert pytest.approx(1 / (1 / m.A + 1 / m.B), rel=0.1) == m.C, m
+
+
+def test_duplicates():
+    """
+    A paper is only there once, however it is cited.
+    """
+
+    for fields in (["doi"], ["bibcode"], ["year", "volume", "page"]):
+        keys = [[getattr(r, f) for f in fields] for r in library().references]
+        found = Counter(str(key).lower() for key in keys if all(key))
+        assert [key for key, times in found.items() if times > 1] == []
+
+
+def test_repeatable(tmp_path):
+    """
+    The same data gives the same file, so that git only sees real changes.
+    """
+
+    build(tmp_path / "one.db")
+    build(tmp_path / "two.db")
+    assert (tmp_path / "one.db").read_bytes() == (tmp_path / "two.db").read_bytes()
