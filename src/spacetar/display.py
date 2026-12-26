@@ -116,6 +116,37 @@ def report(detection: Detection, molecule: Molecule) -> Table:
     return grid(rows or [("Year", "unknown")])
 
 
+def numbers(molecule: Molecule) -> list[tuple[str, RenderableType]]:
+    """
+    The rotational constants and the dipole moments of a molecule, if they are known.
+    """
+
+    rows: list[tuple[str, RenderableType]] = []
+    constants = [(k, getattr(molecule, k)) for k in "ABC"]
+    if any(v is not None for _, v in constants):
+        value = ", ".join(f"{k} = {v:,.10g}" for k, v in constants if v is not None)
+        rows.append(("Rotational constants", f"{value} MHz"))
+        rows.append(("Asymmetry (κ)", text(molecule.kappa, 3)))
+    dipoles = [(k, getattr(molecule, f"mu{k}")) for k in "abc"]
+    if any(v is not None for _, v in dipoles):
+        value = ", ".join(f"μ{k} = {v:g}" for k, v in dipoles if v is not None)
+        rows.append(("Dipole moments", f"{value} D"))
+    return rows
+
+
+def spectra(molecule: Molecule) -> Group:
+    """
+    Links to a molecule's entries in the catalogues.
+    """
+
+    return Group(
+        *(
+            link(s.url, f"{s.catalog} {s.tag}" + (f" ({s.name})" if s.name else ""))
+            for s in molecule.spectra
+        )
+    )
+
+
 def summarizemolecule(molecule: Molecule) -> Panel:
     """
     Everything about a molecule.
@@ -133,15 +164,7 @@ def summarizemolecule(molecule: Molecule) -> Panel:
     if molecule.isotopologues:
         kin = ", ".join(pretty(m.formula) for m in molecule.isotopologues)
         rows.append(("Isotopologues", kin))
-    constants = [(k, getattr(molecule, k)) for k in "ABC"]
-    if any(v is not None for _, v in constants):
-        value = ", ".join(f"{k} = {v:,.10g}" for k, v in constants if v is not None)
-        rows.append(("Rotational constants", f"{value} MHz"))
-        rows.append(("Asymmetry (κ)", text(molecule.kappa, 3)))
-    dipoles = [(k, getattr(molecule, f"mu{k}")) for k in "abc"]
-    if any(v is not None for _, v in dipoles):
-        value = ", ".join(f"μ{k} = {v:g}" for k, v in dipoles if v is not None)
-        rows.append(("Dipole moments", f"{value} D"))
+    rows += numbers(molecule)
     if molecule.smiles:
         rows.append(("SMILES", molecule.smiles))
     if molecule.multiplicity:
@@ -150,11 +173,7 @@ def summarizemolecule(molecule: Molecule) -> Panel:
         url = f"https://pubchem.ncbi.nlm.nih.gov/compound/{molecule.pubchem}"
         rows.append(("PubChem", link(url, str(molecule.pubchem))))
     if molecule.spectra:
-        entries = [
-            link(s.url, f"{s.catalog} {s.tag}" + (f" ({s.name})" if s.name else ""))
-            for s in molecule.spectra
-        ]
-        rows.append(("Spectra", Group(*entries)))
+        rows.append(("Spectra", spectra(molecule)))
     if molecule.labrefs:
         rows.append(("Laboratory work", papers(molecule.labrefs)))
     if molecule.notes:

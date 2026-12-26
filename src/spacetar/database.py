@@ -35,6 +35,19 @@ DATABASE = DATA / "spacetar.db"
 BANDS = ("sub-mm", "mm", "cm", "IR", "Vis", "UV", "Mass spec.")
 FILES = ("molecules", "sources", "telescopes", "references")
 
+# What a record may have besides plain columns.
+LINKS = {
+    "authors",
+    "detections",
+    "labrefs",
+    "parent",
+    "references",
+    "sources",
+    "spectra",
+    "telescopes",
+    "wavelengths",
+}
+
 
 class Library(NamedTuple):
     """
@@ -91,6 +104,88 @@ def adopt(parent: Molecule, child: Molecule) -> None:
     child.parent = parent
 
 
+def row(table, base, record: dict, **links):
+    """
+    Validate a record, and turn it into a row of a table.
+    """
+
+    # Whatever isn't a column must be a link that is dealt with elsewhere.
+    extra = set(record) - set(base.model_fields) - LINKS
+    if extra:
+        raise DataError(f"UNKNOWN FIELDS {sorted(extra)} IN {record}. ABORT.")
+    fields = {k: v for k, v in record.items() if k in base.model_fields}
+    return table(**base.model_validate(fields).model_dump(), **links)
+
+
+def find(known: dict, names: list[str], what: str) -> list:
+    """
+    Look up what a record links to, by name.
+    """
+
+    try:
+        return [known[name] for name in dict.fromkeys(names)]
+    except KeyError as err:
+        raise DataError(f"NO {what.upper()} CALLED {err}. ABORT.") from err
+
+
+def addauthors(session: Session, records: list[dict], references: dict) -> None:
+    """
+    Add the authors of every paper, in order.
+    """
+
+    authors: dict[str, Author] = {}
+    for r in records:
+        for name in r.get("authors", []):
+            authors.setdefault(name, Author(name=name))
+    session.add_all(authors.values())
+    session.flush()
+    for r in records:
+        for i, name in enumerate(dict.fromkeys(r.get("authors", []))):
+            session.add(
+                Authorship(
+                    referenceid=references[r["citation"]].id,
+                    authorid=authors[name].id,
+                    position=i,
+                )
+            )
+
+
+def addmolecules(session: Session, records: list[dict], known: dict[str, dict]) -> None:
+    """
+    Add every molecule, with its detections and spectra. `known` has what they link to,
+    by kind and by name.
+    """
+
+    def linked(record: dict, *kinds: str) -> dict[str, list]:
+        """
+        What a record links to, of some kinds.
+        """
+
+        return {
+            k: find(known[k], record.get(k, []), k.removesuffix("s")) for k in kinds
+        }
+
+    molecules: dict[str, Molecule] = {}
+    for r in records:
+        labrefs = find(known["references"], r.get("labrefs", []), "reference")
+        molecule = row(Molecule, models.MoleculeBase, r, labrefs=labrefs)
+        _ = molecule.composition  # Complains if the formula makes no sense.
+        molecules[r["label"]] = molecule
+        session.add(molecule)
+        for s in r.get("spectra", []):
+            molecule.spectra.append(row(Spectrum, models.SpectrumBase, s))
+        for d in r["detections"]:
+            links = linked(d, "sources", "telescopes", "wavelengths", "references")
+            molecule.detections.append(row(Detection, models.DetectionBase, d, **links))
+            # One by one, as links are otherwise written in a different order each time.
+            session.flush()
+        session.flush()
+    for r in records:
+        if "parent" in r:
+            [parent] = find(molecules, [r["parent"]], "molecule")
+            adopt(parent, molecules[r["label"]])
+
+
 def build(path: Path = DATABASE, where: Path = DATA) -> None:
     """
     Build the database from the JSON files, checking everything on the way.
@@ -99,116 +194,40 @@ def build(path: Path = DATABASE, where: Path = DATA) -> None:
     path.unlink(missing_ok=True)
     db = engine(path, readonly=False)
     SQLModel.metadata.create_all(db)
-
-    def row(table, base, record: dict, **links):
-        """
-        Validate a record, and turn it into a row of a table.
-        """
-
-        # Whatever isn't a column must be a link that is dealt with here.
-        extra = set(record) - set(base.model_fields) - LINKS
-        if extra:
-            raise DataError(f"UNKNOWN FIELDS {sorted(extra)} IN {record}. ABORT.")
-        fields = {k: v for k, v in record.items() if k in base.model_fields}
-        return table(**base.model_validate(fields).model_dump(), **links)
-
-    def find(known: dict, names: list[str], what: str) -> list:
-        """
-        Look up what a record links to, by name.
-        """
-
-        try:
-            return [known[name] for name in dict.fromkeys(names)]
-        except KeyError as err:
-            raise DataError(f"NO {what.upper()} CALLED {err}. ABORT.") from err
-
     with Session(db) as session:
         bands = {name: Wavelength(name=name) for name in BANDS}
         session.add_all(bands.values())
         session.flush()
 
-        sources, telescopes, references = {}, {}, {}
-        for r in raw("sources", where):
-            sources[r["name"]] = row(Source, models.SourceBase, r)
-        for r in raw("telescopes", where):
-            telescopes[r["name"]] = row(
-                Telescope,
-                models.TelescopeBase,
-                r,
-                wavelengths=find(bands, r.get("wavelengths", []), "band"),
-            )
-        session.add_all(telescopes.values())
-        for r in raw("references", where):
-            references[r["citation"]] = row(Reference, models.ReferenceBase, r)
+        sources = {
+            r["name"]: row(Source, models.SourceBase, r) for r in raw("sources", where)
+        }
+        telescopes = {
+            r["name"]: row(Telescope, models.TelescopeBase, r)
+            for r in raw("telescopes", where)
+        }
+        papers = raw("references", where)
+        references = {
+            r["citation"]: row(Reference, models.ReferenceBase, r) for r in papers
+        }
         for rows in (sources, telescopes, references):
             session.add_all(rows.values())
             session.flush()
-
-        authors: dict[str, Author] = {}
-        for r in raw("references", where):
-            for name in r.get("authors", []):
-                authors.setdefault(name, Author(name=name))
-        session.add_all(authors.values())
-        session.flush()
-        for r in raw("references", where):
-            for i, name in enumerate(dict.fromkeys(r.get("authors", []))):
-                session.add(
-                    Authorship(
-                        referenceid=references[r["citation"]].id,
-                        authorid=authors[name].id,
-                        position=i,
-                    )
-                )
-
-        molecules: dict[str, Molecule] = {}
-        for r in raw("molecules", where):
-            molecule = molecules[r["label"]] = row(
-                Molecule,
-                models.MoleculeBase,
-                r,
-                labrefs=find(references, r.get("labrefs", []), "reference"),
-            )
-            _ = molecule.composition  # Complains if the formula makes no sense.
-            session.add(molecule)
-            for s in r.get("spectra", []):
-                molecule.spectra.append(row(Spectrum, models.SpectrumBase, s))
-            for d in r["detections"]:
-                molecule.detections.append(
-                    row(
-                        Detection,
-                        models.DetectionBase,
-                        d,
-                        sources=find(sources, d.get("sources", []), "source"),
-                        telescopes=find(
-                            telescopes, d.get("telescopes", []), "telescope"
-                        ),
-                        wavelengths=find(bands, d.get("wavelengths", []), "band"),
-                        references=find(
-                            references, d.get("references", []), "reference"
-                        ),
-                    )
-                )
+        for r in raw("telescopes", where):
+            found = find(bands, r.get("wavelengths", []), "wavelength")
+            telescopes[r["name"]].wavelengths = found
             session.flush()
-        for r in raw("molecules", where):
-            if "parent" in r:
-                [parent] = find(molecules, [r["parent"]], "molecule")
-                adopt(parent, molecules[r["label"]])
+
+        addauthors(session, papers, references)
+        known = {
+            "sources": sources,
+            "telescopes": telescopes,
+            "references": references,
+            "wavelengths": bands,
+        }
+        addmolecules(session, raw("molecules", where), known)
         session.commit()
     db.dispose()
-
-
-# What a record may have besides plain columns.
-LINKS = {
-    "authors",
-    "detections",
-    "labrefs",
-    "parent",
-    "references",
-    "sources",
-    "spectra",
-    "telescopes",
-    "wavelengths",
-}
 
 
 def read(path: Path = DATABASE) -> Library:
