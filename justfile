@@ -16,6 +16,8 @@ default:
 @clean:
     echo "Cleaning..."
     rm -rf dist
+    rm -rf build
+    rm -f *.gif
     rm -rf .coverage
     rm -rf docs/build
     rm -rf .ruff_cache
@@ -69,9 +71,9 @@ default:
 
 # Record the preview GIF, with vhs.
 @gif:
-    vhs spacetar.tape
+    vhs tapes/spacetar.tape
 
 # Take the screenshots in the README, with vhs.
 @shots:
-    vhs tables.tape
-    vhs summaries.tape
+    vhs tapes/tables.tape
+    vhs tapes/summaries.tape

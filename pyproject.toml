@@ -8,7 +8,7 @@ license = "MIT"
 readme = "README.md"
 dynamic = ["version"]
 requires-python = ">=3.11"
-license-files = ["LICENSE", "LICENSES/*"]
+license-files = ["LICENSE", "src/spacetar/data/LICENSE-*"]
 description = "Space molecules 🧪 ⚗️ in your terminal 💻 !"
 authors = [{name = "Ujjwal Panda", email = "ujjwalpanda97@gmail.com"}]
 keywords = [
@@ -78,7 +78,7 @@ include-package-data = false
 packages = {find = {where = ["src"]}}
 
 [tool.setuptools.package-data]
-spacetar = ["py.typed", "data/*.json", "data/*.db", "tui/*.tcss"]
+spacetar = ["py.typed", "data/*.json", "data/*.db", "data/LICENSE-*", "tui/*.tcss"]
 
 [tool.setuptools_scm]
 write_to = "src/spacetar/_version.py"

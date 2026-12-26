@@ -48,4 +48,4 @@ last time, a line at a time. It doesn't change anything here. For what is worth 
    `tools/seen.json` as well.
 
 astromol's data is used under the
-[MIT license](https://github.com/astrogewgaw/spacetar/blob/main/LICENSES/astromol.txt).
+[MIT license](https://github.com/astrogewgaw/spacetar/blob/main/src/spacetar/data/LICENSE-astromol.txt).

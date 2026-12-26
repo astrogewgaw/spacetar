@@ -8,7 +8,7 @@ on:
     branches: [main]
     paths:
       - "src/**"
-      - "*.tape"
+      - "tapes/**"
       - "pyproject.toml"
       - ".github/workflows/gifs.yml"
   workflow_dispatch:
@@ -43,7 +43,7 @@ jobs:
       - uses: charmbracelet/vhs-action@v3
 
       - name: Record
-        run: vhs spacetar.tape
+        run: vhs tapes/spacetar.tape
 
       - name: Publish to the gifs branch
         env:

@@ -1,7 +1,6 @@
 graft src
 graft tests
 graft tools
-prune tools/cache
 include *.md
 include LICENSE
 global-exclude *.py[cod]
