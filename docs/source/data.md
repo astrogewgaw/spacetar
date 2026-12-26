@@ -19,14 +19,12 @@ kept up to date and corrected by hand. If you use it for a publication, please c
   astromol cites the later papers.
 - What is marked as a non-detection is left out.
 - An isomer is its own molecule. A conformer isn't.
-
 - If one of them has a mistake, such as a wrong name or constant, it is corrected here.
 - Brown dwarfs are counted with exoplanets. Dust, clouds and ices count too, with a note.
 - What has only been in a preprint that is still under review has to wait.
 
-The decisions made when they were first put together are listed in
-[`tools/report.md`](https://github.com/astrogewgaw/spacetar/blob/main/tools/report.md).
-Each record has an `origin`, which says where it came from.
+What is still to be checked is listed in the
+[issues](https://github.com/astrogewgaw/spacetar/issues). Each record has an `origin`, which says where it came from.
 
 ## Structures
 

@@ -51,9 +51,11 @@ spacetar molecules --year 1970 1975              # By year of detection
 spacetar molecules --environment comet           # By where they are found
 spacetar molecules --source "Sgr B2" --cyclic    # Rings in Sgr B2
 spacetar molecules --status tentative            # Those we aren't sure of
+spacetar molecules --isotopologues               # With isotopologues, one by one
 spacetar sources "Sgr B2"
 spacetar telescopes --diameter 100
 spacetar references --author Snyder --bibtex
+spacetar input methanol --program orca           # An input file for ORCA
 ```
 
 Names have to match exactly, unless you add `--like`. Only confirmed detections are
