@@ -5,8 +5,8 @@ Tests for the scripts that look for new data, on small, made-up pages.
 import json
 
 import astrochymist
+import catalogues
 import check
-import citations
 import pytest
 
 PAPER = (
@@ -37,7 +37,6 @@ def test_row():
     assert (row.year, row.formula, row.name) == (1971, "H2O", "water")
     assert row.status == "confirmed"
     assert row.sources == ["Orion"]
-    assert row.papers[0]["bibcode"] == "1971ApJ...163L..47S"
     assert row.papers[0]["authors"] == ["Snyder, L. E.", "Buhl, D."]
 
 
@@ -96,17 +95,14 @@ def test_stacked():
     assert (row.formula, row.name) == ("N2+", "an ion")
 
 
-def test_keys():
+def test_citation():
     """
-    However a paper is cited, it has the same key.
+    A citation is taken apart, and put together again in our own style.
     """
 
-    chymist = citations.fromchymist("L. E. Snyder and D. Buhl. ApJ 163:L47-L52 (1971).")
-    assert chymist is not None
-    expected = (1971, "163", "l47")
-    assert citations.key(chymist) == expected
-    assert citations.frombibcode("1971ApJ...163L..47S") == expected
-    assert citations.cite(chymist) == "Snyder & Buhl 1971 ApJ 163, L47"
+    paper = astrochymist.citation("L. E. Snyder and D. Buhl. ApJ 163:L47-L52 (1971).")
+    assert paper is not None
+    assert astrochymist.cite(paper) == "Snyder & Buhl 1971 ApJ 163, L47"
 
 
 def test_teams():
@@ -114,7 +110,7 @@ def test_teams():
     A team is not an author.
     """
 
-    paper = citations.fromchymist(
+    paper = astrochymist.citation(
         "M. Rubin, L. Testi, and the ROSINA team. MNRAS 492:1180 (2020)."
     )
     assert paper is not None
@@ -176,9 +172,9 @@ def test_astromol():
 
     molecule = {"label": "mol:CrH", "name": "chromium hydride"}
     molecule |= {"rotcon": {"A": None, "B": 183825, "C": None}, "dipole": None}
-    [line] = check.astromol.molecules(json.dumps([molecule]))
+    [line] = catalogues.molecules(json.dumps([molecule]))
     assert line == "CrH (chromium hydride): B = 183825"
     detection = {"molecule": "mol:CrH", "type": "exo", "year": 2023}
     detection |= {"sources": ["WASP31b"], "refs": {"observation": ["Flagg:2023:L19"]}}
-    [line] = check.astromol.detections(json.dumps([detection]))
+    [line] = catalogues.detections(json.dumps([detection]))
     assert line == "CrH, exo, 2023, secure, WASP31b: Flagg:2023:L19"

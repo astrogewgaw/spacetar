@@ -1,9 +1,13 @@
 """
-Reading Brett McGuire's astromol, the living version of his census of molecules in space:
-https://github.com/bmcguir2/astromol.
+Reading everything else: Brett McGuire's astromol, the living version of his census of
+molecules in space (https://github.com/bmcguir2/astromol), and the lists of entries in
+the spectroscopic catalogues, which are CDMS, JPL and HITRAN.
 """
 
 import json
+import re
+
+from astrochymist import text
 
 
 def molecules(source: str) -> list[str]:
@@ -33,3 +37,30 @@ def detections(source: str) -> list[str]:
         papers = ", ".join(p for found in d["refs"].values() for p in found)
         lines.append(f"{what}, {d['type']}, {d['year']}, {status}, {where}: {papers}")
     return lines
+
+
+def cdms(page: str) -> list[str]:
+    """
+    The entries in CDMS.
+    """
+
+    found = re.findall(r"(?i)<td>(\d{6})<td>(.*?)<td", page)
+    return [f"{tag}: {text(cell)}" for tag, cell in found]
+
+
+def jpl(page: str) -> list[str]:
+    """
+    The entries in the JPL catalogue.
+    """
+
+    found = [(line[:6].strip(), line[7:20].strip()) for line in page.splitlines()]
+    return [f"{tag.zfill(6)}: {name}" for tag, name in found if tag.isdigit()]
+
+
+def hitran(page: str) -> list[str]:
+    """
+    The molecules in HITRAN.
+    """
+
+    pattern = r"(?is)<td>(\d+)</td>\s*<td>.*?</td>\s*<td>(.*?)</td>"
+    return [f"{tag}: {text(name)}" for tag, name in re.findall(pattern, page)]

@@ -7,17 +7,26 @@ tables are written by hand, and tags are often closed early, late or not at all.
 pages are cut at the tags that open rows and cells, and only the pieces are parsed.
 """
 
-import html
 import re
 from dataclasses import dataclass, field
-from urllib.parse import unquote
 
-import citations
 from bs4 import BeautifulSoup
 
 from spacetar import chimie
 
-COLOURS = {"cyan": "radio", "pink": "IR", "yellow": "optical", "&00dd00;": "Mass spec."}
+# How papers are cited: "L. E. Snyder and D. Buhl, ApJ 163:L47-L52 (1971)".
+CITATION = re.compile(
+    r"^(?P<head>.*?)[\s:]*\b(?P<volume>\d+)\s*(?:\([\d-]+\))?\s*[:;,]\s*"
+    r"(?P<page>[A-Za-z]*\d+\w*)[^()]*\((?P<year>\d{4})\)"
+)
+
+INITIALS = re.compile(r"^(?:[^\W\d_a-z]\w?h?\s?\.[\s-]*|[A-Z]\s(?=[A-Z]\w))+")
+
+JOURNALS = (
+    r"ApJL?(?: Lett| Supp?l?)?|ApJS|A&A(?: Rev)?|A&AS|AJ|MNRASL?|Nature(?: \w+){0,2}|"
+    r"Science(?: Adv\w*)?|PASJ|PASP|Icarus|Astron Nachr|ESC|ACS \w+(?: \w+){0,3}|PNAS|"
+    r"J Phys Chem A|JCP|PRL|[A-Z]\w+(?: [A-Z&]\w*){1,5}"
+)
 
 
 @dataclass
@@ -32,8 +41,6 @@ class Row:
     status: str
     papers: list[dict] = field(default_factory=list)
     sources: list[str] = field(default_factory=list)
-    bands: list[str] = field(default_factory=list)
-    pubchem: int | None = None
     unread: list[str] = field(default_factory=list)
 
 
@@ -112,78 +119,114 @@ def species(cell: str) -> tuple[str, str | None, str]:
     return formula(first), name or None, status
 
 
+def surname(author: str) -> str:
+    """
+    "J. M. van der Hulst" gives "van der Hulst".
+    """
+
+    words = INITIALS.sub("", author).split()
+    return " ".join(words) or author
+
+
+def lastfirst(author: str) -> str:
+    """
+    "L. E. Snyder" gives "Snyder, L. E.", as BibTeX likes it.
+    """
+
+    last = surname(author)
+    first = author[: len(author) - len(last)].strip() if author.endswith(last) else ""
+    return f"{last}, {first}" if first else last
+
+
+def cite(record: dict) -> str:
+    """
+    Write a citation in the census's style.
+    """
+
+    names = [a.split(",")[0] for a in record.get("authors", [])]
+    match names:
+        case []:
+            who = "Unknown"
+        case [one]:
+            who = one
+        case [one, two]:
+            who = f"{one} & {two}"
+        case [one, *_]:
+            who = f"{one} et al."
+    where = f"{record.get('journal', '')} {record.get('volume', '')}".strip()
+    return f"{who} {record['year']} {where}, {record.get('page', '?')}"
+
+
+def citation(text: str) -> dict | None:
+    """
+    Take a citation apart, authors and all.
+    """
+
+    # Teams aren't people.
+    text = re.sub(r",?\s*(?:&|\band)\s+the \w+ team", "", text)
+    match = CITATION.match(text)
+    if match is None:
+        return None
+    parts = [
+        p.strip() for p in re.split(r"\s*,\s*(?:and\s+)?|\s+and\s+", match["head"])
+    ]
+    parts = [p for p in parts if p]
+    people = [i for i, part in enumerate(parts) if INITIALS.match(part)]
+    if not people:
+        return None
+    # Everyone up to the last name with initials is an author. The journal comes after,
+    # but the comma before it may be missing.
+    names, rest = parts[: people[-1] + 1], parts[people[-1] + 1 :]
+    if not rest:
+        split = re.match(r"^(.*?\w\w.*?)\.?\s+(" + JOURNALS + r")$", names[-1])
+        if split is None:
+            return None
+        names[-1], journal = split.groups()
+    else:
+        journal = re.sub(r"^(?:\d+ co-authors|.*\bteam)\.?\s*", "", " ".join(rest))
+    authors = [
+        lastfirst(name.rstrip("."))
+        for name in names
+        if not re.fullmatch(r"Jr\.?|I{2,3}|\d+ co-authors", name)
+    ]
+    return {
+        "authors": authors,
+        "year": int(match["year"]),
+        "journal": journal.strip(" .") or None,
+        "volume": match["volume"],
+        "page": match["page"],
+    }
+
+
 def papers(cell: str) -> tuple[list[dict], list[str]]:
     """
     The papers in a cell, and the text of any that could not be read.
     """
 
     found, unread = [], []
-    pattern = re.compile(
-        r"(?is)(?:<a\s+href=\"([^\"]*)\"[^>]*>\s*)?<b>(.*?)</b>"
-        r"(.*?)(?=(?:<a\s+href=\"[^\"]*\"[^>]*>\s*)?<b>|$)"
-    )
-    for url, title, after in pattern.findall(cell):
-        paper = citations.fromchymist(text(after))
-        url = html.unescape(unquote(url or ""))
-        bibcode = re.search(r"abs/([^/?#]{19})", url)
-        doi = re.search(r"doi\.org/(10\..+)$", url)
+    for title, after in re.findall(r"(?is)<b>(.*?)</b>(.*?)(?=<b>|$)", cell):
+        paper = citation(text(after))
         if paper is None:
             unread.append(text(title + " | " + after))
-            continue
-        paper["title"] = text(title)
-        if bibcode:
-            paper["bibcode"] = bibcode[1]
-        if doi:
-            paper["doi"] = doi[1]
-        found.append(paper)
+        else:
+            found.append(paper)
     return found, unread
 
 
-def band(colour: str, lines: str) -> str | None:
+def places(cell: str) -> list[str]:
     """
-    A wavelength band, from the colour some lines are written in and, if they have them,
-    their frequencies or wavelengths.
-    """
-
-    kind = COLOURS.get(colour.lower())
-    if kind == "radio":
-        found = re.search(r"([\d,.]*\d)[\d,. &;+/-]*\s*([MGT])Hz", lines)
-        if not found:
-            return None
-        scale = {"M": 1e-3, "G": 1.0, "T": 1e3}[found[2]]
-        frequency = float(found[1].replace(",", "").strip(".")) * scale
-        return "cm" if frequency < 30 else "mm" if frequency < 300 else "sub-mm"
-    if kind == "optical":
-        found = re.search(r"(\d{3,5}(?:\.\d+)?)[\d,. &;-]*\s*(Å|nm)", lines)
-        if not found:
-            return None
-        return (
-            "UV" if float(found[1]) * (10 if found[2] == "nm" else 1) < 3000 else "Vis"
-        )
-    return kind
-
-
-def places(cell: str) -> tuple[list[str], list[str]]:
-    """
-    The sources in a cell, and the wavelength bands.
+    The sources in a cell.
     """
 
-    sources, bands = [], []
-    colour = "cyan"
+    sources = []
     # Each block is a list of sources, a short line, and what was seen in them.
     for part in re.split(r"(?i)(?=<font)", cell):
-        new = re.search(r"(?i)^<font[^>]*color=\"?([^\s>\"]+)", part)
-        colour = new[1] if new else colour
         # The long lines (80%) set blocks apart; the short ones come after the sources.
         for block in re.split(r"(?i)<hr width=\"?(?:80|100)%?\"?[^>]*>(?=.*<hr)", part):
             head, *lines = re.split(r"(?i)<hr[^>]*>", block, maxsplit=1)
-            if not lines:
-                continue
-            sources += splitsources(text(head))
-            seen = band(colour, text(lines[0]))
-            if seen:
-                bands.append(seen)
-    return list(dict.fromkeys(sources)), list(dict.fromkeys(bands))
+            if lines:
+                sources += splitsources(text(head))
+    return list(dict.fromkeys(sources))
 
 
 def splitsources(line: str) -> list[str]:
@@ -225,8 +268,6 @@ def read(page: str) -> list[Row]:
             status = "disputed"
         if "(not detected)" in cells[3]:
             status = "undetected"
-        sources, bands = places(cells[3])
-        pubchem = re.search(r"pubchem[^\"]*/compound/(\d+)", cells[1])
         rows.append(
             Row(
                 year=int(year[1]),
@@ -234,9 +275,7 @@ def read(page: str) -> list[Row]:
                 name=name,
                 status=status,
                 papers=cited,
-                sources=sources,
-                bands=bands,
-                pubchem=int(pubchem[1]) if pubchem else None,
+                sources=places(cells[3]),
                 unread=unread,
             )
         )

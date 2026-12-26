@@ -14,12 +14,32 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import astrochymist
-import astromol
-import citations
-import spectra
-from fetch import ASTROCHYMIST, ASTROMOL, CDMS, HITRAN, JPL, fetch
+import catalogues
+import requests
 
 SEEN = Path(__file__).parent / "seen.json"
+
+# Where McGuire works on the next census. Once it is merged, this should become "main".
+BRANCH = "refactor"
+
+ASTROMOL = f"https://raw.githubusercontent.com/bmcguir2/astromol/{BRANCH}/astromol/data"
+ASTROCHYMIST = "https://www.astrochymist.org"
+CDMS = "https://cdms.astro.uni-koeln.de/classic/entries/"
+JPL = "https://spec.jpl.nasa.gov/ftp/pub/catalog/catdir.cat"
+HITRAN = "https://hitran.org/docs/molec-meta/"
+
+AGENT = {"User-Agent": "Mozilla/5.0 (compatible; data script)"}
+
+
+def fetch(url: str) -> str:
+    """
+    The text at a URL.
+    """
+
+    response = requests.get(url, headers=AGENT, timeout=30)
+    response.raise_for_status()
+    response.encoding = response.encoding or "utf-8"
+    return response.text
 
 
 def chymist(page: str) -> list[str]:
@@ -30,7 +50,7 @@ def chymist(page: str) -> list[str]:
     lines = []
     for row in astrochymist.read(page):
         where = ", ".join(row.sources) or "no source"
-        papers = "; ".join([*map(citations.cite, row.papers), *row.unread])
+        papers = "; ".join([*map(astrochymist.cite, row.papers), *row.unread])
         name = row.name or "no name"
         lines.append(
             f"{row.formula} ({name}), {row.year}, {row.status}, {where}: {papers}"
@@ -39,14 +59,14 @@ def chymist(page: str) -> list[str]:
 
 
 UPSTREAM: dict[str, tuple[str, Callable[[str], list[str]]]] = {
-    "astromol: molecules": (f"{ASTROMOL}/molecules.json", astromol.molecules),
-    "astromol: detections": (f"{ASTROMOL}/detections.json", astromol.detections),
+    "astromol: molecules": (f"{ASTROMOL}/molecules.json", catalogues.molecules),
+    "astromol: detections": (f"{ASTROMOL}/detections.json", catalogues.detections),
     "Astrochymist: ISM": (f"{ASTROCHYMIST}/astrochymist_ism.html", chymist),
     "Astrochymist: ices": (f"{ASTROCHYMIST}/astrochymist_ism_ice.html", chymist),
     "Astrochymist: comets": (f"{ASTROCHYMIST}/astrochymist_comet.html", chymist),
-    "CDMS": (CDMS, spectra.cdms),
-    "JPL": (JPL, spectra.jpl),
-    "HITRAN": (HITRAN, spectra.hitran),
+    "CDMS": (CDMS, catalogues.cdms),
+    "JPL": (JPL, catalogues.jpl),
+    "HITRAN": (HITRAN, catalogues.hitran),
 }
 
 
