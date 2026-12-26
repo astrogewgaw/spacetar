@@ -14925,5 +14925,1315 @@
   "page": "3439",
   "title": "Tentative detection of cyclopropenylidene in comets",
   "bibcode": "2024MNRAS.534.3439C"
+ },
+ {
+  "citation": "Bunn et al. 2025 ApJL 980, L13",
+  "origin": "spacetar",
+  "authors": [
+   "Bunn, H. A.",
+   "Spezzano, S.",
+   "Coudert, L. H.",
+   "Guillemin, J.-C.",
+   "Lin, Y.",
+   "Endres, C. P.",
+   "Billinghurst, B.",
+   "Pirali, O.",
+   "Jørgensen, J.",
+   "Lattanzi, V.",
+   "Caselli, P."
+  ],
+  "title": "Laboratory Rotational Spectroscopy Leads to the First Interstellar Detection of Singly Deuterated Methyl Mercaptan (CH2DSH)",
+  "year": 2025,
+  "journal": "ApJL",
+  "volume": "980",
+  "page": "L13",
+  "doi": "10.3847/2041-8213/adacea"
+ },
+ {
+  "citation": "Booth et al. 2025 ApJL 986, L9",
+  "origin": "spacetar",
+  "authors": [
+   "Booth, A. S.",
+   "Wölfer, L.",
+   "Temmink, M.",
+   "Calahan, J.",
+   "Evans, L.",
+   "Law, C. J.",
+   "Leemker, M.",
+   "Notsu, S.",
+   "Öberg, K.",
+   "Walsh, C."
+  ],
+  "title": "Ice Sublimation in the Dynamic HD 100453 Disk Reveals a Rich Reservoir of Inherited Complex Organics",
+  "year": 2025,
+  "journal": "ApJL",
+  "volume": "986",
+  "page": "L9",
+  "doi": "10.3847/2041-8213/adc7b2"
+ },
+ {
+  "citation": "Salyk et al. 2025 AJ 169, 184",
+  "origin": "spacetar",
+  "authors": [
+   "Salyk, C.",
+   "Pontoppidan, K. M.",
+   "Banzatti, A.",
+   "Bergin, E.",
+   "Arulanantham, N.",
+   "Najita, J.",
+   "Blake, G. A.",
+   "Carr, J.",
+   "Zhang, K.",
+   "Xie, C."
+  ],
+  "title": "Emission from Multiple Molecular Isotopologues in a High-inclination Protoplanetary Disk",
+  "year": 2025,
+  "journal": "AJ",
+  "volume": "169",
+  "page": "184",
+  "doi": "10.3847/1538-3881/adb397"
+ },
+ {
+  "citation": "Salyk et al. 2026 ApJ 999, 92",
+  "origin": "spacetar",
+  "authors": [
+   "Salyk, C.",
+   "Pontoppidan, K. M.",
+   "Zhang, K.",
+   "Heinzen, S.",
+   "Calahan, J. K.",
+   "Banzatti, A.",
+   "Dickson-Vandervelde, D. A.",
+   "Bergin, E. A.",
+   "Blake, G. A.",
+   "Arulanantham, N.",
+   "Krijt, S.",
+   "Carr, J.",
+   "Najita, J.",
+   "Green, J.",
+   "Romero-Mirza, C."
+  ],
+  "title": "H2(18)O in the Terrestrial Planet-forming Regions of Protoplanetary Disks",
+  "year": 2026,
+  "journal": "ApJ",
+  "volume": "999",
+  "page": "92",
+  "doi": "10.3847/1538-4357/ae3db1"
+ },
+ {
+  "citation": "Zeng et al. 2025 A&A 703, A73",
+  "origin": "spacetar",
+  "authors": [
+   "Zeng, S.",
+   "Rivilla, V. M.",
+   "Sanz-Novo, M.",
+   "Melosso, M.",
+   "Jiménez-Serra, I.",
+   "Colzi, L.",
+   "Megías, A.",
+   "San Andrés, D.",
+   "López-Gallifa, A.",
+   "Martínez-Hernares, A.",
+   "Martín, S."
+  ],
+  "title": "High-energy interstellar isomers: cis-N-methylformamide in the G+0.693-0.027 molecular cloud",
+  "year": 2025,
+  "journal": "A&A",
+  "volume": "703",
+  "page": "A73",
+  "doi": "10.1051/0004-6361/202556709"
+ },
+ {
+  "citation": "Watanabe et al. 2026 A&A 705, A132",
+  "origin": "spacetar",
+  "authors": [
+   "Watanabe, Y.",
+   "Oyama, T.",
+   "Tamanai, A.",
+   "Zeng, S.",
+   "Sakai, N."
+  ],
+  "title": "Observation of CH3(17)OH and CH3(18)OH in Orion KL: A New Tool to Study Star-Formation History",
+  "year": 2026,
+  "journal": "A&A",
+  "volume": "705",
+  "page": "A132",
+  "doi": "10.1051/0004-6361/202556325"
+ },
+ {
+  "citation": "Kühnle et al. 2026 A&A 710, A355",
+  "origin": "spacetar",
+  "authors": [
+   "Kühnle, H.",
+   "Matthews, E. C.",
+   "Mollière, P.",
+   "Patapis, P.",
+   "Zhang, Z.",
+   "Nasedkin, E.",
+   "Gasman, D.",
+   "Whiteford, N.",
+   "Wang, H. S.",
+   "Ravet, M.",
+   "Chauvin, G.",
+   "Bonnefoy, M.",
+   "Barrado, D.",
+   "Glauser, A. M.",
+   "Quanz, S. P."
+  ],
+  "title": "Oxygen and nitrogen isotopologs on cold COCONUTS-2b observed with MIRI/MRS",
+  "year": 2026,
+  "journal": "A&A",
+  "volume": "710",
+  "page": "A355",
+  "doi": "10.1051/0004-6361/202659604"
+ },
+ {
+  "citation": "Evans-Soma et al. 2025 Nat Astron 9, 845",
+  "origin": "spacetar",
+  "authors": [
+   "Evans-Soma, T. M.",
+   "Sing, D. K.",
+   "Barstow, J. K.",
+   "Piette, A. A. A.",
+   "Taylor, J.",
+   "Lothringer, J. D.",
+   "Reggiani, H.",
+   "Goyal, J. M.",
+   "Ahrer, E.-M.",
+   "Mayne, N. J.",
+   "Rustamkulov, Z.",
+   "Kataria, T.",
+   "Christie, D. A.",
+   "Gapp, C.",
+   "Dong, J.",
+   "Foreman-Mackey, D.",
+   "Hattori, S.",
+   "Marley, M. S."
+  ],
+  "title": "SiO and a super-stellar C/O ratio in the atmosphere of the giant exoplanet WASP-121 b",
+  "year": 2025,
+  "journal": "Nat Astron",
+  "volume": "9",
+  "page": "845",
+  "doi": "10.1038/s41550-025-02513-x"
+ },
+ {
+  "citation": "Koucký et al. 2026 A&A, in press",
+  "origin": "spacetar",
+  "authors": [
+   "Koucký, J.",
+   "Melosso, M.",
+   "Tercero, B.",
+   "Bizzocchi, L.",
+   "Alessandrini, S.",
+   "Cabezas, C.",
+   "Nonne, M.",
+   "Claus, J. A.",
+   "Pirali, O.",
+   "Martin-Drumel, M.-A.",
+   "Voute, A.",
+   "Guillemin, J.-C.",
+   "Puzzarini, C.",
+   "Cernicharo, J."
+  ],
+  "title": "When laboratory and astronomical spectroscopy converge: Detection of the 13C- and 15N-isotopologues of CH3C3N",
+  "year": 2026,
+  "journal": "A&A",
+  "doi": "10.1051/0004-6361/202663554"
+ },
+ {
+  "citation": "Wampler et al. 2026 ApJL 1003, L30",
+  "origin": "spacetar",
+  "authors": [
+   "Wampler, S. C.",
+   "Loomis, R. A.",
+   "Diop, A.",
+   "Cleeves, L. I.",
+   "Aikawa, Y.",
+   "Le Gal, R.",
+   "Guzman, V.",
+   "Law, C. J.",
+   "Oberg, K.",
+   "Pegues, J.",
+   "Teague, R.",
+   "Walsh, C."
+  ],
+  "title": "First Detection of HC5N in a Class II Disk around TW Hya",
+  "year": 2026,
+  "journal": "ApJL",
+  "volume": "1003",
+  "page": "L30",
+  "doi": "10.3847/2041-8213/ae66e5"
+ },
+ {
+  "citation": "Potapov et al. 2026 A&A 711, A135",
+  "origin": "spacetar",
+  "authors": [
+   "Potapov, A.",
+   "Kalambkar, P.",
+   "Bouwman, J.",
+   "Boersma, C.",
+   "Terada, H.",
+   "Rocha, W. R.",
+   "Linz, H."
+  ],
+  "title": "First detection of HDO ice in a protoplanetary disk",
+  "year": 2026,
+  "journal": "A&A",
+  "volume": "711",
+  "page": "A135",
+  "doi": "10.1051/0004-6361/202659525"
+ },
+ {
+  "citation": "Tercero et al. 2024 A&A 682, L12",
+  "origin": "spacetar",
+  "authors": [
+   "Tercero, B.",
+   "Marcelino, N.",
+   "Roueff, E.",
+   "Agúndez, M.",
+   "Cabezas, C.",
+   "Fuentetaja, R.",
+   "de Vicente, P.",
+   "Cernicharo, J."
+  ],
+  "title": "Doubly substituted isotopologues of HCCCN in TMC-1: Detection of D13CCCN, DC13CCN, DCC13CN, DCCC15N, H13C13CCN, H13CC13CN, HC13C13CN, HCC13C15N, and HC13CC15N",
+  "year": 2024,
+  "journal": "A&A",
+  "volume": "682",
+  "page": "L12",
+  "doi": "10.1051/0004-6361/202348929"
+ },
+ {
+  "citation": "Schroetter et al. 2025 A&A 699, L13",
+  "origin": "spacetar",
+  "authors": [
+   "Schroetter, I.",
+   "Berné, O.",
+   "Goicoechea, J. R.",
+   "Black, J. H.",
+   "Roncero, O.",
+   "Alarcon, F.",
+   "Amiot, P.",
+   "Asvany, O.",
+   "Boersma, C.",
+   "Brünken, S.",
+   "Cami, J.",
+   "Coudert, L.",
+   "Dartois, E.",
+   "Fuente, A.",
+   "Gans, B.",
+   "Gusdorf, A.",
+   "Jacovella, U.",
+   "Martin Drumel, M. A.",
+   "Onaka, T.",
+   "Peeters, E.",
+   "Roueff, E.",
+   "Tielens, A. G. G. M.",
+   "Zannese, M."
+  ],
+  "title": "PDRs4All XV: CH radical and H3+ molecular ion in the irradiated protoplanetary disk d203-506",
+  "year": 2025,
+  "journal": "A&A",
+  "volume": "699",
+  "page": "L13",
+  "doi": "10.1051/0004-6361/202555841"
+ },
+ {
+  "citation": "Belloche et al. 2026 A&A 714, A55",
+  "origin": "spacetar",
+  "authors": [
+   "Belloche, A.",
+   "Spezzano, S.",
+   "Coutens, A.",
+   "Drozdovskaya, M. N.",
+   "Jørgensen, J. K.",
+   "Lee, J.-E.",
+   "Plunkett, A. L.",
+   "Harsono, D.",
+   "Maret, S.",
+   "Cruz-Sáenz de Miera, F.",
+   "Jeong, J.-H.",
+   "Nazari, P.",
+   "Yang, Y.-L.",
+   "Yun, H.-S.",
+   "Zeng, S."
+  ],
+  "title": "Complex Organic Molecules in Protostars with ALMA Spectral Surveys (COMPASS)",
+  "year": 2026,
+  "journal": "A&A",
+  "volume": "714",
+  "page": "A55",
+  "doi": "10.1051/0004-6361/202659642"
+ },
+ {
+  "citation": "Belloche et al. 2026 A&A 715, A403",
+  "origin": "spacetar",
+  "authors": [
+   "Belloche, A.",
+   "Jørgensen, J. K.",
+   "Drozdovskaya, M. N.",
+   "Spezzano, S.",
+   "Coutens, A.",
+   "Lee, J.-E.",
+   "Cruz-Sáenz de Miera, F.",
+   "Harsono, D.",
+   "Jeong, J.-H.",
+   "Maret, S.",
+   "McGuire, B. A.",
+   "Nazari, P.",
+   "Plunkett, A. L.",
+   "Yang, Y.-L.",
+   "Yun, H.-S."
+  ],
+  "title": "Complex Organic Molecules in Protostars with ALMA Spectral Surveys (COMPASS)",
+  "year": 2026,
+  "journal": "A&A",
+  "volume": "715",
+  "page": "A403",
+  "doi": "10.1051/0004-6361/202662538"
+ },
+ {
+  "citation": "Sewiło et al. 2025 ApJL 992, L30",
+  "origin": "spacetar",
+  "authors": [
+   "Sewiło, M.",
+   "Rocha, W. R. M.",
+   "van Gelder, M.",
+   "Navarro, M. G.",
+   "Charnley, S. B.",
+   "Jin, M.",
+   "Oliveira, J. M.",
+   "van Loon, J. T.",
+   "Francis, L.",
+   "Wiseman, J.",
+   "Indebetouw, R.",
+   "Chen, C.-H. R.",
+   "Hamedani Golshan, R.",
+   "Qasim, D."
+  ],
+  "title": "Protostars at Subsolar Metallicity: First Detection of Large Solid-state Complex Organic Molecules in the Large Magellanic Cloud",
+  "year": 2025,
+  "journal": "ApJL",
+  "volume": "992",
+  "page": "L30",
+  "doi": "10.3847/2041-8213/ae0ccd"
+ },
+ {
+  "citation": "Saha & Jenkins 2025 ApJL 994, L39",
+  "origin": "spacetar",
+  "authors": [
+   "Saha, S.",
+   "Jenkins, J. S."
+  ],
+  "title": "Evidence of Titanate Clouds in the Dayside Atmosphere of the Ultrahot Jupiter WASP-121b",
+  "year": 2025,
+  "journal": "ApJL",
+  "volume": "994",
+  "page": "L39",
+  "doi": "10.3847/2041-8213/ae1c1c"
+ },
+ {
+  "citation": "Boyer et al. 2025 ApJ 991, 24",
+  "origin": "spacetar",
+  "authors": [
+   "Boyer, M. L.",
+   "Sloan, G. C.",
+   "Nanni, A.",
+   "Tarantino, E.",
+   "McDonald, I.",
+   "Goldman, S.",
+   "Blommaert, J. A. D. L.",
+   "Dell’Agli, F.",
+   "Di Criscienzo, M.",
+   "García-Hernández, D. A.",
+   "Gehrz, R. D.",
+   "Groenewegen, M. A. T.",
+   "Javadi, A.",
+   "Jones, O. C.",
+   "Kemper, F.",
+   "Marengo, M.",
+   "McQuinn, K. B. W.",
+   "Oliveira, J. M.",
+   "Pastorelli, G.",
+   "Roman-Duval, J.",
+   "Sahai, R.",
+   "Skillman, E. D.",
+   "Srinivasan, S.",
+   "van Loon, J. T.",
+   "Weisz, D. R.",
+   "Whitelock, P. A."
+  ],
+  "title": "Discovery of SiC and Iron Dust around AGB Stars in the Very Metal-poor Sextans A Dwarf Galaxy with JWST: Implications for Dust Production at High Redshift",
+  "year": 2025,
+  "journal": "ApJ",
+  "volume": "991",
+  "page": "24",
+  "doi": "10.3847/1538-4357/adf06a"
+ },
+ {
+  "citation": "Burgasser et al. 2025 Science 390, 697",
+  "origin": "spacetar",
+  "authors": [
+   "Burgasser, A. J.",
+   "Gonzales, E. C.",
+   "Beiler, S. A.",
+   "Visscher, C.",
+   "Burningham, B.",
+   "Mace, G. N.",
+   "Faherty, J. K.",
+   "Zhang, Z.",
+   "Sousa-Silva, C.",
+   "Lodieu, N.",
+   "Metchev, S. A.",
+   "Meisner, A.",
+   "Cushing, M.",
+   "Schneider, A. C.",
+   "Suarez, G.",
+   "Hsu, C.-C.",
+   "Gerasimov, R.",
+   "Aganze, C.",
+   "Theissen, C. A."
+  ],
+  "title": "Observation of undepleted phosphine in the atmosphere of a low-temperature brown dwarf",
+  "year": 2025,
+  "journal": "Science",
+  "volume": "390",
+  "page": "697",
+  "doi": "10.1126/science.adu0401"
+ },
+ {
+  "citation": "Allen et al. 1996 Chem Phys Lett 257, 130",
+  "origin": "astromol",
+  "authors": [
+   "Allen, M. D.",
+   "Ziurys, L. M.",
+   "Brown, J. M."
+  ],
+  "title": "The Millimeter-Wave Spectrum of FeO in Its X5 Δ i State ( v = 0): A Study of All Five Spin Components",
+  "year": 1996,
+  "journal": "Chem Phys Lett",
+  "volume": "257",
+  "page": "130",
+  "doi": "10.1016/0009-2614(96)00521-0",
+  "bibcode": "1996CPL...257..130A"
+ },
+ {
+  "citation": "Steimle et al. 2004 JCP 121, 12303",
+  "origin": "astromol",
+  "authors": [
+   "Steimle, T. C.",
+   "Gengler, Jamie",
+   "Hodges, Philip J."
+  ],
+  "title": "The Permanent Electric Dipole Moments of Iron Monoxide, FeO",
+  "year": 2004,
+  "journal": "JCP",
+  "volume": "121",
+  "page": "12303",
+  "doi": "10.1063/1.1822923"
+ },
+ {
+  "citation": "Cooper et al. 1980 J Chem Soc Chem Comm, 333",
+  "origin": "astromol",
+  "authors": [
+   "Cooper, Terry A.",
+   "Kroto, Harold W.",
+   "Nixon, John F.",
+   "Ohashi, Osamu"
+  ],
+  "title": "Detection of C-cyanophosphaethyne, NCCP, by Microwave Spectroscopy",
+  "year": 1980,
+  "journal": "J Chem Soc Chem Comm",
+  "page": "333",
+  "doi": "10.1039/C39800000333"
+ },
+ {
+  "citation": "Schutte & Greenberg 1997 A&A 317, L43",
+  "origin": "astromol",
+  "authors": [
+   "Schutte, W. A.",
+   "Greenberg, J. M."
+  ],
+  "title": "Further Evidence for the OCN- Assignment to the XCN Band in Astrophysical Ice Analogs.",
+  "year": 1997,
+  "journal": "A&A",
+  "volume": "317",
+  "page": "L43",
+  "bibcode": "1997A&A...317L..43S"
+ },
+ {
+  "citation": "Lattanzi et al. 2010 ApJ 720, 1717",
+  "origin": "astromol",
+  "authors": [
+   "Lattanzi, V.",
+   "Gottlieb, C. A.",
+   "Thaddeus, P.",
+   "Thorwirth, S.",
+   "McCarthy, M. C."
+  ],
+  "title": "The Rotational Spectrum of the NCO- Anion",
+  "year": 2010,
+  "journal": "ApJ",
+  "volume": "720",
+  "page": "1717",
+  "doi": "10.1088/0004-637X/720/2/1717",
+  "bibcode": "2010ApJ...720.1717L"
+ },
+ {
+  "citation": "Novozamsky et al. 2001 A&A 379, 588",
+  "origin": "astromol",
+  "authors": [
+   "Novozamsky, J. H.",
+   "Schutte, W. A.",
+   "Keane, J. V."
+  ],
+  "title": "Further Evidence for the Assignment of the XCN Band in Astrophysical Ice Analogs to OCN-: Spectroscopy and Deuterium Shift",
+  "year": 2001,
+  "journal": "A&A",
+  "volume": "379",
+  "page": "588",
+  "doi": "10.1051/0004-6361:20011332"
+ },
+ {
+  "citation": "Cabezas et al. 2022 A&A 657, A24",
+  "origin": "astromol",
+  "authors": [
+   "Cabezas, C.",
+   "Nakajima, M.",
+   "Chang, C. H.",
+   "Agúndez, M.",
+   "Endo, Y.",
+   "Cernicharo, J."
+  ],
+  "title": "Laboratory Observation and Astronomical Search of 1-Cyano Propargyl Radical, HCCCHCN",
+  "year": 2022,
+  "journal": "A&A",
+  "volume": "657",
+  "page": "A24",
+  "doi": "10.1051/0004-6361/202142188",
+  "bibcode": "2022A&A...657A..24C"
+ },
+ {
+  "citation": "Margulès et al. 2020 JMS 371, 111304",
+  "origin": "astromol",
+  "authors": [
+   "Margulès, L.",
+   "Ilyushin, V.V.",
+   "McGuire, B.A.",
+   "Belloche, A.",
+   "Motiyenko, R.A.",
+   "Remijan, A.",
+   "Alekseev, E.A.",
+   "Dorovskaya, O.",
+   "Guillemin, J.-C."
+  ],
+  "title": "Submillimeter-Wave Spectroscopy of and Interstellar Search for Thioacetaldehyde",
+  "year": 2020,
+  "journal": "JMS",
+  "volume": "371",
+  "page": "111304",
+  "doi": "10.1016/j.jms.2020.111304"
+ },
+ {
+  "citation": "Kroto & Landsberg 1976 JMS 62, 346",
+  "origin": "astromol",
+  "authors": [
+   "Kroto, H. W.",
+   "Landsberg, B. M."
+  ],
+  "title": "The Microwave Spectrum, Substitution Structure, Internal Rotation Barrier, and Dipole Moment of Thioacetaldehyde, CH 3CHS",
+  "year": 1976,
+  "journal": "JMS",
+  "volume": "62",
+  "page": "346",
+  "doi": "10.1016/0022-2852(76)90275-7",
+  "bibcode": "1976JMoSp..62..346K"
+ },
+ {
+  "citation": "Kroto et al. 1974 Chem Phys Lett 29, 265",
+  "origin": "astromol",
+  "authors": [
+   "Kroto, H. W.",
+   "Landsberg, B. M.",
+   "Suffolk, R. J.",
+   "Vodden, A."
+  ],
+  "title": "The Photoelectron and Microwave Spectra of the Unstable Species Thioacetaldehyde, CH 3CHS, and Thioacetone, (CH 3) 2CS",
+  "year": 1974,
+  "journal": "Chem Phys Lett",
+  "volume": "29",
+  "page": "265",
+  "doi": "10.1016/0009-2614(74)85029-3",
+  "bibcode": "1974CPL....29..265K"
+ },
+ {
+  "citation": "Ilyushin et al. 2020 J Mol Struct 1200, 127114",
+  "origin": "astromol",
+  "authors": [
+   "Ilyushin, V.",
+   "Armieieva, I.",
+   "Dorovskaya, O.",
+   "Pogrebnyak, M.",
+   "Krapivin, I.",
+   "Alekseev, E.",
+   "Margules, L.",
+   "Motiyenko, R.",
+   "Kwabia Tchana, F.",
+   "Jabri, A.",
+   "Manceron, L.",
+   "Bekhtereva, E. S.",
+   "Bauerecker, S.",
+   "Maul, C."
+  ],
+  "title": "Microwave and FIR Spectroscopy of Dimethylsulfide in the Ground, First and Second Excited Torsional States",
+  "year": 2020,
+  "journal": "J Mol Struct",
+  "volume": "1200",
+  "page": "127114",
+  "doi": "10.1016/j.molstruc.2019.127114",
+  "bibcode": "2020JMoSt120027114I"
+ },
+ {
+  "citation": "Rudolph et al. 1960 Z Naturforsch A 15, 742",
+  "origin": "astromol",
+  "authors": [
+   "Rudolph, H. D.",
+   "Dreizler, H.",
+   "Maier, W."
+  ],
+  "title": "Mikrowellenspektrum, Struktur Und Hinderungspotential Des Dimethylsulfids",
+  "year": 1960,
+  "journal": "Z Naturforsch A",
+  "volume": "15",
+  "page": "742",
+  "bibcode": "1960ZNatA..15..742R"
+ },
+ {
+  "citation": "Dreizler & Rudolph 1962 Z Naturforsch A 17, 712",
+  "origin": "astromol",
+  "authors": [
+   "Dreizler, Helmut",
+   "Rudolph, Heinz Dieter"
+  ],
+  "title": "Torsionsfeinstruktur Im Rotationsspektrum Des Dimethylsulfids Und Internes Hinderungspotential",
+  "year": 1962,
+  "journal": "Z Naturforsch A",
+  "volume": "17",
+  "page": "712",
+  "doi": "10.1515/zna-1962-0902"
+ },
+ {
+  "citation": "Demaison et al. 1980 JMS 83, 391",
+  "origin": "astromol",
+  "authors": [
+   "Demaison, J.",
+   "Schwoch, D.",
+   "Tan, B. T.",
+   "Rudolph, H. D."
+  ],
+  "title": "Microwave Spectrum of Dimethylsulfide; Determination of the Methyl Top Moment of Inertia",
+  "year": 1980,
+  "journal": "JMS",
+  "volume": "83",
+  "page": "391",
+  "doi": "10.1016/0022-2852(80)90063-6",
+  "bibcode": "1980JMoSp..83..391D"
+ },
+ {
+  "citation": "Jabri et al. 2016 A&A 589, A127",
+  "origin": "astromol",
+  "authors": [
+   "Jabri, A.",
+   "Van, V.",
+   "Nguyen, H. V. L.",
+   "Mouhib, H.",
+   "Kwabia Tchana, F.",
+   "Manceron, L.",
+   "Stahl, W.",
+   "Kleiner, I."
+  ],
+  "title": "Laboratory Microwave, Millimeter Wave and Far-Infrared Spectra of Dimethyl Sulfide",
+  "year": 2016,
+  "journal": "A&A",
+  "volume": "589",
+  "page": "A127",
+  "doi": "10.1051/0004-6361/201628074",
+  "bibcode": "2016A&A...589A.127J"
+ },
+ {
+  "citation": "Niide & Hayashi 2004 JMS 223, 152",
+  "origin": "astromol",
+  "authors": [
+   "Niide, Yuzuru",
+   "Hayashi, Michiro"
+  ],
+  "title": "Microwave Spectrum of Two Top Molecules in the Excited States Dimethyl Ether, Dimethyl Sulfide, and Dimethyl Silane",
+  "year": 2004,
+  "journal": "JMS",
+  "volume": "223",
+  "page": "152",
+  "doi": "10.1016/j.jms.2003.08.008",
+  "bibcode": "2004JMoSp.223..152N"
+ },
+ {
+  "citation": "Pierce & Hayashi 1961 JCP 35, 479",
+  "origin": "astromol",
+  "authors": [
+   "Pierce, Louis",
+   "Hayashi, Michiro"
+  ],
+  "title": "Microwave Spectrum, Dipole Moment, Structure, and Internal Rotation of Dimethyl Sulfide",
+  "year": 1961,
+  "journal": "JCP",
+  "volume": "35",
+  "page": "479",
+  "doi": "10.1063/1.1731956",
+  "bibcode": "1961JChPh..35..479P"
+ },
+ {
+  "citation": "Georgiou & Kroto 1980 JMS 83, 94",
+  "origin": "astromol",
+  "authors": [
+   "Georgiou, K.",
+   "Kroto, H.W."
+  ],
+  "title": "Microwave Spectrum, Structure, and Dipole Moment of Trans-2-Propenethial, CH2CHCHS",
+  "year": 1980,
+  "journal": "JMS",
+  "volume": "83",
+  "page": "94",
+  "doi": "10.1016/0022-2852(80)90313-6"
+ },
+ {
+  "citation": "McCarthy et al. 2000 ApJ 538, 766",
+  "origin": "astromol",
+  "authors": [
+   "McCarthy, M. C.",
+   "Apponi, A. J.",
+   "Gottlieb, C. A.",
+   "Thaddeus, P."
+  ],
+  "title": "Laboratory Detection of Five New Linear Silicon Carbides: SIC3, SIC5, SIC6, SIC7, and SIC8",
+  "year": 2000,
+  "journal": "ApJ",
+  "volume": "538",
+  "page": "766",
+  "doi": "10.1086/309177",
+  "bibcode": "2000ApJ...538..766M"
+ },
+ {
+  "citation": "Andersson & Davis 2001 Phys Scr 64, 446",
+  "origin": "astromol",
+  "authors": [
+   "Andersson, N.",
+   "Davis, S. P."
+  ],
+  "title": "Rotational Analysis of the B1 Σ +--X1 Σ + Transition in CaS",
+  "year": 2001,
+  "journal": "Phys Scr",
+  "volume": "64",
+  "page": "446",
+  "doi": "10.1238/Physica.Regular.064a00446"
+ },
+ {
+  "citation": "Xin & Ziurys 1998 ApJ 495, L119",
+  "origin": "astromol",
+  "authors": [
+   "Xin, J.",
+   "Ziurys, L. M."
+  ],
+  "title": "The Millimeter and Submillimeter Rotational Spectrum of the KS Radical (X 2 Π i)",
+  "year": 1998,
+  "journal": "ApJ",
+  "volume": "495",
+  "page": "L119",
+  "doi": "10.1086/311221",
+  "bibcode": "1998ApJ...495L.119X"
+ },
+ {
+  "citation": "Bucchino et al. 2013 JCP 139, 214307",
+  "origin": "astromol",
+  "authors": [
+   "Bucchino, M. P.",
+   "Sheridan, P. M.",
+   "Young, J. P.",
+   "Binns, M. K. L.",
+   "Ewing, D. W.",
+   "Ziurys, L. M."
+  ],
+  "title": "Trends in Alkali Metal Hydrosulfides: A Combined Fourier Transform Microwave/Millimeter-Wave Spectroscopic Study of KSH (X 1A')",
+  "year": 2013,
+  "journal": "JCP",
+  "volume": "139",
+  "page": "214307",
+  "doi": "10.1063/1.4834656",
+  "bibcode": "2013JChPh.139u4307B"
+ },
+ {
+  "citation": "Brown et al. 1981 JACS 103, 5711",
+  "origin": "astromol",
+  "authors": [
+   "Brown, Ronald D.",
+   "Godfrey, Peter D.",
+   "Champion, Robert",
+   "McNaughton, Donald"
+  ],
+  "title": "Microwave Spectrum and Unusual Geometry of Propadienone (Methylene Ketene)",
+  "year": 1981,
+  "journal": "JACS",
+  "volume": "103",
+  "page": "5711",
+  "doi": "10.1021/ja00409a016",
+  "bibcode": "1981JAChS.103.5711B"
+ },
+ {
+  "citation": "Brown et al. 1987 JMS 123, 93",
+  "origin": "astromol",
+  "authors": [
+   "Brown, R. D.",
+   "Godfrey, P. D.",
+   "Champion, R."
+  ],
+  "title": "The Rotation-Vibration Spectrum and Double-Minimum ν 12 Potential Function of Propadienone: A Semirigid Bender Analysis",
+  "year": 1987,
+  "journal": "JMS",
+  "volume": "123",
+  "page": "93",
+  "doi": "10.1016/0022-2852(87)90264-5",
+  "bibcode": "1987JMoSp.123...93B"
+ },
+ {
+  "citation": "Alonso et al. 2019 ApJ 883, 18",
+  "origin": "astromol",
+  "authors": [
+   "Alonso, Elena R.",
+   "McGuire, Brett A.",
+   "Kolesniková, Lucie",
+   "Carroll, P. Brandon",
+   "León, Iker",
+   "Brogan, Crystal L.",
+   "Hunter, Todd R.",
+   "Guillemin, Jean-Claude",
+   "Alonso, Jose L."
+  ],
+  "title": "The Laboratory Millimeter and Submillimeter Rotational Spectrum of Lactaldehyde and an Astronomical Search in Sgr B2(N), Orion-KL, and NGC 6334I",
+  "year": 2019,
+  "journal": "ApJ",
+  "volume": "883",
+  "page": "18",
+  "doi": "10.3847/1538-4357/ab3463"
+ },
+ {
+  "citation": "Kolesniková et al. 2018 A&A 619, A67",
+  "origin": "astromol",
+  "authors": [
+   "Kolesniková, L.",
+   "Peña, I.",
+   "Alonso, E. R.",
+   "Tercero, B.",
+   "Cernicharo, J.",
+   "Mata, S.",
+   "Alonso, J. L."
+  ],
+  "title": "Laboratory Rotational Spectrum and Astronomical Search for Methoxyacetaldehyde",
+  "year": 2018,
+  "journal": "A&A",
+  "volume": "619",
+  "page": "A67",
+  "doi": "10.1051/0004-6361/201833773",
+  "bibcode": "2018A&A...619A..67K"
+ },
+ {
+  "citation": "Hirono et al. 1987 J Mol Struct 162, 359",
+  "origin": "astromol",
+  "authors": [
+   "Hirono, Hajime",
+   "Shibano, Junji",
+   "Mitani, Akemi",
+   "Sakaizumi, Takeshi",
+   "Onda, Masao",
+   "Ohashi, Osamu",
+   "Yamaguchi, Ichiro"
+  ],
+  "title": "Microwave Spectrum, Dipole Moment and Conformation of Methoxyacetaldehyde",
+  "year": 1987,
+  "journal": "J Mol Struct",
+  "volume": "162",
+  "page": "359",
+  "doi": "10.1016/0022-2860(87)87067-9"
+ },
+ {
+  "citation": "Marstokk et al. 1999 Acta Chem Scand 53, 79",
+  "origin": "astromol",
+  "authors": [
+   "Marstokk, K.-M.",
+   "Møllendal, Harald",
+   "Liufang, Wang",
+   "Jinzhong, Zhuang",
+   "Xiaoying, Huang",
+   "Møller, Jørgen",
+   "Senning, Alexander",
+   "Yao, Xin-Kan",
+   "Wang, Hong-Gen",
+   "Tuchagues, J. -P.",
+   "Ögren, Mattias"
+  ],
+  "title": "Microwave Spectrum, Conformation, Barrier to Internal Rotation, 14N Quadrupole Coupling Constants, Dipole Moment and Quantum Chemical Calculations for Methyl Carbamate.",
+  "year": 1999,
+  "journal": "Acta Chem Scand",
+  "volume": "53",
+  "page": "79",
+  "doi": "10.3891/acta.chem.scand.53-0079"
+ },
+ {
+  "citation": "Bakri et al. 2002 JMS 215, 312",
+  "origin": "astromol",
+  "authors": [
+   "Bakri, B.",
+   "Demaison, J.",
+   "Kleiner, I.",
+   "Margulès, L.",
+   "Møllendal, H.",
+   "Petitprez, D.",
+   "Wlodarczak, G."
+  ],
+  "title": "Rotational Spectrum, Hyperfine Structure, and Internal Rotation of Methyl Carbamate",
+  "year": 2002,
+  "journal": "JMS",
+  "volume": "215",
+  "page": "312",
+  "doi": "10.1006/jmsp.2002.8647"
+ },
+ {
+  "citation": "Ilyushin et al. 2006 JMS 240, 127",
+  "origin": "astromol",
+  "authors": [
+   "Ilyushin, V.",
+   "Alekseev, E.",
+   "Demaison, J.",
+   "Kleiner, I."
+  ],
+  "title": "The Ground and First Excited Torsional States of Methyl Carbamate",
+  "year": 2006,
+  "journal": "JMS",
+  "volume": "240",
+  "page": "127",
+  "doi": "10.1016/j.jms.2006.09.008"
+ },
+ {
+  "citation": "Larsen 1979 J Mol Struct 51, 175",
+  "origin": "astromol",
+  "authors": [
+   "Larsen, N.W."
+  ],
+  "title": "Microwave Spectra of the Six Mono-13C-substituted Phenols and of Some Monodeuterated Species of Phenol. Complete Substitution Structure and Absolute Dipole Moment",
+  "year": 1979,
+  "journal": "J Mol Struct",
+  "volume": "51",
+  "page": "175",
+  "doi": "10.1016/0022-2860(79)80292-6"
+ },
+ {
+  "citation": "Sanz et al. 2014 JCP 140, 204308",
+  "origin": "astromol",
+  "authors": [
+   "Sanz, M. Eugenia",
+   "Cabezas, Carlos",
+   "Mata, Santiago",
+   "Alonso, Josè L."
+  ],
+  "title": "Rotational Spectrum of Tryptophan",
+  "year": 2014,
+  "journal": "JCP",
+  "volume": "140",
+  "page": "204308",
+  "doi": "10.1063/1.4876001"
+ },
+ {
+  "citation": "Matei et al. 2005 Chem Phys 316, 61",
+  "origin": "astromol",
+  "authors": [
+   "Matei, Adriana",
+   "Drichko, Natalia",
+   "Gompf, Bruno",
+   "Dressel, Martin"
+  ],
+  "title": "Far-Infrared Spectra of Amino Acids",
+  "year": 2005,
+  "journal": "Chem Phys",
+  "volume": "316",
+  "page": "61",
+  "doi": "10.1016/j.chemphys.2005.04.033"
+ },
+ {
+  "citation": "Iglesias-Groth & Cataldo 2018 MNRAS 478, 3430",
+  "origin": "astromol",
+  "authors": [
+   "Iglesias-Groth, S",
+   "Cataldo, F"
+  ],
+  "title": "Far-Infrared Spectroscopy of Proteinogenic and Other Less Common Amino Acids",
+  "year": 2018,
+  "journal": "MNRAS",
+  "volume": "478",
+  "page": "3430",
+  "doi": "10.1093/mnras/sty1226"
+ },
+ {
+  "citation": "Brown et al. 1985 ApJ 292, 188",
+  "origin": "astromol",
+  "authors": [
+   "Brown, J. M.",
+   "Curl, R. F.",
+   "Evenson, K. M."
+  ],
+  "title": "The Microwave and Far-Infrared Spectra of the SiH Radical",
+  "year": 1985,
+  "journal": "ApJ",
+  "volume": "292",
+  "page": "188",
+  "doi": "10.1086/163145",
+  "bibcode": "1985ApJ...292..188B"
+ },
+ {
+  "citation": "Brünken et al. 2007 A&A 464, L33",
+  "origin": "astromol",
+  "authors": [
+   "Brünken, S.",
+   "Gottlieb, C. A.",
+   "Gupta, H.",
+   "McCarthy, M. C.",
+   "Thaddeus, P."
+  ],
+  "title": "Laboratory Detection of the Negative Molecular Ion CCH-",
+  "year": 2007,
+  "journal": "A&A",
+  "volume": "464",
+  "page": "L33",
+  "doi": "10.1051/0004-6361:20066964",
+  "bibcode": "2007A&A...464L..33B"
+ },
+ {
+  "citation": "Corkery et al. 1991 JMS 149, 257",
+  "origin": "astromol",
+  "authors": [
+   "Corkery, Steven M.",
+   "Brown, John M.",
+   "Beaton, Stuart P.",
+   "Evenson, Kenneth M."
+  ],
+  "title": "Molecular Parameters of Chromium Hydride in Its X6 Σ + State Determined by Far-Infrared Laser Magnetic Resonance Spectroscopy",
+  "year": 1991,
+  "journal": "JMS",
+  "volume": "149",
+  "page": "257",
+  "doi": "10.1016/0022-2852(91)90158-7",
+  "bibcode": "1991JMoSp.149..257C"
+ },
+ {
+  "citation": "Harrison et al. 2006 ApJ 637, 1143",
+  "origin": "astromol",
+  "authors": [
+   "Harrison, Jeremy J.",
+   "Brown, John M.",
+   "Halfen, DeWayne T.",
+   "Ziurys, Lucy M."
+  ],
+  "title": "Improved Frequencies of Rotational Transitions of 52CrH in the 6 Σ + Ground State",
+  "year": 2006,
+  "journal": "ApJ",
+  "volume": "637",
+  "page": "1143",
+  "doi": "10.1086/498428",
+  "bibcode": "2006ApJ...637.1143H"
+ },
+ {
+  "citation": "Halfen & Ziurys 2016 ApJ 833, 89",
+  "origin": "astromol",
+  "authors": [
+   "Halfen, D. T.",
+   "Ziurys, L. M."
+  ],
+  "title": "Terahertz Spectroscopy of CrH (X 6 Σ +) and AlH (X 1 Σ +)",
+  "year": 2016,
+  "journal": "ApJ",
+  "volume": "833",
+  "page": "89",
+  "doi": "10.3847/1538-4357/833/1/89",
+  "bibcode": "2016ApJ...833...89H"
+ },
+ {
+  "citation": "Flagg et al. 2023 ApJ 953, L19",
+  "origin": "astromol",
+  "authors": [
+   "Flagg, Laura",
+   "Turner, Jake D.",
+   "Deibert, Emily",
+   "Ridden-Harper, Andrew",
+   "de Mooij, Ernst",
+   "MacDonald, Ryan J.",
+   "Jayawardhana, Ray",
+   "Gibson, Neale",
+   "Langeveld, Adam",
+   "Sing, David"
+  ],
+  "title": "ExoGemS Detection of a Metal Hydride in an Exoplanet Atmosphere at High Spectral Resolution",
+  "year": 2023,
+  "journal": "ApJ",
+  "volume": "953",
+  "page": "L19",
+  "doi": "10.3847/2041-8213/ace529",
+  "bibcode": "2023ApJ...953L..19F"
+ },
+ {
+  "citation": "Schilke et al. 2001 ApJS 132, 281",
+  "origin": "astromol",
+  "authors": [
+   "Schilke, P.",
+   "Benford, D. J.",
+   "Hunter, T. R.",
+   "Lis, D. C.",
+   "Phillips, T. G."
+  ],
+  "title": "A Line Survey of Orion-KL from 607 to 725 GHZ",
+  "year": 2001,
+  "journal": "ApJS",
+  "volume": "132",
+  "page": "281",
+  "doi": "10.1086/318951",
+  "bibcode": "2001ApJS..132..281S"
+ },
+ {
+  "citation": "Iglesias-Groth 2023 MNRAS 523, 2876",
+  "origin": "astromol",
+  "authors": [
+   "Iglesias-Groth, Susana"
+  ],
+  "title": "A Search for Tryptophan in the Gas of the IC 348 Star Cluster of the Perseus Molecular Cloud",
+  "year": 2023,
+  "journal": "MNRAS",
+  "volume": "523",
+  "page": "2876",
+  "doi": "10.1093/mnras/stad1535",
+  "bibcode": "2023MNRAS.523.2876I"
+ },
+ {
+  "citation": "Dhariwal et al. 2024 ApJ 968, L9",
+  "origin": "astromol",
+  "authors": [
+   "Dhariwal, Aditya",
+   "Speak, Thomas H.",
+   "Zeng, Linshan",
+   "Rashidi, Amirhossein",
+   "Moore, Brendan",
+   "Berné, Olivier",
+   "Remijan, Anthony J.",
+   "Schroetter, Ilane",
+   "McGuire, Brett A.",
+   "Rivilla, Víctor M.",
+   "Belloche, Arnaud",
+   "Jørgensen, Jes K.",
+   "Djuricanin, Pavle",
+   "Momose, Takamasa",
+   "Cooke, Ilsa R."
+  ],
+  "title": "On the Origin of Infrared Bands Attributed to Tryptophan in Spitzer Observations of IC 348",
+  "year": 2024,
+  "journal": "ApJ",
+  "volume": "968",
+  "page": "L9",
+  "doi": "10.3847/2041-8213/ad4d9a",
+  "bibcode": "2024ApJ...968L...9D"
+ },
+ {
+  "citation": "Kuan et al. 2003 ApJ 593, 848",
+  "origin": "astromol",
+  "authors": [
+   "Kuan, Yi-Jehng",
+   "Charnley, Steven B.",
+   "Huang, Hui-Chun",
+   "Tseng, Wei-Ling",
+   "Kisiel, Zbigniew"
+  ],
+  "title": "Interstellar Glycine",
+  "year": 2003,
+  "journal": "ApJ",
+  "volume": "593",
+  "page": "848",
+  "doi": "10.1086/375637",
+  "bibcode": "2003ApJ...593..848K"
+ },
+ {
+  "citation": "Snyder et al. 2005 ApJ 619, 914",
+  "origin": "astromol",
+  "authors": [
+   "Snyder, L. E.",
+   "Lovas, F. J.",
+   "Hollis, J. M.",
+   "Friedel, D. N.",
+   "Jewell, P. R.",
+   "Remijan, A.",
+   "Ilyushin, V. V.",
+   "Alekseev, E. A.",
+   "Dyubko, S. F."
+  ],
+  "title": "A Rigorous Attempt to Verify Interstellar Glycine",
+  "year": 2005,
+  "journal": "ApJ",
+  "volume": "619",
+  "page": "914",
+  "doi": "10.1086/426677",
+  "bibcode": "2005ApJ...619..914S"
+ },
+ {
+  "citation": "Jones et al. 2007 MNRAS 374, 579",
+  "origin": "astromol",
+  "authors": [
+   "Jones, P. A.",
+   "Cunningham, M. R.",
+   "Godfrey, P. D.",
+   "Cragg, D. M."
+  ],
+  "title": "A Search for Biomolecules in Sagittarius B2 (LMH) with the Australia Telescope Compact Array",
+  "year": 2007,
+  "journal": "MNRAS",
+  "volume": "374",
+  "page": "579",
+  "doi": "10.1111/j.1365-2966.2006.11175.x",
+  "bibcode": "2007MNRAS.374..579J"
+ },
+ {
+  "citation": "Cunningham et al. 2007 MNRAS 376, 1201",
+  "origin": "astromol",
+  "authors": [
+   "Cunningham, M. R.",
+   "Jones, P. A.",
+   "Godfrey, P. D.",
+   "Cragg, D. M.",
+   "Bains, I.",
+   "Burton, M. G.",
+   "Calisse, P.",
+   "Crighton, N. H. M.",
+   "Curran, S. J.",
+   "Davis, T. M.",
+   "Dempsey, J. T.",
+   "Fulton, B.",
+   "Hidas, M. G.",
+   "Hill, T.",
+   "Kedziora-Chudczer, L.",
+   "Minier, V.",
+   "Pracy, M. B.",
+   "Purcell, C.",
+   "Shobbrook, J.",
+   "Travouillon, T."
+  ],
+  "title": "A Search for Propylene Oxide and Glycine in Sagittarius B2 (LMH) and Orion",
+  "year": 2007,
+  "journal": "MNRAS",
+  "volume": "376",
+  "page": "1201",
+  "doi": "10.1111/j.1365-2966.2007.11504.x",
+  "bibcode": "2007MNRAS.376.1201C"
  }
 ]

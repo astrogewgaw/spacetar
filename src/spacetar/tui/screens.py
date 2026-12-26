@@ -123,8 +123,7 @@ class MainScreen(Screen):
         Bring the status bar up to date.
         """
 
-        meta = library().meta
-        origin = f"astromol {meta.get('astromol', '')} & Astrochymist"
+        origin = f"data from {library().meta['updated']}"
         searching = self.focused is not None and self.focused.id == "finder"
         self.query_one(StatusBar).show(searching, origin, self.message)
 

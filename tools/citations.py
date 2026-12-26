@@ -1,19 +1,15 @@
 """
 Making sense of citations, however they are written.
 
-The census writes "Snyder & Buhl 1971 ApJ 163, L47", Astrochymist writes "L. E. Snyder and
-D. Buhl, ApJ 163:L47-L52 (1971)", and ADS has the bibcode 1971ApJ...163L..47S. All three
-give the same key: the year, the volume and the first page.
+Astrochymist writes "L. E. Snyder and D. Buhl, ApJ 163:L47-L52 (1971)", and ADS has the
+bibcode 1971ApJ...163L..47S. Both give the same key: the year, the volume and the first
+page. We write "Snyder & Buhl 1971 ApJ 163, L47".
 """
 
 import re
 
 Key = tuple[int, str, str]
 
-CENSUS = re.compile(
-    r"^(?P<authors>.+?),?\s+\(?(?P<year>1[89]\d\d|20\d\d)[a-z]?\)?,?\s+"
-    r"(?P<journal>.+?),?\s+(?P<volume>\d+)[A-Z]?\s*[,:]\s*(?P<page>[A-Za-z]*\s?\d+\w*)"
-)
 CHYMIST = re.compile(
     r"^(?P<head>.*?)[\s:]*\b(?P<volume>\d+)\s*(?:\([\d-]+\))?\s*[:;,]\s*"
     r"(?P<page>[A-Za-z]*\d+\w*)[^()]*\((?P<year>\d{4})\)"
@@ -47,23 +43,6 @@ def frombibcode(bibcode: str | None) -> Key | None:
         return None
     # Page numbers with five digits spill over into the letter's place.
     return int(year), volume, pagekey(letter.strip(".") + page)
-
-
-def fromcensus(citation: str) -> dict | None:
-    """
-    Take a citation in the census's style apart.
-    """
-
-    match = CENSUS.match(citation)
-    if match is None:
-        return None
-    parts = match.groupdict()
-    return {
-        "year": int(parts["year"]),
-        "journal": parts["journal"],
-        "volume": parts["volume"],
-        "page": parts["page"].replace(" ", ""),
-    }
 
 
 def key(record: dict) -> Key | None:

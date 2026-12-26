@@ -1,8 +1,11 @@
 """
-Tests for the scripts that gather the data, on small, made-up pages.
+Tests for the scripts that look for new data, on small, made-up pages.
 """
 
+import json
+
 import astrochymist
+import check
 import citations
 import pytest
 
@@ -42,6 +45,8 @@ def test_row():
     ("species", "status"),
     [
         ("<I>C<SUB>10</SUB>H</I>", "tentative"),
+        ("<I>FeS</I>", "tentative"),
+        ("<I>l</I>-C<SUB>3</SUB>H", "confirmed"),
         ("<FONT COLOR=ORANGE>LiH</FONT>", "disputed"),
         (
             "PH<SUB>3</SUB><BR><FONT SIZE=-1>phosphine<BR><FONT COLOR=RED>"
@@ -96,14 +101,12 @@ def test_keys():
     However a paper is cited, it has the same key.
     """
 
-    census = citations.fromcensus("Snyder & Buhl 1971 ApJ 163, L47")
     chymist = citations.fromchymist("L. E. Snyder and D. Buhl. ApJ 163:L47-L52 (1971).")
-    assert census is not None
     assert chymist is not None
     expected = (1971, "163", "l47")
-    assert citations.key(census) == expected
     assert citations.key(chymist) == expected
     assert citations.frombibcode("1971ApJ...163L..47S") == expected
+    assert citations.cite(chymist) == "Snyder & Buhl 1971 ApJ 163, L47"
 
 
 def test_teams():
@@ -117,3 +120,65 @@ def test_teams():
     assert paper is not None
     assert paper["authors"] == ["Rubin, M.", "Testi, L."]
     assert paper["journal"] == "MNRAS"
+
+
+@pytest.fixture
+def upstream(monkeypatch, tmp_path):
+    """
+    A single upstream page, which can be changed, and nothing seen yet.
+    """
+
+    pages = {"url": page("OH")}
+    monkeypatch.setattr(check, "SEEN", tmp_path / "seen.json")
+    monkeypatch.setattr(check, "UPSTREAM", {"ISM": ("url", check.chymist)})
+    monkeypatch.setattr(check, "fetch", pages.__getitem__)
+    return pages
+
+
+def test_check(upstream, capsys):
+    """
+    Only what is new is shown, until it is marked as seen.
+    """
+
+    for _ in range(2):  # Looking isn't enough to be marked as seen.
+        assert check.main() == 0
+        assert (
+            "+ OH (no name), 1971, confirmed, Orion: Snyder" in capsys.readouterr().out
+        )
+    check.main(remember=True)
+    capsys.readouterr()
+    check.main()
+    assert "no changes" in capsys.readouterr().out
+    upstream["url"] = page("<I>OH</I>")
+    check.main()
+    out = capsys.readouterr().out
+    assert "- OH (no name), 1971, confirmed" in out
+    assert "+ OH (no name), 1971, tentative" in out
+
+
+def test_broken(upstream, capsys):
+    """
+    A page that can't be read isn't one where everything is gone.
+    """
+
+    check.main(remember=True)
+    before = check.SEEN.read_text(encoding="utf-8")
+    upstream["url"] = "<html>Down for maintenance</html>"
+    assert check.main(remember=True) == 1
+    assert "could not be read" in capsys.readouterr().out
+    assert check.SEEN.read_text(encoding="utf-8") == before
+
+
+def test_astromol():
+    """
+    Molecules and detections in astromol become lines.
+    """
+
+    molecule = {"label": "mol:CrH", "name": "chromium hydride"}
+    molecule |= {"rotcon": {"A": None, "B": 183825, "C": None}, "dipole": None}
+    [line] = check.astromol.molecules(json.dumps([molecule]))
+    assert line == "CrH (chromium hydride): B = 183825"
+    detection = {"molecule": "mol:CrH", "type": "exo", "year": 2023}
+    detection |= {"sources": ["WASP31b"], "refs": {"observation": ["Flagg:2023:L19"]}}
+    [line] = check.astromol.detections(json.dumps([detection]))
+    assert line == "CrH, exo, 2023, secure, WASP31b: Flagg:2023:L19"

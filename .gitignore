@@ -18,7 +18,6 @@ __pycache__
 .ruff_cache
 coverage.xml
 docs/build
-tools/cache
 src/spacetar/_version.py
 
 # Preview GIFs live on the gifs branch.

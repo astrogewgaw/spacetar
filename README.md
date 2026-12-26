@@ -21,7 +21,7 @@
 
 <div align="justify">
 
-Outer space is cold 🥶 and vast. Since molecules often need to collide with one another with sufficient energy to form and react, scientists assumed that there could never be any molecules in space. Space was just too cold and too big for two molecules to ever encounter one another with enough energy. And then radio astronomers 📡 detected some of the first molecules in space. A realisation hit the astronomical community at large; whatever they thought they knew about chemistry in space was wrong. Thus began a completely new field: ✨ **astrochemistry** ✨. Since then, we have discovered all kinds of molecules in space: from smelly *ammonia* 🤢 to intoxicating *ethanol*, 🍻. To date, we know of more than *350 molecules* 🤯 that our telescopes have detected in space, and the number increases each year.
+Outer space is cold 🥶 and vast. Since molecules often need to collide with one another with sufficient energy to form and react, scientists assumed that there could never be any molecules in space. Space was just too cold and too big for two molecules to ever encounter one another with enough energy. And then radio astronomers 📡 detected some of the first molecules in space. A realisation hit the astronomical community at large; whatever they thought they knew about chemistry in space was wrong. Thus began a completely new field: ✨ **astrochemistry** ✨. Since then, we have discovered all kinds of molecules in space: from smelly *ammonia* 🤢 to intoxicating *ethanol*, 🍻. To date, we know of more than *400 molecules* 🤯 that our telescopes have detected in space, and the number increases each year.
 
 [**spacetar**][repo] brings them right into your terminal 💻.
 
@@ -87,7 +87,7 @@ pip install git+https://github.com/astrogewgaw/spacetar.git
 
 Excited 😁? Check out the [**docs**][docs] for more info on how to install and use spacetar, both from within Python and from the command line. If you find this project fun, star ⭐ the [**repo**][repo] on GitHub! You can also rave about spacetar, or bring up your ideas 💡 / feature requests, in the [**discussions**][discuss] or via [**email**][me-email]. You can also make an [**issue**][issues] if run into a bug 🐛.
 
-[**spacetar**][repo], like everything else, stands on the *shoulders of giants*. Its data comes from [**astromol**][astromol] by [*Prof. Brett McGuire*][brett-github], which goes with his [*census of molecules*][census-paper] 📝, and from [**The Astrochymist**][astrochymist] by *D. E. Woon*. Thank you both for the wonderful work 😄 ! Structures come from [**PubChem**][pubchem], and there are links to the [**CDMS**][cdms], [**JPL**][jpl] and [**HITRAN**][hitran] catalogues. If you end up using [**spacetar**][repo] for something that might lead to a scientific publication, don't forget to cite them 👍. The docs say more about [where the data is from][data].
+[**spacetar**][repo], like everything else, stands on the *shoulders of giants*. Its data was put together from [**astromol**][astromol] by [*Prof. Brett McGuire*][brett-github], which goes with his [*census of molecules*][census-paper] 📝, and from [**The Astrochymist**][astrochymist] by *D. E. Woon*. Thank you both for the wonderful work 😄 ! Structures come from [**PubChem**][pubchem], and there are links to the [**CDMS**][cdms], [**JPL**][jpl] and [**HITRAN**][hitran] catalogues. If you end up using [**spacetar**][repo] for something that might lead to a scientific publication, don't forget to cite them 👍. The docs say more about [where the data is from][data].
 
 </div>
 

@@ -1,7 +1,7 @@
 # The data
 
-spacetar puts together the work of others. If you use it for a publication, please cite
-them:
+spacetar has its own database, which was put together from the work of others, and is
+kept up to date and corrected by hand. If you use it for a publication, please cite them:
 
 - **[astromol](https://github.com/bmcguir2/astromol)**, by Brett McGuire, which goes with
   the [census of molecules](https://doi.org/10.3847/1538-4365/ac2a48). Most of the
@@ -20,8 +20,13 @@ them:
 - What is marked as a non-detection is left out.
 - An isomer is its own molecule. A conformer isn't.
 
-Every decision that was made along the way is listed in
+- If one of them has a mistake, such as a wrong name or constant, it is corrected here.
+- Brown dwarfs are counted with exoplanets. Dust, clouds and ices count too, with a note.
+- What has only been in a preprint that is still under review has to wait.
+
+The decisions made when they were first put together are listed in
 [`tools/report.md`](https://github.com/astrogewgaw/spacetar/blob/main/tools/report.md).
+Each record has an `origin`, which says where it came from.
 
 ## Structures
 
@@ -33,7 +38,14 @@ have one at all.
 
 ## Updating it
 
-`just data` fetches everything again, if `tools/cache` is empty, and merges it. Then,
-look through `tools/report.md`. Corrections go into `tools/aliases.json`,
-`tools/overrides.json` and `tools/smiles.json`, never into `src/spacetar/data`, which
-gets overwritten.
+`just check` shows what changed in astromol, the Astrochymist and the catalogues since the
+last time, a line at a time. It doesn't change anything here. For what is worth adding:
+
+1. Read the paper.
+2. Edit the JSON files in `src/spacetar/data`, and the date in `meta.json`.
+3. Run `just db`, which rebuilds the database, and `just test`.
+4. Run `just seen`, so that `just check` won't show the same things again, and commit
+   `tools/seen.json` as well.
+
+astromol's data is used under the
+[MIT license](https://github.com/astrogewgaw/spacetar/blob/main/LICENSES/astromol.txt).

@@ -104,7 +104,8 @@ def species(cell: str) -> tuple[str, str | None, str]:
         status = "undetected"
     elif re.search(r"(?i)color=\"?orange", first):
         status = "disputed"
-    elif re.search(r"(?is)<i>.*[A-Z]", re.sub(r"(?is)<i>[a-z-]+</i>", "", first)):
+    # A prefix, like the "l" of "l-C3H", is always in italics, and always in lowercase.
+    elif re.search(r"(?is)<i>.*[A-Z]", re.sub(r"<[iI]>[a-z-]+</[iI]>", "", first)):
         status = "tentative"
     else:
         status = "confirmed"

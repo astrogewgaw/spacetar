@@ -42,9 +42,13 @@ default:
 @db:
   python -c "from spacetar.database import build; build()"
 
-# Fetch the upstream data (cached in tools/cache) and merge it into the JSON.
-@data: && db
-  python tools/merge.py
+# See what is new in astromol, the Astrochymist and the catalogues.
+@check:
+  python tools/check.py
+
+# Mark what `just check` shows as looked at.
+@seen:
+  python tools/check.py --seen
 
 # Install.
 @install: && clean

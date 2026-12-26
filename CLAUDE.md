@@ -3,8 +3,8 @@
 ## What spacetar is
 
 `spacetar` ("Space molecules in your terminal!") is a database of the molecules detected
-in space, with a TUI, a CLI and a Python API. The data is merged from astromol and the
-Astrochymist.
+in space, with a TUI, a CLI and a Python API. The database is its own, first merged from
+astromol and the Astrochymist, and since then kept by hand.
 
 ## Layout
 
@@ -21,23 +21,25 @@ src/spacetar/
   app/          cyclopts CLI; commands import what they need lazily, to stay fast
   tui/          Textual app: app, screens, widgets, themes, spacetar.tcss
   data/         JSON, and spacetar.db, which is built from it; both are committed
-tools/          maintainer-only: fetches and merges the upstream data; not in the wheel
+tools/          maintainer-only: shows what is new upstream; not in the wheel
 tests/          one test_<module>.py per module
 docs/source/    Sphinx (furo + MyST)
 ```
 
 ## Data
 
-- Never edit `src/spacetar/data` by hand; `just data` overwrites it. Corrections go into
-  `tools/aliases.json` (which upstream row is which molecule or source, and catalogue
-  entries), `tools/overrides.json` (fields) and `tools/smiles.json` (structures).
-- After a merge, read `tools/report.md`. Nothing should be dropped without being listed.
-- `tools/cache` holds the downloads, and is not committed. Upstream files are parsed, never
-  executed; astromol's Python goes through `ast`, at a pinned commit.
-- Don't match on formulas alone: isomers share them.
-- A dispute on the Astrochymist wins over astromol. "Tentative" there doesn't, since it
-  labels the first paper and astromol cites the later ones.
-- Tests check that the database matches the JSON, and SMILES match formulas.
+- `src/spacetar/data/*.json` is the master copy. Edit it, then `just db`. The database is
+  never edited, and nothing upstream overwrites either.
+- `just check` shows what changed in astromol (its `refactor` branch), the Astrochymist and
+  the catalogues since the last `just seen`, which writes `tools/seen.json`. The two are
+  equals. Upstream files are parsed, never executed.
+- Read the paper before adding a detection, and take names from it. Corrections that differ
+  from upstream are on purpose; `git log` says why.
+- Don't match on formulas alone: isomers share them. An isomer (E/Z too) is its own
+  molecule, a conformer is a note on a detection.
+- Brown dwarfs go under `exo`. Dust, clouds and ices get a note. Preprints under review wait.
+- Tests check that the database matches the JSON, SMILES match formulas, and nothing is
+  left unused.
 
 ## Conventions
 

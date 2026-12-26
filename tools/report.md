@@ -1,6 +1,7 @@
 # What to check after a merge
 
-Written by `tools/merge.py`; don't edit it by hand.
+The decisions made when the data was first merged from astromol and the Astrochymist. The
+merge is gone, and the data has changed since, so this is only here to be reviewed.
 
 ## Citations that could not be taken apart (10)
 
@@ -164,7 +165,7 @@ Written by `tools/merge.py`; don't edit it by hand.
 - C4H8O4 (erythrulose), 2026, confirmed
 - C2H+ (ethynylium), 2026, confirmed
 - HNCOH+ (O-protonated HNCO), 2026, confirmed
-- FeS (iron sulfide), 2026, confirmed
+- FeS (iron sulfide), 2026, tentative
 
 ## Has the atoms of something known, but is kept apart (20)
 
@@ -224,7 +225,7 @@ Written by `tools/merge.py`; don't edit it by hand.
 - H2S+ (hydrogen sulfide cation), 1984, confirmed
 - c-C3H3+ (cyclopropenylium), 1989, confirmed
 - H3S+ (protonated hydrogen sulfide), 1990, tentative
-- NCN (NCN), 1991, confirmed
+- NCN (NCN), 1991, tentative
 - C14H10 (phenanthrene) (phenanthrene), 1994, tentative
 - C2H6 (ethane), 1996, confirmed
 - CS2 (carbon disulfide), 2004, confirmed

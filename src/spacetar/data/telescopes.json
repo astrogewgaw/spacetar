@@ -628,5 +628,32 @@
   "built": 1983,
   "decommissioned": 1983,
   "origin": "astromol"
+ },
+ {
+  "name": "Very Large Telescope",
+  "nick": "VLT",
+  "kind": "Optical",
+  "wavelengths": [
+   "IR",
+   "Vis"
+  ],
+  "latitude": -24.6272,
+  "longitude": -70.4042,
+  "diameter": 8.2,
+  "built": 1998,
+  "origin": "astromol"
+ },
+ {
+  "name": "Gemini North",
+  "nick": "Gemini North",
+  "kind": "Optical",
+  "wavelengths": [
+   "IR"
+  ],
+  "latitude": 19.82396,
+  "longitude": -155.46984,
+  "diameter": 8.1,
+  "built": 2000,
+  "origin": "astromol"
  }
 ]

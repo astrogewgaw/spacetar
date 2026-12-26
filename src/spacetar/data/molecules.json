@@ -69,6 +69,24 @@
      "Nicolet 1938 Zeitschrift für Astrophysik 15, 154",
      "Dufay 1940 ApJ 91, 91"
     ]
+   },
+   {
+    "environment": "ppd",
+    "status": "confirmed",
+    "year": 2025,
+    "sources": [
+     "d203-506"
+    ],
+    "telescopes": [
+     "JWST"
+    ],
+    "wavelengths": [
+     "IR"
+    ],
+    "references": [
+     "Schroetter et al. 2025 A&A 699, L13"
+    ],
+    "origin": "spacetar"
    }
   ],
   "spectra": [
@@ -670,6 +688,25 @@
      "Mauersberger & Henkel 1991 A&A 245, 457"
     ],
     "origin": "astromol"
+   },
+   {
+    "environment": "exo",
+    "status": "confirmed",
+    "year": 2025,
+    "sources": [
+     "WASP-121b"
+    ],
+    "telescopes": [
+     "JWST"
+    ],
+    "wavelengths": [
+     "IR"
+    ],
+    "references": [
+     "Evans-Soma et al. 2025 Nat Astron 9, 845",
+     "Saha & Jenkins 2025 ApJL 994, L39"
+    ],
+    "origin": "spacetar"
    }
   ],
   "spectra": [
@@ -1180,7 +1217,7 @@
    },
    {
     "environment": "comet",
-    "status": "confirmed",
+    "status": "tentative",
     "origin": "astrochymist",
     "year": 1987,
     "sources": [
@@ -1513,6 +1550,25 @@
      "Cernicharo et al. 1989 ApJ 341, L25"
     ],
     "origin": "astromol"
+   },
+   {
+    "environment": "exgal",
+    "notes": "As dust. It had been seen in other galaxies, but none this poor in metals.",
+    "status": "confirmed",
+    "year": 2025,
+    "sources": [
+     "Sextans A"
+    ],
+    "telescopes": [
+     "JWST"
+    ],
+    "wavelengths": [
+     "IR"
+    ],
+    "references": [
+     "Boyer et al. 2025 ApJ 991, 24"
+    ],
+    "origin": "spacetar"
    }
   ],
   "spectra": [
@@ -3041,6 +3097,83 @@
     "references": [
      "Bockelée-Morvan et al. 1998 Icarus 133, 147"
     ]
+   },
+   {
+    "environment": "ppd",
+    "isotopologue": "H₂¹⁸O",
+    "status": "confirmed",
+    "year": 2026,
+    "sources": [
+     "WSB 52"
+    ],
+    "telescopes": [
+     "JWST"
+    ],
+    "wavelengths": [
+     "IR"
+    ],
+    "references": [
+     "Salyk et al. 2026 ApJ 999, 92"
+    ],
+    "origin": "spacetar"
+   },
+   {
+    "environment": "ppd",
+    "isotopologue": "HDO",
+    "notes": "As ice.",
+    "status": "confirmed",
+    "year": 2026,
+    "sources": [
+     "132-1832"
+    ],
+    "telescopes": [
+     "JWST"
+    ],
+    "wavelengths": [
+     "IR"
+    ],
+    "references": [
+     "Potapov et al. 2026 A&A 711, A135"
+    ],
+    "origin": "spacetar"
+   },
+   {
+    "environment": "exo",
+    "isotopologue": "H₂¹⁸O",
+    "status": "confirmed",
+    "year": 2026,
+    "sources": [
+     "COCONUTS-2b"
+    ],
+    "telescopes": [
+     "JWST"
+    ],
+    "wavelengths": [
+     "IR"
+    ],
+    "references": [
+     "Kühnle et al. 2026 A&A 710, A355"
+    ],
+    "origin": "spacetar"
+   },
+   {
+    "environment": "exo",
+    "isotopologue": "H₂¹⁷O",
+    "status": "confirmed",
+    "year": 2026,
+    "sources": [
+     "COCONUTS-2b"
+    ],
+    "telescopes": [
+     "JWST"
+    ],
+    "wavelengths": [
+     "IR"
+    ],
+    "references": [
+     "Kühnle et al. 2026 A&A 710, A355"
+    ],
+    "origin": "spacetar"
    }
   ],
   "spectra": [
@@ -3247,7 +3380,7 @@
    },
    {
     "environment": "ppd",
-    "isotopologue": "H¹⁵CN",
+    "isotopologue": "HC¹⁵N",
     "references": [
      "Guzman et al. 2015 ApJ 814, 53"
     ],
@@ -4489,6 +4622,44 @@
     "references": [
      "Combes et al. 1986 Nature 321, 266"
     ]
+   },
+   {
+    "environment": "ppd",
+    "isotopologue": "CO¹⁸O",
+    "status": "confirmed",
+    "year": 2025,
+    "sources": [
+     "MY Lup"
+    ],
+    "telescopes": [
+     "JWST"
+    ],
+    "wavelengths": [
+     "IR"
+    ],
+    "references": [
+     "Salyk et al. 2025 AJ 169, 184"
+    ],
+    "origin": "spacetar"
+   },
+   {
+    "environment": "ppd",
+    "isotopologue": "CO¹⁷O",
+    "status": "tentative",
+    "year": 2025,
+    "sources": [
+     "MY Lup"
+    ],
+    "telescopes": [
+     "JWST"
+    ],
+    "wavelengths": [
+     "IR"
+    ],
+    "references": [
+     "Salyk et al. 2025 AJ 169, 184"
+    ],
+    "origin": "spacetar"
    }
   ],
   "spectra": [
@@ -5966,6 +6137,25 @@
     "references": [
      "Altenhoff et al. 1983 A&A 125, L19"
     ]
+   },
+   {
+    "environment": "exo",
+    "isotopologue": "¹⁵NH₃",
+    "status": "confirmed",
+    "year": 2026,
+    "sources": [
+     "COCONUTS-2b"
+    ],
+    "telescopes": [
+     "JWST"
+    ],
+    "wavelengths": [
+     "IR"
+    ],
+    "references": [
+     "Kühnle et al. 2026 A&A 710, A355"
+    ],
+    "origin": "spacetar"
    }
   ],
   "spectra": [
@@ -7264,6 +7454,27 @@
     ],
     "origin": "astromol",
     "status": "confirmed"
+   },
+   {
+    "environment": "exo",
+    "notes": "In brown dwarfs.",
+    "status": "confirmed",
+    "year": 2024,
+    "sources": [
+     "WISE J085510.83-071442.5",
+     "Wolf 1130C"
+    ],
+    "telescopes": [
+     "JWST"
+    ],
+    "wavelengths": [
+     "IR"
+    ],
+    "references": [
+     "Rowland et al. 2024 ApJ 977, L49",
+     "Burgasser et al. 2025 Science 390, 697"
+    ],
+    "origin": "spacetar"
    }
   ],
   "spectra": [
@@ -8220,6 +8431,177 @@
     "references": [
      "Bockelée-Morvan et al. 2000 A&A 353, 1101"
     ]
+   },
+   {
+    "environment": "ism",
+    "isotopologue": "D¹³CCCN",
+    "status": "confirmed",
+    "year": 2024,
+    "sources": [
+     "TMC-1"
+    ],
+    "telescopes": [
+     "Yebes RT40-m Telescope"
+    ],
+    "wavelengths": [
+     "cm"
+    ],
+    "references": [
+     "Tercero et al. 2024 A&A 682, L12"
+    ],
+    "origin": "spacetar"
+   },
+   {
+    "environment": "ism",
+    "isotopologue": "DC¹³CCN",
+    "status": "confirmed",
+    "year": 2024,
+    "sources": [
+     "TMC-1"
+    ],
+    "telescopes": [
+     "Yebes RT40-m Telescope"
+    ],
+    "wavelengths": [
+     "cm"
+    ],
+    "references": [
+     "Tercero et al. 2024 A&A 682, L12"
+    ],
+    "origin": "spacetar"
+   },
+   {
+    "environment": "ism",
+    "isotopologue": "DCC¹³CN",
+    "status": "confirmed",
+    "year": 2024,
+    "sources": [
+     "TMC-1"
+    ],
+    "telescopes": [
+     "Yebes RT40-m Telescope"
+    ],
+    "wavelengths": [
+     "cm"
+    ],
+    "references": [
+     "Tercero et al. 2024 A&A 682, L12"
+    ],
+    "origin": "spacetar"
+   },
+   {
+    "environment": "ism",
+    "isotopologue": "DCCC¹⁵N",
+    "status": "confirmed",
+    "year": 2024,
+    "sources": [
+     "TMC-1"
+    ],
+    "telescopes": [
+     "Yebes RT40-m Telescope"
+    ],
+    "wavelengths": [
+     "cm"
+    ],
+    "references": [
+     "Tercero et al. 2024 A&A 682, L12"
+    ],
+    "origin": "spacetar"
+   },
+   {
+    "environment": "ism",
+    "isotopologue": "H¹³C¹³CCN",
+    "status": "confirmed",
+    "year": 2024,
+    "sources": [
+     "TMC-1"
+    ],
+    "telescopes": [
+     "Yebes RT40-m Telescope"
+    ],
+    "wavelengths": [
+     "cm"
+    ],
+    "references": [
+     "Tercero et al. 2024 A&A 682, L12"
+    ],
+    "origin": "spacetar"
+   },
+   {
+    "environment": "ism",
+    "isotopologue": "H¹³CC¹³CN",
+    "status": "confirmed",
+    "year": 2024,
+    "sources": [
+     "TMC-1"
+    ],
+    "telescopes": [
+     "Yebes RT40-m Telescope"
+    ],
+    "wavelengths": [
+     "cm"
+    ],
+    "references": [
+     "Tercero et al. 2024 A&A 682, L12"
+    ],
+    "origin": "spacetar"
+   },
+   {
+    "environment": "ism",
+    "isotopologue": "HC¹³C¹³CN",
+    "status": "confirmed",
+    "year": 2024,
+    "sources": [
+     "TMC-1"
+    ],
+    "telescopes": [
+     "Yebes RT40-m Telescope"
+    ],
+    "wavelengths": [
+     "cm"
+    ],
+    "references": [
+     "Tercero et al. 2024 A&A 682, L12"
+    ],
+    "origin": "spacetar"
+   },
+   {
+    "environment": "ism",
+    "isotopologue": "HCC¹³C¹⁵N",
+    "status": "confirmed",
+    "year": 2024,
+    "sources": [
+     "TMC-1"
+    ],
+    "telescopes": [
+     "Yebes RT40-m Telescope"
+    ],
+    "wavelengths": [
+     "cm"
+    ],
+    "references": [
+     "Tercero et al. 2024 A&A 682, L12"
+    ],
+    "origin": "spacetar"
+   },
+   {
+    "environment": "ism",
+    "isotopologue": "HC¹³CC¹⁵N",
+    "status": "confirmed",
+    "year": 2024,
+    "sources": [
+     "TMC-1"
+    ],
+    "telescopes": [
+     "Yebes RT40-m Telescope"
+    ],
+    "wavelengths": [
+     "cm"
+    ],
+    "references": [
+     "Tercero et al. 2024 A&A 682, L12"
+    ],
+    "origin": "spacetar"
    }
   ],
   "spectra": [
@@ -10330,6 +10712,82 @@
     "references": [
      "Bockelée-Morvan et al. 1991 Nature 350, 318"
     ]
+   },
+   {
+    "environment": "ppd",
+    "isotopologue": "¹³CH₃OH",
+    "status": "confirmed",
+    "year": 2025,
+    "sources": [
+     "HD 100453"
+    ],
+    "telescopes": [
+     "Atacama Large Millimeter/sub-millimeter Array"
+    ],
+    "wavelengths": [
+     "mm"
+    ],
+    "references": [
+     "Booth et al. 2025 ApJL 986, L9"
+    ],
+    "origin": "spacetar"
+   },
+   {
+    "environment": "ppd",
+    "isotopologue": "CH₂DOH",
+    "status": "tentative",
+    "year": 2025,
+    "sources": [
+     "HD 100453"
+    ],
+    "telescopes": [
+     "Atacama Large Millimeter/sub-millimeter Array"
+    ],
+    "wavelengths": [
+     "mm"
+    ],
+    "references": [
+     "Booth et al. 2025 ApJL 986, L9"
+    ],
+    "origin": "spacetar"
+   },
+   {
+    "environment": "ism",
+    "isotopologue": "CH₃¹⁷OH",
+    "status": "confirmed",
+    "year": 2026,
+    "sources": [
+     "Orion KL"
+    ],
+    "telescopes": [
+     "Atacama Large Millimeter/sub-millimeter Array"
+    ],
+    "wavelengths": [
+     "mm"
+    ],
+    "references": [
+     "Watanabe et al. 2026 A&A 705, A132"
+    ],
+    "origin": "spacetar"
+   },
+   {
+    "environment": "ism",
+    "isotopologue": "CD₃OD",
+    "status": "confirmed",
+    "year": 2026,
+    "sources": [
+     "NGC 1333 IRAS 4A"
+    ],
+    "telescopes": [
+     "Atacama Large Millimeter/sub-millimeter Array"
+    ],
+    "wavelengths": [
+     "mm"
+    ],
+    "references": [
+     "Belloche et al. 2026 A&A 714, A55"
+    ],
+    "origin": "spacetar"
    }
   ],
   "spectra": [
@@ -10436,6 +10894,25 @@
     "references": [
      "Ulick & Conklin 1974 Nature 248, 121"
     ]
+   },
+   {
+    "environment": "ism",
+    "isotopologue": "CD₃CN",
+    "status": "confirmed",
+    "year": 2026,
+    "sources": [
+     "L1551 IRS 5"
+    ],
+    "telescopes": [
+     "Atacama Large Millimeter/sub-millimeter Array"
+    ],
+    "wavelengths": [
+     "mm"
+    ],
+    "references": [
+     "Belloche et al. 2026 A&A 715, A403"
+    ],
+    "origin": "spacetar"
    }
   ],
   "spectra": [
@@ -10634,6 +11111,25 @@
     "references": [
      "Calmonte et al. 2016 MNRAS 462, S253"
     ]
+   },
+   {
+    "environment": "ism",
+    "isotopologue": "CH₂DSH",
+    "status": "confirmed",
+    "year": 2025,
+    "sources": [
+     "IRAS 16293"
+    ],
+    "telescopes": [
+     "Atacama Large Millimeter/sub-millimeter Array"
+    ],
+    "wavelengths": [
+     "mm"
+    ],
+    "references": [
+     "Bunn et al. 2025 ApJL 980, L13"
+    ],
+    "origin": "spacetar"
    }
   ],
   "spectra": [
@@ -11116,6 +11612,44 @@
      "Hollis et al. 2006 ApJ 642, 933"
     ],
     "origin": "astromol"
+   },
+   {
+    "environment": "ism",
+    "isotopologue": "c-H₂¹³CCCO",
+    "status": "confirmed",
+    "year": 2026,
+    "sources": [
+     "TMC-1"
+    ],
+    "telescopes": [
+     "Yebes RT40-m Telescope"
+    ],
+    "wavelengths": [
+     "cm"
+    ],
+    "references": [
+     "Esplugues et al. 2026 A&A 705, A206"
+    ],
+    "origin": "spacetar"
+   },
+   {
+    "environment": "ism",
+    "isotopologue": "c-HDCCCO",
+    "status": "confirmed",
+    "year": 2026,
+    "sources": [
+     "TMC-1"
+    ],
+    "telescopes": [
+     "Yebes RT40-m Telescope"
+    ],
+    "wavelengths": [
+     "cm"
+    ],
+    "references": [
+     "Esplugues et al. 2026 A&A 705, A206"
+    ],
+    "origin": "spacetar"
    }
   ],
   "spectra": [
@@ -12231,6 +12765,24 @@
      "Aladro et al. 2015 A&A 579, A101"
     ],
     "origin": "astromol"
+   },
+   {
+    "environment": "ppd",
+    "status": "confirmed",
+    "year": 2026,
+    "sources": [
+     "TW Hya"
+    ],
+    "telescopes": [
+     "Atacama Large Millimeter/sub-millimeter Array"
+    ],
+    "wavelengths": [
+     "mm"
+    ],
+    "references": [
+     "Wampler et al. 2026 ApJL 1003, L30"
+    ],
+    "origin": "astromol"
    }
   ],
   "spectra": [
@@ -13090,6 +13642,101 @@
      "Broten et al. 1984 ApJ 276, L25"
     ],
     "origin": "astromol"
+   },
+   {
+    "environment": "ism",
+    "isotopologue": "¹³CH₃CCCN",
+    "status": "confirmed",
+    "year": 2026,
+    "sources": [
+     "TMC-1"
+    ],
+    "telescopes": [
+     "Yebes RT40-m Telescope"
+    ],
+    "wavelengths": [
+     "cm"
+    ],
+    "references": [
+     "Koucký et al. 2026 A&A, in press"
+    ],
+    "origin": "spacetar"
+   },
+   {
+    "environment": "ism",
+    "isotopologue": "CH₃¹³CCCN",
+    "status": "confirmed",
+    "year": 2026,
+    "sources": [
+     "TMC-1"
+    ],
+    "telescopes": [
+     "Yebes RT40-m Telescope"
+    ],
+    "wavelengths": [
+     "cm"
+    ],
+    "references": [
+     "Koucký et al. 2026 A&A, in press"
+    ],
+    "origin": "spacetar"
+   },
+   {
+    "environment": "ism",
+    "isotopologue": "CH₃C¹³CCN",
+    "status": "confirmed",
+    "year": 2026,
+    "sources": [
+     "TMC-1"
+    ],
+    "telescopes": [
+     "Yebes RT40-m Telescope"
+    ],
+    "wavelengths": [
+     "cm"
+    ],
+    "references": [
+     "Koucký et al. 2026 A&A, in press"
+    ],
+    "origin": "spacetar"
+   },
+   {
+    "environment": "ism",
+    "isotopologue": "CH₃CC¹³CN",
+    "status": "confirmed",
+    "year": 2026,
+    "sources": [
+     "TMC-1"
+    ],
+    "telescopes": [
+     "Yebes RT40-m Telescope"
+    ],
+    "wavelengths": [
+     "cm"
+    ],
+    "references": [
+     "Koucký et al. 2026 A&A, in press"
+    ],
+    "origin": "spacetar"
+   },
+   {
+    "environment": "ism",
+    "isotopologue": "CH₃CCC¹⁵N",
+    "status": "confirmed",
+    "year": 2026,
+    "sources": [
+     "TMC-1"
+    ],
+    "telescopes": [
+     "Yebes RT40-m Telescope"
+    ],
+    "wavelengths": [
+     "cm"
+    ],
+    "references": [
+     "Koucký et al. 2026 A&A, in press"
+    ],
+    "origin": "spacetar"
    }
   ],
   "spectra": [
@@ -13178,19 +13825,40 @@
    },
    {
     "environment": "ice",
-    "status": "tentative",
+    "status": "confirmed",
     "origin": "astrochymist",
     "year": 2024,
     "sources": [
      "NGC 1333 IRAS 2A",
-     "IRAS 23385+6053"
+     "IRAS 23385+6053",
+     "LMC"
     ],
     "wavelengths": [
      "IR"
     ],
     "references": [
-     "Rocha et al. 2024 A&A 683, A124"
+     "Rocha et al. 2024 A&A 683, A124",
+     "Sewiło et al. 2025 ApJL 992, L30"
     ]
+   },
+   {
+    "environment": "exgal",
+    "notes": "As ice.",
+    "status": "confirmed",
+    "year": 2025,
+    "sources": [
+     "LMC"
+    ],
+    "telescopes": [
+     "JWST"
+    ],
+    "wavelengths": [
+     "IR"
+    ],
+    "references": [
+     "Sewiło et al. 2025 ApJL 992, L30"
+    ],
+    "origin": "spacetar"
    }
   ],
   "spectra": [
@@ -14586,6 +15254,27 @@
     ],
     "origin": "astromol",
     "status": "confirmed"
+   },
+   {
+    "environment": "ism",
+    "notes": "cis conformer",
+    "status": "confirmed",
+    "year": 2025,
+    "sources": [
+     "G+0.693"
+    ],
+    "telescopes": [
+     "Yebes RT40-m Telescope",
+     "IRAM 30-m"
+    ],
+    "wavelengths": [
+     "cm",
+     "mm"
+    ],
+    "references": [
+     "Zeng et al. 2025 A&A 703, A73"
+    ],
+    "origin": "spacetar"
    }
   ],
   "pubchem": 31254
@@ -17336,7 +18025,13 @@
    }
   ],
   "smiles": "N#CC#P",
-  "smilesfrom": "by hand"
+  "smilesfrom": "by hand",
+  "B": 2704.0,
+  "mua": 3.44,
+  "labrefs": [
+   "Bizzocchi et al. 2001 JMS 205, 110",
+   "Cooper et al. 1980 J Chem Soc Chem Comm, 333"
+  ]
  },
  {
   "label": "NO+",
@@ -17392,7 +18087,12 @@
    }
   ],
   "smiles": "N#[O+]",
-  "smilesfrom": "PubChem"
+  "smilesfrom": "PubChem",
+  "B": 59597.0,
+  "mua": 0.368,
+  "labrefs": [
+   "Cernicharo et al. 2014 ApJ 795, 40"
+  ]
  },
  {
   "label": "NNOH+",
@@ -17507,7 +18207,12 @@
    }
   ],
   "smiles": "C#CC#CC#[NH+]",
-  "smilesfrom": "by hand"
+  "smilesfrom": "by hand",
+  "B": 1296.0,
+  "mua": 3.26,
+  "labrefs": [
+   "Marcelino et al. 2020 A&A 643, L6"
+  ]
  },
  {
   "label": "C2H5CONH2",
@@ -17731,7 +18436,15 @@
    }
   ],
   "smiles": "C#C[CH]C#N",
-  "smilesfrom": "by hand"
+  "smilesfrom": "by hand",
+  "A": 29173.0,
+  "B": 2808.0,
+  "C": 2557.0,
+  "mua": 3.7,
+  "mub": 1.77,
+  "labrefs": [
+   "Cabezas et al. 2022 A&A 657, A24"
+  ]
  },
  {
   "label": "CH3CHS",
@@ -17754,7 +18467,17 @@
   ],
   "pubchem": 123241,
   "smiles": "CC=S",
-  "smilesfrom": "PubChem"
+  "smilesfrom": "PubChem",
+  "A": 48574.0,
+  "B": 5751.0,
+  "C": 5308.0,
+  "mua": 2.26,
+  "mub": 0.56,
+  "labrefs": [
+   "Margulès et al. 2020 JMS 371, 111304",
+   "Kroto & Landsberg 1976 JMS 62, 346",
+   "Kroto et al. 1974 Chem Phys Lett 29, 265"
+  ]
  },
  {
   "label": "CH3SCH3",
@@ -17777,7 +18500,20 @@
   ],
   "pubchem": 1068,
   "smiles": "CSC",
-  "smilesfrom": "PubChem"
+  "smilesfrom": "PubChem",
+  "A": 17810.0,
+  "B": 7622.0,
+  "C": 5717.0,
+  "mub": 1.5,
+  "labrefs": [
+   "Ilyushin et al. 2020 J Mol Struct 1200, 127114",
+   "Rudolph et al. 1960 Z Naturforsch A 15, 742",
+   "Dreizler & Rudolph 1962 Z Naturforsch A 17, 712",
+   "Demaison et al. 1980 JMS 83, 391",
+   "Jabri et al. 2016 A&A 589, A127",
+   "Niide & Hayashi 2004 JMS 223, 152",
+   "Pierce & Hayashi 1961 JCP 35, 479"
+  ]
  },
  {
   "label": "2-C4H5CN",
@@ -17831,7 +18567,16 @@
    }
   ],
   "smiles": "C=CC=S",
-  "smilesfrom": "PubChem"
+  "smilesfrom": "PubChem",
+  "A": 45777.0,
+  "B": 2796.0,
+  "C": 2635.0,
+  "mua": 2.58,
+  "mub": 0.36,
+  "labrefs": [
+   "Cabezas et al. 2025 A&A 698, L24",
+   "Georgiou & Kroto 1980 JMS 83, 94"
+  ]
  },
  {
   "label": "HOCH2CH2CHO",
@@ -17893,7 +18638,16 @@
    }
   ],
   "smiles": "C=C=C=O",
-  "smilesfrom": "PubChem"
+  "smilesfrom": "PubChem",
+  "A": 153431.0,
+  "B": 4387.0,
+  "C": 4258.0,
+  "mua": 2.156,
+  "mub": 0.7914,
+  "labrefs": [
+   "Brown et al. 1981 JACS 103, 5711",
+   "Brown et al. 1987 JMS 123, 93"
+  ]
  },
  {
   "label": "c-C6H6S",
@@ -17925,7 +18679,14 @@
    }
   ],
   "smiles": "C1C=CC(=S)C=C1",
-  "smilesfrom": "PubChem"
+  "smilesfrom": "PubChem",
+  "A": 5310.0,
+  "B": 1618.0,
+  "C": 1250.0,
+  "mua": 4.73,
+  "labrefs": [
+   "Araki et al. 2026 Nat Astron 10, 401"
+  ]
  },
  {
   "label": "CH3OC(O)NH2",
@@ -17956,7 +18717,17 @@
    }
   ],
   "smiles": "COC(=O)N",
-  "smilesfrom": "PubChem"
+  "smilesfrom": "PubChem",
+  "A": 9964.0,
+  "B": 5162.0,
+  "C": 3185.0,
+  "mua": 0.163,
+  "mub": 2.294,
+  "labrefs": [
+   "Marstokk et al. 1999 Acta Chem Scand 53, 79",
+   "Bakri et al. 2002 JMS 215, 312",
+   "Ilyushin et al. 2006 JMS 240, 127"
+  ]
  },
  {
   "label": "C4H8O4",
@@ -18049,7 +18820,7 @@
   "detections": [
    {
     "environment": "ism",
-    "status": "confirmed",
+    "status": "tentative",
     "origin": "astrochymist",
     "year": 2026,
     "sources": [
@@ -18125,7 +18896,15 @@
   ],
   "smiles": "C(=[N-])=O",
   "smilesfrom": "PubChem",
-  "pubchem": 105034
+  "pubchem": 105034,
+  "B": 11514.0,
+  "mua": 1.504,
+  "labrefs": [
+   "Schutte & Greenberg 1997 A&A 317, L43",
+   "Lattanzi et al. 2010 ApJ 720, 1717",
+   "Rocha et al. 2024 A&A 683, A124",
+   "Novozamsky et al. 2001 A&A 379, 588"
+  ]
  },
  {
   "label": "NH4+",
@@ -18443,6 +19222,31 @@
      "Altwegg et al. 2016 Sci Adv 2, E285",
      "Elsila et al. 2009 Meteor Planet Sci 44, 1323"
     ]
+   },
+   {
+    "environment": "ism",
+    "status": "disputed",
+    "year": 2003,
+    "sources": [
+     "Orion KL",
+     "Sgr B2",
+     "W51"
+    ],
+    "telescopes": [
+     "NRAO/ARO 12-m Telescope",
+     "Swedish-ESO 15-m Submillimetre Telescope"
+    ],
+    "wavelengths": [
+     "mm"
+    ],
+    "references": [
+     "Kuan et al. 2003 ApJ 593, 848",
+     "Snyder et al. 2005 ApJ 619, 914",
+     "Jones et al. 2007 MNRAS 374, 579",
+     "Cunningham et al. 2007 MNRAS 376, 1201",
+     "Belloche et al. 2008 A&A 482, 179"
+    ],
+    "origin": "astromol"
    }
   ],
   "spectra": [
@@ -18909,7 +19713,13 @@
   ],
   "smiles": "[S-2].[Ca+2]",
   "smilesfrom": "PubChem",
-  "pubchem": 10197613
+  "pubchem": 10197613,
+  "B": 5284.0,
+  "mua": 11.1,
+  "labrefs": [
+   "Takano et al. 1989 CPL 159, 563",
+   "Andersson & Davis 2001 Phys Scr 64, 446"
+  ]
  },
  {
   "label": "KS",
@@ -18939,7 +19749,12 @@
    }
   ],
   "smiles": "[K][S]",
-  "smilesfrom": "by hand"
+  "smilesfrom": "by hand",
+  "B": 3626.0,
+  "mua": 11.3,
+  "labrefs": [
+   "Xin & Ziurys 1998 ApJ 495, L119"
+  ]
  },
  {
   "label": "KSH",
@@ -18970,7 +19785,15 @@
   ],
   "smiles": "[SH-].[K+]",
   "smilesfrom": "PubChem",
-  "pubchem": 102109
+  "pubchem": 102109,
+  "A": 298133.0,
+  "B": 3585.0,
+  "C": 3535.0,
+  "mua": 11.1,
+  "mub": 0.4,
+  "labrefs": [
+   "Bucchino et al. 2013 JCP 139, 214307"
+  ]
  },
  {
   "label": "H3+",
@@ -19009,6 +19832,24 @@
      "Geballe et al. 2006 ApJ 644, 907"
     ],
     "origin": "astromol"
+   },
+   {
+    "environment": "ppd",
+    "status": "tentative",
+    "year": 2025,
+    "sources": [
+     "d203-506"
+    ],
+    "telescopes": [
+     "JWST"
+    ],
+    "wavelengths": [
+     "IR"
+    ],
+    "references": [
+     "Schroetter et al. 2025 A&A 699, L13"
+    ],
+    "origin": "spacetar"
    }
   ],
   "spectra": [
@@ -19141,7 +19982,13 @@
   ],
   "smiles": "[O-2].[Fe+2]",
   "smilesfrom": "PubChem",
-  "pubchem": 449809
+  "pubchem": 449809,
+  "B": 15494.0,
+  "mua": 4.5,
+  "labrefs": [
+   "Allen et al. 1996 Chem Phys Lett 257, 130",
+   "Steimle et al. 2004 JCP 121, 12303"
+  ]
  },
  {
   "label": "CO(CH2OH)2",
@@ -19212,7 +20059,7 @@
   "detections": [
    {
     "environment": "comet",
-    "status": "confirmed",
+    "status": "tentative",
     "origin": "astrochymist",
     "year": 1991,
     "sources": [
@@ -19460,7 +20307,16 @@
    }
   ],
   "smiles": "CC(C=O)O",
-  "smilesfrom": "PubChem"
+  "smilesfrom": "PubChem",
+  "A": 8433.0,
+  "B": 4237.0,
+  "C": 3145.0,
+  "mua": 0.9,
+  "mub": 2.2,
+  "muc": 1.0,
+  "labrefs": [
+   "Alonso et al. 2019 ApJ 883, 18"
+  ]
  },
  {
   "label": "CH3OCH2CHO",
@@ -19491,7 +20347,16 @@
    }
   ],
   "smiles": "COCC=O",
-  "smilesfrom": "PubChem"
+  "smilesfrom": "PubChem",
+  "A": 28476.0,
+  "B": 2296.0,
+  "C": 2188.0,
+  "mua": 2.8,
+  "mub": 0.5,
+  "labrefs": [
+   "Kolesniková et al. 2018 A&A 619, A67",
+   "Hirono et al. 1987 J Mol Struct 162, 359"
+  ]
  },
  {
   "label": "3-C12H7CN",
@@ -19515,7 +20380,15 @@
   ],
   "pah": true,
   "smiles": "N#Cc1ccc2cccc3C=Cc1c23",
-  "smilesfrom": "by hand"
+  "smilesfrom": "by hand",
+  "A": 1474.0,
+  "B": 609.0,
+  "C": 431.0,
+  "mua": 5.1,
+  "mub": 1.1,
+  "labrefs": [
+   "Cernicharo et al. 2026 A&A 705, L7"
+  ]
  },
  {
   "label": "4-C12H7CN",
@@ -19540,7 +20413,15 @@
   "pubchem": 150679213,
   "pah": true,
   "smiles": "C1=CC2=CC(=CC3=C2C(=C1)C=C3)C#N",
-  "smilesfrom": "PubChem"
+  "smilesfrom": "PubChem",
+  "A": 1451.0,
+  "B": 565.0,
+  "C": 407.0,
+  "mua": 5.3,
+  "mub": 0.1,
+  "labrefs": [
+   "Cernicharo et al. 2026 A&A 705, L7"
+  ]
  },
  {
   "label": "C14H10",
@@ -19713,7 +20594,15 @@
   "pubchem": 86132007,
   "pah": true,
   "smiles": "C1=CC2=C3C4=C1C=CC5=C4C6=C7C3=C(C=C2)C=CC7=C(C=C6C=C5)C#N",
-  "smilesfrom": "PubChem"
+  "smilesfrom": "PubChem",
+  "A": 334.0,
+  "B": 221.0,
+  "C": 133.0,
+  "mua": 5.67,
+  "mub": 0.59,
+  "labrefs": [
+   "Wenzel et al. 2025 ApJL 984, L36"
+  ]
  },
  {
   "label": "c-C13H10",
@@ -19746,7 +20635,15 @@
    }
   ],
   "smiles": "C1C=CC2=CC=CC3=C2C1=CC=C3",
-  "smilesfrom": "PubChem"
+  "smilesfrom": "PubChem",
+  "A": 1108.0,
+  "B": 1068.0,
+  "C": 546.0,
+  "mua": 0.67,
+  "mub": 0.36,
+  "labrefs": [
+   "Cabezas et al. 2025 A&A 701, L8"
+  ]
  },
  {
   "label": "C6H5OH",
@@ -19778,7 +20675,16 @@
   ],
   "smiles": "C1=CC=C(C=C1)O",
   "smilesfrom": "PubChem",
-  "pubchem": 996
+  "pubchem": 996,
+  "A": 5650.0,
+  "B": 2619.0,
+  "C": 1790.0,
+  "mua": 0.133,
+  "mub": 1.217,
+  "labrefs": [
+   "Kolesniková et al. 2013 Mol Spectrosc 289, 13",
+   "Larsen 1979 J Mol Struct 51, 175"
+  ]
  },
  {
   "label": "C7H8",
@@ -19879,7 +20785,12 @@
    }
   ],
   "smiles": "[Si]=C=C=C=C=[C]",
-  "smilesfrom": "by hand"
+  "smilesfrom": "by hand",
+  "B": 921.0,
+  "mua": 6.6,
+  "labrefs": [
+   "McCarthy et al. 2000 ApJ 538, 766"
+  ]
  },
  {
   "label": "SiC6",
@@ -19909,7 +20820,12 @@
    }
   ],
   "smiles": "[Si]=C=C=C=C=C=[C]",
-  "smilesfrom": "by hand"
+  "smilesfrom": "by hand",
+  "B": 611.0,
+  "mua": 8.25,
+  "labrefs": [
+   "McCarthy et al. 2000 ApJ 538, 766"
+  ]
  },
  {
   "label": "l-SiC3",
@@ -19939,7 +20855,12 @@
    }
   ],
   "smiles": "[Si]=C=C=[C]",
-  "smilesfrom": "by hand"
+  "smilesfrom": "by hand",
+  "B": 2748.0,
+  "mua": 4.8,
+  "labrefs": [
+   "McCarthy et al. 2000 ApJ 538, 766"
+  ]
  },
  {
   "label": "C2H6S",
@@ -20306,7 +21227,15 @@
    }
   ],
   "smiles": "C1C=C2C=CC3=CC=CC1=C23",
-  "smilesfrom": "PubChem"
+  "smilesfrom": "PubChem",
+  "A": 1805.0,
+  "B": 1491.0,
+  "C": 821.0,
+  "mua": 0.6,
+  "mub": 0.8,
+  "labrefs": [
+   "Fuentetaja et al. 2026 A&A 706, L10"
+  ]
  },
  {
   "label": "PN",
@@ -20691,7 +21620,14 @@
    }
   ],
   "smiles": "C1=CC1=S",
-  "smilesfrom": "PubChem"
+  "smilesfrom": "PubChem",
+  "A": 32121.0,
+  "B": 4080.0,
+  "C": 3617.0,
+  "mua": 4.572,
+  "labrefs": [
+   "Remijan et al. 2025 ApJ 982, 191"
+  ]
  },
  {
   "label": "C8H",
@@ -20951,6 +21887,179 @@
     "tag": "074521",
     "name": "HC2HC4",
     "url": "https://cdms.astro.uni-koeln.de/cgi-bin/cdmsinfo?file=e074521.cat"
+   }
+  ]
+ },
+ {
+  "label": "CrH",
+  "name": "chromium hydride",
+  "formula": "CrH",
+  "origin": "astromol",
+  "smiles": "[CrH]",
+  "smilesfrom": "by hand",
+  "detections": [
+   {
+    "environment": "exo",
+    "status": "confirmed",
+    "year": 2023,
+    "sources": [
+     "WASP-31b"
+    ],
+    "telescopes": [
+     "Very Large Telescope",
+     "Gemini North"
+    ],
+    "wavelengths": [
+     "Vis"
+    ],
+    "references": [
+     "Flagg et al. 2023 ApJ 953, L19"
+    ],
+    "origin": "astromol"
+   }
+  ],
+  "B": 183825.0,
+  "mua": 3.87,
+  "labrefs": [
+   "Corkery et al. 1991 JMS 149, 257",
+   "Harrison et al. 2006 ApJ 637, 1143",
+   "Halfen & Ziurys 2016 ApJ 833, 89"
+  ]
+ },
+ {
+  "label": "SiH",
+  "name": "silylidyne",
+  "formula": "SiH",
+  "origin": "astromol",
+  "smiles": "[SiH]",
+  "smilesfrom": "by hand",
+  "detections": [
+   {
+    "environment": "ism",
+    "status": "tentative",
+    "year": 2001,
+    "sources": [
+     "Orion KL"
+    ],
+    "telescopes": [
+     "Caltech Submillimeter Observatory"
+    ],
+    "wavelengths": [
+     "sub-mm"
+    ],
+    "references": [
+     "Schilke et al. 2001 ApJS 132, 281"
+    ],
+    "origin": "astromol"
+   }
+  ],
+  "B": 221599.0,
+  "mua": 0.087,
+  "labrefs": [
+   "Brown et al. 1985 ApJ 292, 188"
+  ]
+ },
+ {
+  "label": "C2H-",
+  "name": "acetylide anion",
+  "formula": "C2H-",
+  "origin": "astromol",
+  "smiles": "C#[C-]",
+  "smilesfrom": "by hand",
+  "detections": [
+   {
+    "environment": "ism",
+    "status": "tentative",
+    "year": 2008,
+    "sources": [
+     "IRC+10216"
+    ],
+    "telescopes": [
+     "IRAM 30-m"
+    ],
+    "wavelengths": [
+     "mm"
+    ],
+    "references": [
+     "Cernicharo et al. 2008 ApJ 688, L83"
+    ],
+    "origin": "astromol"
+   }
+  ],
+  "B": 41639.0,
+  "mua": 3.09,
+  "labrefs": [
+   "Brünken et al. 2007 A&A 464, L33",
+   "Amano 2008 JCP 129, 244305"
+  ]
+ },
+ {
+  "label": "C11H12N2O2",
+  "name": "tryptophan",
+  "formula": "C11H12N2O2",
+  "cyclic": true,
+  "origin": "astromol",
+  "smiles": "c1[nH]c2ccccc2c1C[C@H](N)C(=O)O",
+  "smilesfrom": "astromol",
+  "detections": [
+   {
+    "environment": "ism",
+    "status": "disputed",
+    "year": 2023,
+    "sources": [
+     "IC 348"
+    ],
+    "telescopes": [
+     "Spitzer"
+    ],
+    "wavelengths": [
+     "IR"
+    ],
+    "references": [
+     "Iglesias-Groth 2023 MNRAS 523, 2876",
+     "Dhariwal et al. 2024 ApJ 968, L9"
+    ],
+    "origin": "astromol"
+   }
+  ],
+  "A": 1244.0,
+  "B": 392.0,
+  "C": 347.0,
+  "mua": 3.2,
+  "mub": 1.6,
+  "muc": 0.1,
+  "labrefs": [
+   "Sanz et al. 2014 JCP 140, 204308",
+   "Matei et al. 2005 Chem Phys 316, 61",
+   "Iglesias-Groth & Cataldo 2018 MNRAS 478, 3430"
+  ]
+ },
+ {
+  "label": "CaTiO3",
+  "name": "calcium titanate",
+  "formula": "CaTiO3",
+  "origin": "spacetar",
+  "smiles": "[Ca+2].[O-][Ti](=O)[O-]",
+  "smilesfrom": "by hand",
+  "detections": [
+   {
+    "environment": "exo",
+    "notes": "As clouds.",
+    "status": "confirmed",
+    "year": 2025,
+    "sources": [
+     "WASP-121b"
+    ],
+    "telescopes": [
+     "JWST"
+    ],
+    "wavelengths": [
+     "IR"
+    ],
+    "references": [
+     "Saha & Jenkins 2025 ApJL 994, L39"
+    ],
+    "origin": "spacetar"
    }
   ]
  }
