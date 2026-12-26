@@ -18,6 +18,9 @@ This release is a rewrite, so code that uses spacetar needs updating.
 - Papers, with titles, authors, bibcodes and BibTeX: `spacetar references`.
 - Structures, as SMILES, and `Molecule.draw()`.
 - Links to CDMS, JPL and HITRAN.
+- Isotopologues, as molecules with a `parent`: `--isotopologues`.
+- Input files for Gaussian, GAMESS, ORCA and Psi4: `spacetar input`.
+- `Source.coordinates`, as an Astropy `SkyCoord`, and links to telescopes' websites.
 - `--json`, `--author`, `--environment` and `--status`.
 
 ### Changed

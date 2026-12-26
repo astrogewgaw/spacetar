@@ -32,6 +32,10 @@ app.command(
     "spacetar.app.commands.telescopes:telescopes", help="Search for telescopes."
 )
 app.command("spacetar.app.commands.references:references", help="Search for papers.")
+app.command(
+    "spacetar.app.commands.input:input",
+    help="Write an input file for a quantum chemistry program.",
+)
 app.command("spacetar.app.commands.themes:themes", help="List the themes there are.")
 
 

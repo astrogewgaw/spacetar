@@ -16,6 +16,7 @@ src/spacetar/
   models.py     SQLModel tables; no `from __future__ import annotations` here, since it
                 breaks SQLModel's relationships
   database.py   build() (JSON -> SQLite), engine() (read-only), library() (all in memory)
+  quantum.py    geometries, Z-matrices and input files; needs RDKit, runs nothing
   search.py     Results, one search function per kind of record, and find() for the TUI
   display.py    rich tables and summaries, and JSON
   app/          cyclopts CLI; commands import what they need lazily, to stay fast
@@ -37,6 +38,8 @@ docs/source/    Sphinx (furo + MyST)
   from upstream are on purpose; `git log` says why.
 - Don't match on formulas alone: isomers share them. An isomer (E/Z too) is its own
   molecule, a conformer is a note on a detection.
+- An isotopologue has a `parent`, and a formula such as `[13C]O`; deuterium is just `D`. It
+  counts as its parent everywhere, unless asked for.
 - Brown dwarfs go under `exo`. Dust, clouds and ices get a note. Preprints under review wait.
 - Tests check that the database matches the JSON, SMILES match formulas, and nothing is
   left unused.
