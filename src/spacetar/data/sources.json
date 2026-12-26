@@ -769,62 +769,86 @@
  {
   "name": "GG Tau",
   "environment": "ism",
-  "origin": "astromol"
+  "origin": "astromol",
+  "ra": "04:32:30.35",
+  "dec": "+17:31:40.5"
  },
  {
   "name": "B0218+357",
   "environment": "ism",
-  "origin": "astrochymist"
+  "origin": "astrochymist",
+  "ra": "02:21:05.49",
+  "dec": "+35:56:13.8"
  },
  {
   "name": "G327.3",
   "environment": "ism",
-  "origin": "astrochymist"
+  "origin": "astrochymist",
+  "ra": "15:53:07.8",
+  "dec": "-54:37:07"
  },
  {
   "name": "G10.47",
   "environment": "ism",
-  "origin": "astrochymist"
+  "origin": "astrochymist",
+  "ra": "18:08:38.23",
+  "dec": "-19:51:50.2"
  },
  {
   "name": "Sgr B2(N)",
   "environment": "ism",
-  "origin": "astrochymist"
+  "origin": "astrochymist",
+  "ra": "17:47:19.87",
+  "dec": "-28:22:16.0"
  },
  {
   "name": "Red Rectangle",
   "environment": "ism",
-  "origin": "astrochymist"
+  "origin": "astrochymist",
+  "ra": "06:19:58.22",
+  "dec": "-10:38:14.7"
  },
  {
   "name": "Sgr B2(N-LMH)",
   "environment": "ism",
-  "origin": "astrochymist"
+  "origin": "astrochymist",
+  "ra": "17:47:19.88",
+  "dec": "-28:22:18.4"
  },
  {
   "name": "Orion KL",
   "environment": "ism",
-  "origin": "astrochymist"
+  "origin": "astrochymist",
+  "ra": "05:35:14.2",
+  "dec": "-05:22:22"
  },
  {
   "name": "Cernis 52",
   "environment": "ism",
-  "origin": "astrochymist"
+  "origin": "astrochymist",
+  "ra": "03:43:00.3",
+  "dec": "+31:58:26"
  },
  {
   "name": "V1309 Scorpii",
   "environment": "ism",
-  "origin": "astrochymist"
+  "origin": "astrochymist",
+  "ra": "17:57:32.94",
+  "dec": "-30:43:10.0"
  },
  {
   "name": "G+0.693",
   "environment": "ism",
-  "origin": "astrochymist"
+  "origin": "astrochymist",
+  "ra": "17:47:21.9",
+  "dec": "-28:21:27.00"
  },
  {
   "name": "Sgr B2(N1)",
   "environment": "ism",
-  "origin": "astrochymist"
+  "origin": "astrochymist",
+  "ra": "17:47:19.88",
+  "dec": "-28:22:18.4"
  },
  {
   "name": "Sgr B2(N1E)",
@@ -834,22 +858,30 @@
  {
   "name": "G351.77-mm1",
   "environment": "ism",
-  "origin": "astrochymist"
+  "origin": "astrochymist",
+  "ra": "17:26:42.53",
+  "dec": "-36:09:17.4"
  },
  {
   "name": "G358.9-0.03",
   "environment": "ism",
-  "origin": "astrochymist"
+  "origin": "astrochymist",
+  "ra": "17:43:10.02",
+  "dec": "-29:51:45.8"
  },
  {
   "name": "Orion SrcI",
   "environment": "ism",
-  "origin": "astrochymist"
+  "origin": "astrochymist",
+  "ra": "05:35:14.51",
+  "dec": "-05:22:30.6"
  },
  {
   "name": "W33A",
   "environment": "ism",
-  "origin": "astrochymist"
+  "origin": "astrochymist",
+  "ra": "18:14:39.57",
+  "dec": "-17:52:02.2"
  },
  {
   "name": "TMC",
@@ -859,42 +891,58 @@
  {
   "name": "NGC 7538 IRS 9",
   "environment": "ism",
-  "origin": "astrochymist"
+  "origin": "astrochymist",
+  "ra": "23:14:01.75",
+  "dec": "+61:27:20.0"
  },
  {
   "name": "NIR38",
   "environment": "ism",
-  "origin": "astrochymist"
+  "origin": "astrochymist",
+  "ra": "11:06:25.57",
+  "dec": "-77:23:15.9"
  },
  {
   "name": "J110621",
   "environment": "ism",
-  "origin": "astrochymist"
+  "origin": "astrochymist",
+  "ra": "11:06:21.64",
+  "dec": "-77:23:54.1"
  },
  {
   "name": "NGC 1333 IRAS 2A",
   "environment": "ism",
-  "origin": "astrochymist"
+  "origin": "astrochymist",
+  "ra": "03:28:55.57",
+  "dec": "+31:14:37.2"
  },
  {
   "name": "IRAS 23385+6053",
   "environment": "ism",
-  "origin": "astrochymist"
+  "origin": "astrochymist",
+  "ra": "23:40:54.5",
+  "dec": "+61:10:28"
  },
  {
   "name": "HOPS 153",
   "environment": "ism",
-  "origin": "astrochymist"
+  "origin": "astrochymist",
+  "ra": "05:37:57.01",
+  "dec": "-07:06:56.5"
  },
  {
   "name": "HOPS 370",
   "environment": "ism",
-  "origin": "astrochymist"
+  "origin": "astrochymist",
+  "ra": "05:35:27.62",
+  "dec": "-05:09:33.8"
  },
  {
   "name": "IRAS 20126+4104",
   "environment": "ism",
-  "origin": "astrochymist"
+  "origin": "astrochymist",
+  "ra": "20:14:25.88",
+  "dec": "+41:13:36.9"
  },
  {
   "name": "Tempel",
@@ -1053,49 +1101,65 @@
   "name": "132-1832",
   "kind": "Protoplanetary Disk",
   "environment": "ism",
-  "origin": "spacetar"
+  "origin": "spacetar",
+  "ra": "05:35:13.2",
+  "dec": "-05:18:32"
  },
  {
   "name": "HD 100453",
   "kind": "Protoplanetary Disk",
   "environment": "ism",
-  "origin": "spacetar"
+  "origin": "spacetar",
+  "ra": "11:33:05.59",
+  "dec": "-54:19:28.5"
  },
  {
   "name": "MY Lup",
   "kind": "Protoplanetary Disk",
   "environment": "ism",
-  "origin": "spacetar"
+  "origin": "spacetar",
+  "ra": "16:00:44.52",
+  "dec": "-41:55:30.9"
  },
  {
   "name": "WSB 52",
   "kind": "Protoplanetary Disk",
   "environment": "ism",
-  "origin": "spacetar"
+  "origin": "spacetar",
+  "ra": "16:27:39.43",
+  "dec": "-24:39:15.5"
  },
  {
   "name": "L1551 IRS 5",
   "kind": "Protostar",
   "environment": "ism",
-  "origin": "spacetar"
+  "origin": "spacetar",
+  "ra": "04:31:34.08",
+  "dec": "+18:08:04.9"
  },
  {
   "name": "WASP-121b",
   "kind": "Exoplanet",
   "environment": "exo",
-  "origin": "spacetar"
+  "origin": "spacetar",
+  "ra": "07:10:24.06",
+  "dec": "-39:05:50.2"
  },
  {
   "name": "COCONUTS-2b",
   "kind": "Exoplanet",
   "environment": "exo",
-  "origin": "spacetar"
+  "origin": "spacetar",
+  "ra": "07:49:12.22",
+  "dec": "-76:42:09.7"
  },
  {
   "name": "WISE J085510.83-071442.5",
   "kind": "Brown Dwarf",
   "environment": "exo",
-  "origin": "spacetar"
+  "origin": "spacetar",
+  "ra": "08:55:16.54",
+  "dec": "-07:14:49.4"
  },
  {
   "name": "Wolf 1130C",
@@ -1107,6 +1171,8 @@
   "name": "Sextans A",
   "kind": "Galaxy",
   "environment": "exgal",
-  "origin": "spacetar"
+  "origin": "spacetar",
+  "ra": "10:11:00.5",
+  "dec": "-04:41:30"
  }
 ]

@@ -43,8 +43,9 @@ dependencies = [
 
 [project.optional-dependencies]
 chem = ["rdkit"]
+astro = ["astropy"]
 test = [
-  "spacetar[chem]",
+  "spacetar[astro,chem]",
   "pytest",
   "pytest-cov",
   "pytest-asyncio",

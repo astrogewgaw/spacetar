@@ -195,3 +195,17 @@ def test_adopted(copy, parent):
     (copy / "molecules.json").write_text(json.dumps(molecules))
     with pytest.raises(DataError, match="NOT AN ISOTOPOLOGUE"):
         build(copy / "bad.db", copy)
+
+
+def test_constants():
+    """
+    Rotational constants are in order, and no two molecules share all of theirs.
+    """
+
+    known = [m for m in library().molecules if m.A and m.B and m.C]
+    assert all(m.A >= m.B >= m.C for m in known)
+    assert len({(m.A, m.B, m.C) for m in known}) == len(known)
+    # Three atoms are always in a plane, so 1/C = 1/A + 1/B, but for vibrations.
+    for m in known:
+        if m.natoms == 3:
+            assert pytest.approx(1 / (1 / m.A + 1 / m.B), rel=0.1) == m.C, m

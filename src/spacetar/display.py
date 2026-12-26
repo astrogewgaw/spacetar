@@ -144,6 +144,8 @@ def summarizemolecule(molecule: Molecule) -> Panel:
         rows.append(("Dipole moments", f"{value} D"))
     if molecule.smiles:
         rows.append(("SMILES", molecule.smiles))
+    if molecule.multiplicity:
+        rows.append(("Multiplicity", text(molecule.multiplicity)))
     if molecule.pubchem:
         url = f"https://pubchem.ncbi.nlm.nih.gov/compound/{molecule.pubchem}"
         rows.append(("PubChem", link(url, str(molecule.pubchem))))
@@ -225,6 +227,7 @@ def summarizetelescope(telescope: Telescope) -> Panel:
         ("Diameter", NOTHING if size is None else f"{size:g} m"),
         ("Built in", text(telescope.built)),
         ("Decommissioned in", text(telescope.decommissioned)),
+        ("Website", link(telescope.url)),
         ("Notes", text(telescope.notes)),
     ]
     return Panel(

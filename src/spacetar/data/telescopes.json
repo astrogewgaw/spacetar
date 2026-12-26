@@ -11,7 +11,8 @@
   "longitude": -79.839722,
   "diameter": 100,
   "built": 2004,
-  "origin": "astromol"
+  "origin": "astromol",
+  "url": "https://en.wikipedia.org/wiki/Green_Bank_Telescope"
  },
  {
   "name": "IRAM 30-m",
@@ -25,7 +26,8 @@
   "longitude": -3.392719,
   "diameter": 30,
   "built": 1984,
-  "origin": "astromol"
+  "origin": "astromol",
+  "url": "https://iram-institute.org/observatories/30-meter-telescope/"
  },
  {
   "name": "Spitzer",
@@ -37,7 +39,8 @@
   "diameter": 0.85,
   "built": 2003,
   "decommissioned": 2020,
-  "origin": "astromol"
+  "origin": "astromol",
+  "url": "https://www.spitzer.caltech.edu/"
  },
  {
   "name": "Hubble Space Telescope",
@@ -50,7 +53,8 @@
   ],
   "diameter": 2.4,
   "built": 1990,
-  "origin": "astromol"
+  "origin": "astromol",
+  "url": "https://science.nasa.gov/mission/hubble/"
  },
  {
   "name": "Atacama Large Millimeter/sub-millimeter Array",
@@ -63,7 +67,8 @@
   "latitude": -23.0193,
   "longitude": -67.7532,
   "built": 2011,
-  "origin": "astromol"
+  "origin": "astromol",
+  "url": "https://www.almaobservatory.org/"
  },
  {
   "name": "Infrared Space Observatory",
@@ -75,7 +80,8 @@
   "diameter": 0.6,
   "built": 1995,
   "decommissioned": 1998,
-  "origin": "astromol"
+  "origin": "astromol",
+  "url": "https://www.cosmos.esa.int/web/iso"
  },
  {
   "name": "JWST",
@@ -86,7 +92,8 @@
   ],
   "diameter": 6.5,
   "built": 2021,
-  "origin": "astromol"
+  "origin": "astromol",
+  "url": "https://science.nasa.gov/mission/webb/"
  },
  {
   "name": "NRAO 140-ft",
@@ -101,7 +108,8 @@
   "built": 1965,
   "decommissioned": 2008,
   "notes": "Technically started operations again in 2014, but not for PI science.",
-  "origin": "astromol"
+  "origin": "astromol",
+  "url": "https://en.wikipedia.org/wiki/Green_Bank_Observatory"
  },
  {
   "name": "Algonquin 46-m Telescope",
@@ -117,7 +125,8 @@
   "built": 1966,
   "decommissioned": 1987,
   "notes": "Technically in operation much longer, but seems to have ceased PI science in 1987.",
-  "origin": "astromol"
+  "origin": "astromol",
+  "url": "https://en.wikipedia.org/wiki/Algonquin_Radio_Observatory"
  },
  {
   "name": "NRAO/ARO 12-m Telescope",
@@ -131,7 +140,8 @@
   "diameter": 12,
   "built": 1984,
   "notes": "Originally the NRAO 36-ft (11 m) telescope until 1984, when the dish was replaced (these are counted as separate facilities).  The observatory was handed over to the ARO in 2000 and renamed.  In 2013, the antenna was replaced with a 12-m ALMA prototype antenna.",
-  "origin": "astromol"
+  "origin": "astromol",
+  "url": "https://aro.as.arizona.edu/facilities/uarizona-aro-12-meter-telescope"
  },
  {
   "name": "NRAO 36-ft Telescope",
@@ -146,7 +156,8 @@
   "built": 1967,
   "decommissioned": 1984,
   "notes": "Became the NRAO/ARO 12-m telescope in 1984.",
-  "origin": "astromol"
+  "origin": "astromol",
+  "url": "https://en.wikipedia.org/wiki/ARO_12m_Radio_Telescope"
  },
  {
   "name": "Nobeyama 45-m Telescope",
@@ -160,7 +171,8 @@
   "longitude": 138.4758,
   "diameter": 45,
   "built": 1982,
-  "origin": "astromol"
+  "origin": "astromol",
+  "url": "https://www.nro.nao.ac.jp/en/"
  },
  {
   "name": "Effelsberg 100-m Telescope",
@@ -173,7 +185,8 @@
   "longitude": -6.8828,
   "diameter": 100,
   "built": 1972,
-  "origin": "astromol"
+  "origin": "astromol",
+  "url": "https://www.mpifr-bonn.mpg.de/en/effelsberg"
  },
  {
   "name": "Haystack 37-m Telescope",
@@ -187,7 +200,8 @@
   "longitude": -71.4882,
   "diameter": 37,
   "built": 1964,
-  "origin": "astromol"
+  "origin": "astromol",
+  "url": "https://www.haystack.mit.edu/"
  },
  {
   "name": "Plateau de Bure Interferometer",
@@ -200,7 +214,8 @@
   "longitude": 5.90792,
   "built": 1988,
   "decommissioned": 2016,
-  "origin": "astromol"
+  "origin": "astromol",
+  "url": "https://iram-institute.org/observatories/noema/"
  },
  {
   "name": "Berkeley-Illinois-Maryland Array",
@@ -214,7 +229,8 @@
   "built": 1986,
   "decommissioned": 2005,
   "notes": "Became part of CARMA.",
-  "origin": "astromol"
+  "origin": "astromol",
+  "url": "https://en.wikipedia.org/wiki/Berkeley-Illinois-Maryland_Association"
  },
  {
   "name": "Caltech Owens Valley Radio Observatory Millimeter Array",
@@ -228,7 +244,8 @@
   "built": 1984,
   "decommissioned": 2005,
   "notes": "Became part of CARMA.",
-  "origin": "astromol"
+  "origin": "astromol",
+  "url": "https://www.ovro.caltech.edu/"
  },
  {
   "name": "Yebes RT40-m Telescope",
@@ -242,7 +259,8 @@
   "longitude": -3.088725,
   "diameter": 40,
   "built": 2007,
-  "origin": "astromol"
+  "origin": "astromol",
+  "url": "https://astronomia.ign.es/en/web/guest/icts-yebes"
  },
  {
   "name": "Maryland Point Observatory Naval Research Lab 85-foot Telescope",
@@ -269,7 +287,8 @@
   "latitude": -30.312778,
   "longitude": 149.550278,
   "built": 1988,
-  "origin": "astromol"
+  "origin": "astromol",
+  "url": "https://www.narrabri.atnf.csiro.au/"
  },
  {
   "name": "Parkes 64-m Telescope",
@@ -282,7 +301,8 @@
   "longitude": 148.26292,
   "diameter": 64,
   "built": 1961,
-  "origin": "astromol"
+  "origin": "astromol",
+  "url": "https://www.parkes.atnf.csiro.au/"
  },
  {
   "name": "ARO 10-m Submillimeter Telescope",
@@ -296,7 +316,8 @@
   "longitude": -109.871391,
   "diameter": 10,
   "built": 1993,
-  "origin": "astromol"
+  "origin": "astromol",
+  "url": "https://aro.as.arizona.edu/facilities/uarizona-aro-submillimeter-telescope"
  },
  {
   "name": "Swedish-ESO 15-m Submillimetre Telescope",
@@ -311,7 +332,8 @@
   "diameter": 15,
   "built": 1987,
   "decommissioned": 2003,
-  "origin": "astromol"
+  "origin": "astromol",
+  "url": "https://www.eso.org/public/teles-instr/lasilla/swedish/"
  },
  {
   "name": "Goldstone 72-m (DSS-14; \"Mars\")",
@@ -325,7 +347,8 @@
   "diameter": 70,
   "built": 1966,
   "notes": "Originally a 64-m dish; become 70-m in 1988. Conceivably still PI Science Capable?",
-  "origin": "astromol"
+  "origin": "astromol",
+  "url": "https://en.wikipedia.org/wiki/Goldstone_Deep_Space_Communications_Complex"
  },
  {
   "name": "Tokyo Astronomical Observatory Mitaka 6-m",
@@ -355,7 +378,8 @@
   "longitude": -111.595,
   "diameter": 1.6,
   "built": 1962,
-  "origin": "astromol"
+  "origin": "astromol",
+  "url": "https://nso.edu/telescopes/legacy-telescopes/mcmath-pierce/"
  },
  {
   "name": "AT&T Bell Laboratories 7-m Telescope",
@@ -367,7 +391,8 @@
   "diameter": 7,
   "built": 1976,
   "decommissioned": 1992,
-  "origin": "astromol"
+  "origin": "astromol",
+  "url": "https://en.wikipedia.org/wiki/Crawford_Hill"
  },
  {
   "name": "NASA Infrared Telescope Facility",
@@ -380,7 +405,8 @@
   "longitude": -155.473,
   "diameter": 3,
   "built": 1974,
-  "origin": "astromol"
+  "origin": "astromol",
+  "url": "https://irtf.ifa.hawaii.edu/"
  },
  {
   "name": "Mayall 4-m Telescope",
@@ -393,7 +419,8 @@
   "longitude": -111.5967,
   "diameter": 4,
   "built": 1973,
-  "origin": "astromol"
+  "origin": "astromol",
+  "url": "https://noirlab.edu/public/programs/kitt-peak-national-observatory/nicholas-mayall-4m-telescope/"
  },
  {
   "name": "Onsala 20-m Telescope",
@@ -407,7 +434,8 @@
   "longitude": 11.917778,
   "diameter": 20,
   "built": 1976,
-  "origin": "astromol"
+  "origin": "astromol",
+  "url": "https://www.chalmers.se/en/research/infrastructure/oso/"
  },
  {
   "name": "Five College Radio Observatory 14-m Telescope",
@@ -421,7 +449,8 @@
   "longitude": -72.344097,
   "built": 1976,
   "decommissioned": 2005,
-  "origin": "astromol"
+  "origin": "astromol",
+  "url": "https://en.wikipedia.org/wiki/Five_College_Radio_Astronomy_Observatory"
  },
  {
   "name": "Atacama Pathfinder Experiment",
@@ -435,7 +464,8 @@
   "longitude": -67.7592,
   "diameter": 12,
   "built": 2005,
-  "origin": "astromol"
+  "origin": "astromol",
+  "url": "https://www.eso.org/public/teles-instr/apex/"
  },
  {
   "name": "Caltech Submillimeter Observatory",
@@ -450,7 +480,8 @@
   "diameter": 10.4,
   "built": 1986,
   "decommissioned": 2015,
-  "origin": "astromol"
+  "origin": "astromol",
+  "url": "https://en.wikipedia.org/wiki/Caltech_Submillimeter_Observatory"
  },
  {
   "name": "University of Texas Millimeter Wave Observatory 4.9-m Telescope",
@@ -463,7 +494,8 @@
   "longitude": -97.7269,
   "built": 1971,
   "decommissioned": 1988,
-  "origin": "astromol"
+  "origin": "astromol",
+  "url": "https://en.wikipedia.org/wiki/McDonald_Observatory"
  },
  {
   "name": "Hat Creek Station 20-ft Telescope",
@@ -478,7 +510,8 @@
   "built": 1965,
   "decommissioned": 1983,
   "notes": "Best build date found was \"mid 1960s\", so 1965 is an estimate.  It appears to have either been subsummed into BIMA or decommissioned when BIMA came online.  The decommissioning date is an estimate.",
-  "origin": "astromol"
+  "origin": "astromol",
+  "url": "https://en.wikipedia.org/wiki/Hat_Creek_Radio_Observatory"
  },
  {
   "name": "Submillimeter Array",
@@ -490,7 +523,8 @@
   "latitude": 19.8225,
   "longitude": -155.70694,
   "built": 2003,
-  "origin": "astromol"
+  "origin": "astromol",
+  "url": "https://lweb.cfa.harvard.edu/sma/"
  },
  {
   "name": "Herschel Space Telescope",
@@ -502,7 +536,8 @@
   ],
   "built": 2009,
   "decommissioned": 2013,
-  "origin": "astromol"
+  "origin": "astromol",
+  "url": "https://www.cosmos.esa.int/web/herschel"
  },
  {
   "name": "United Kingdom Infrared Telescope",
@@ -515,7 +550,8 @@
   "longitude": -155.70694,
   "diameter": 3.8,
   "built": 1979,
-  "origin": "astromol"
+  "origin": "astromol",
+  "url": "https://en.wikipedia.org/wiki/United_Kingdom_Infrared_Telescope"
  },
  {
   "name": "Stratospheric Observatory for Infrared Astronomy",
@@ -527,7 +563,8 @@
   ],
   "diameter": 2.5,
   "built": 2010,
-  "origin": "astromol"
+  "origin": "astromol",
+  "url": "https://science.nasa.gov/mission/sofia/"
  },
  {
   "name": "Odin",
@@ -538,7 +575,8 @@
   ],
   "diameter": 1.1,
   "built": 2001,
-  "origin": "astromol"
+  "origin": "astromol",
+  "url": "https://earth.esa.int/eogateway/missions/odin"
  },
  {
   "name": "Far Ultraviolet Spectroscopic Explorer",
@@ -549,7 +587,8 @@
   ],
   "built": 1999,
   "decommissioned": 2007,
-  "origin": "astromol"
+  "origin": "astromol",
+  "url": "https://archive.stsci.edu/fuse/"
  },
  {
   "name": "Kuiper Airborne Observatory",
@@ -561,7 +600,8 @@
   ],
   "built": 1974,
   "decommissioned": 1995,
-  "origin": "astromol"
+  "origin": "astromol",
+  "url": "https://en.wikipedia.org/wiki/Kuiper_Airborne_Observatory"
  },
  {
   "name": "Tillinghast 60 inch",
@@ -574,7 +614,8 @@
   "longitude": -110.878,
   "diameter": 1.5,
   "built": 1969,
-  "origin": "astromol"
+  "origin": "astromol",
+  "url": "https://www.cfa.harvard.edu/facilities-technology/cfa-facilities/fred-lawrence-whipple-observatory-mt-hopkins-az"
  },
  {
   "name": "Aerobee-150 Rocket",
@@ -586,7 +627,8 @@
   "built": 1970,
   "decommissioned": 1970,
   "notes": "They literally put a spectrometer on a rocket and shot it into the sky, then used the same spectrometer to measure H2 in the laboratory.",
-  "origin": "astromol"
+  "origin": "astromol",
+  "url": "https://en.wikipedia.org/wiki/Aerobee"
  },
  {
   "name": "Lincoln Laboratory Millstone Hill Observatory 84-ft",
@@ -601,7 +643,8 @@
   "built": 1956,
   "decommissioned": 1978,
   "notes": "Originally the Ballistic Missile Early Warning System radar antenna.  Decommissioning date is a best guess based on the installation of larger telescopes to the site at that time.",
-  "origin": "astromol"
+  "origin": "astromol",
+  "url": "https://en.wikipedia.org/wiki/Millstone_Hill"
  },
  {
   "name": "Mount Wilson 100-in",
@@ -615,7 +658,8 @@
   "built": 1917,
   "decommissioned": 1989,
   "notes": "Now known as the Hooker Telescope.",
-  "origin": "astromol"
+  "origin": "astromol",
+  "url": "https://www.mtwilson.edu/"
  },
  {
   "name": "Infrared Astronomical Satellite",
@@ -627,7 +671,8 @@
   "diameter": 0.6,
   "built": 1983,
   "decommissioned": 1983,
-  "origin": "astromol"
+  "origin": "astromol",
+  "url": "https://irsa.ipac.caltech.edu/Missions/iras.html"
  },
  {
   "name": "Very Large Telescope",
@@ -641,7 +686,8 @@
   "longitude": -70.4042,
   "diameter": 8.2,
   "built": 1998,
-  "origin": "astromol"
+  "origin": "astromol",
+  "url": "https://www.eso.org/public/teles-instr/paranal-observatory/vlt/"
  },
  {
   "name": "Gemini North",
@@ -654,6 +700,7 @@
   "longitude": -155.46984,
   "diameter": 8.1,
   "built": 2000,
-  "origin": "astromol"
+  "origin": "astromol",
+  "url": "https://www.gemini.edu/"
  }
 ]

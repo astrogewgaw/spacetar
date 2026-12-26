@@ -438,3 +438,57 @@ merge is gone, and the data has changed since, so this is only here to be review
 - C14H10+ (anthracene cation)
 - C2H6S (C2H6S)
 - CO2++ (carbon dioxide dication)
+
+## Papers without a title (49)
+
+No paper was found with this author, year, volume and page. Some of these may have mistakes.
+
+- Jevons 1932 Phys Soc. pp 177-179
+- Cord et al. 1968 Microwave Spectral Tables V5
+- Knauth et al. 2004 Nature 409, 636
+- Drouin et al. 2010 J Quant Spec Rad Transf 111, 1167
+- Tenenbaum & Ziurys 2009 ApJ 693, L59
+- Steenbeckeliers 1968 Ann. Soc. Sci. Brux 82, 331
+- https://arxiv.org/abs/1911.09751
+- van Dishoeck et al. 1996 A&A 315, L349
+- JWST et al. 2023 Nature 614, 649
+- d'Hendecourt & Allamandola 1986 A&A Sup. Ser. 64, 453
+- Melosso et al. 2017 ApJS 233, 1
+- Pulliam et al. 2010 ApJ 727, L181
+- Anderson et al. 2015 JMS 307, 1
+- Cheung et al. 1968 PRL 25, 1701
+- Bogey et al. 1985 A&A 148, L11
+- McCarthy et al. 1999 JCP 110, 1064
+- Pety et al. 2012 A&A 549, A68
+- Cabezas et al. 2013 ApJ 75, 133
+- Goldhaber and Betz 1977 ApJ 279, L55
+- Cabezas et al. 2021 A&A 646, 1
+- Kruger et al. 2010 Ang. Chem. 23, 1644
+- Birk et al. 1989 JMS 135, 402
+- Fayolle et al. 2017 Nature Astron. 1, 702
+- Morino et al. 2000 J Mol Struct 517-518, 367
+- Bak et al. 1978 JMS 69, 407
+- Gottlieb et al. 1986 A&A 164, L5
+- Lee & Amano 1987 ApJ 323
+- Guélin et al. 1998 A&A 355, L1
+- Stolze et al. 1989
+- Gottlieb 1973 Molecules in the Galactic Environment 181
+- Buhl & Snyder 1973 Molecules in the Galactic Environment 187
+- Pearson et al. 1988 A&A 189, L13
+- Muller et al. 2023 MNRAS 518, 185
+- Kaushik 1977 CPL 49, 90
+- Kroto et al. 1984 J. Chem. Soc. Chem. Comm. 993
+- Cox et al. 1985 Z Natur 40a, 361;Motiyenko et al. 2019 A&A 623, A162
+- Bouche et al. 1973 J Mol Struct 18, 211
+- Godfrey et al. 1997 J. Mol. Struct. 413-414, 405
+- Thorwirth et al. 2004 J Mol Struct 695, 263
+- Sobolev 1961 Optics and Spectroscopy 12, 78
+- Zeng et al. 2021 ApJL 920, L17
+- Takano et al. 1986 JMS 26, 157
+- Boudin et al. 1998 A&A 331, 749
+- Kroto et al. 1977 Bull. Am. As. Soc. 9, 303
+- Hudson et al. 2018 Spectrochim Acta A 193, 33
+- Kattija-Ari & Harmony et al. 1980 International Journal of Quantum Chemistry 18, 443
+- Penn & Curl 1971 JCP 53, 651
+- Wohlfart et al. 2008 JMS 247, 119
+- Cernicharo et al. 2021 A&AL 649, 15

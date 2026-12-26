@@ -202,6 +202,9 @@ class MoleculeBase(Named):
     smilesfrom: str | None = None
     pubchem: int | None = None
 
+    multiplicity: int | None = None
+    multiplicityfrom: str | None = None
+
     notes: str | None = None
     origin: str | None = None
 
@@ -481,6 +484,34 @@ class Molecule(MoleculeBase, table=True):
             if yes
         ]
 
+    def xyz(self) -> str:
+        """
+        A geometry to start calculations from, in the XYZ format. Needs RDKit.
+        """
+
+        from spacetar import quantum
+
+        return quantum.xyz(self)
+
+    def zmatrix(self) -> str:
+        """
+        A geometry to start calculations from, as a Z-matrix. Needs RDKit.
+        """
+
+        from spacetar import quantum
+
+        return quantum.zmatrix(self)
+
+    def input(self, program: str, **options) -> str:
+        """
+        An input file for "gaussian", "gamess", "orca" or "psi4". Needs RDKit. See
+        `spacetar.quantum.write` for the options.
+        """
+
+        from spacetar import quantum
+
+        return quantum.write(self, program, **options)
+
     def draw(self, size: tuple[int, int] = (400, 300)):
         """
         Draw the molecule's structure, as a PIL image. Needs RDKit, which
@@ -569,6 +600,25 @@ class Source(SourceBase, table=True):
     )
 
     @property
+    def coordinates(self):
+        """
+        Where it is in the sky, as an Astropy `SkyCoord`, or None if it has no position.
+        Needs Astropy, which `pip install spacetar[astro]` brings along.
+        """
+
+        if self.ra is None or self.dec is None:
+            return None
+        try:
+            from astropy.coordinates import SkyCoord
+        except ImportError as err:
+            from spacetar.errors import SpacetarError
+
+            raise SpacetarError(
+                "COORDINATES NEED ASTROPY: pip install spacetar[astro]. ABORT."
+            ) from err
+        return SkyCoord(self.ra, self.dec, unit=("hourangle", "deg"), frame="icrs")
+
+    @property
     def molecules(self) -> list[Molecule]:
         """
         The molecules detected here.
@@ -598,6 +648,7 @@ class TelescopeBase(Named):
     diameter: float | None = None
     built: int | None = None
     decommissioned: int | None = None
+    url: str | None = None
     notes: str | None = None
     origin: str | None = None
 
