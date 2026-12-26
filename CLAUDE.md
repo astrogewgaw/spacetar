@@ -22,7 +22,7 @@ src/spacetar/
   app/          cyclopts CLI; commands import what they need lazily, to stay fast
   tui/          Textual app: app, screens, widgets, themes, spacetar.tcss
   data/         JSON, and spacetar.db, which is built from it; both are committed
-                LICENSE-astromol.txt covers what came from astromol
+                LICENSE covers what came from astromol
 tools/          maintainer-only: shows what is new upstream; not in the wheel
 tapes/          VHS tapes, for the README's GIF and screenshots; run from the top folder
 tests/          one test_<module>.py per module
