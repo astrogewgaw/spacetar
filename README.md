@@ -114,7 +114,7 @@ Excited 😁? Check out the [**docs**][docs] for more info on how to install and
 [ethanol]: https://raw.githubusercontent.com/astrogewgaw/spacetar/main/images/ethanol.png
 [molecules-table]: https://raw.githubusercontent.com/astrogewgaw/spacetar/main/images/molecules_table.png
 [telescopes-table]: https://raw.githubusercontent.com/astrogewgaw/spacetar/main/images/telescopes_table.png
-[interrogate-badge]: https://raw.githubusercontent.com/astrogewgaw/spacetar/main/images/interrogate_badge.svg
+[interrogate-badge]: https://img.shields.io/badge/dynamic/xml?url=https%3A%2F%2Fraw.githubusercontent.com%2Fastrogewgaw%2Fspacetar%2Fmain%2Fimages%2Finterrogate_badge.svg&query=%2F%2F*%5B%40data-interrogate%3D%27result%27%5D&style=for-the-badge&label=doc%20coverage&color=brightgreen
 [ci-badge]: https://img.shields.io/github/actions/workflow/status/astrogewgaw/spacetar/ci.yml?branch=main&style=for-the-badge&label=CI
 [docs-badge]: https://img.shields.io/github/actions/workflow/status/astrogewgaw/spacetar/docs.yml?branch=main&style=for-the-badge&label=docs
 [license-badge]: https://img.shields.io/github/license/astrogewgaw/spacetar?style=for-the-badge
