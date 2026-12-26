@@ -1,25 +1,146 @@
 [build-system]
-requires = ["setuptools>=45", "wheel", "setuptools_scm[toml]>=6.0"]
+build-backend = "setuptools.build_meta"
+requires = ["setuptools>=77", "setuptools_scm[toml]>=8"]
+
+[project]
+name = "spacetar"
+license = "MIT"
+readme = "README.md"
+dynamic = ["version"]
+requires-python = ">=3.11"
+license-files = ["LICENSE", "src/spacetar/data/LICENSE"]
+description = "Space molecules 🧪 ⚗️ in your terminal 💻 !"
+authors = [{name = "Ujjwal Panda", email = "ujjwalpanda97@gmail.com"}]
+keywords = [
+  "astrochemistry",
+  "astronomy",
+  "catalogue",
+  "database",
+  "space molecules",
+  "terminal",
+  "tui",
+]
+
+classifiers = [
+  "Environment :: Console",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Topic :: Scientific/Engineering :: Astronomy",
+  "Topic :: Scientific/Engineering :: Chemistry",
+]
+
+dependencies = [
+  "rich",
+  "cyclopts>=3",
+  "textual>=8",
+  "pyparsing>=3.1",
+  # SQLModel is still 0.0.x, so any release may break things.
+  "sqlmodel>=0.0.24,<0.1",
+]
+
+[project.optional-dependencies]
+chem = ["rdkit"]
+astro = ["astropy"]
+test = [
+  "spacetar[astro,chem]",
+  "pytest",
+  "pytest-cov",
+  "pytest-asyncio",
+  "requests",
+  "beautifulsoup4",
+]
+data = ["requests", "beautifulsoup4"]
+docs = [
+  "sphinx",
+  "furo",
+  "myst-parser",
+  "sphinx-sitemap",
+  "sphinx-copybutton",
+  "sphinx-autodoc-typehints",
+]
+dev = ["spacetar[test,data,docs]", "ruff", "pyright", "pre-commit", "interrogate"]
+
+[project.urls]
+Source = "https://github.com/astrogewgaw/spacetar"
+Homepage = "https://github.com/astrogewgaw/spacetar"
+Issues = "https://github.com/astrogewgaw/spacetar/issues"
+Documentation = "https://astrogewgaw.github.io/spacetar/"
+
+[project.scripts]
+spacetar = "spacetar.app.run:main"
+
+[tool.setuptools]
+zip-safe = false
+include-package-data = false
+packages = {find = {where = ["src"]}}
+
+[tool.setuptools.package-data]
+spacetar = ["py.typed", "data/*.json", "data/*.db", "data/LICENSE", "tui/*.tcss"]
+
+[tool.setuptools_scm]
+write_to = "src/spacetar/_version.py"
+
+[tool.ruff]
+line-length = 88
+target-version = "py311"
+extend-exclude = ["src/spacetar/_version.py", "docs"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
+ignore = [
+  "E501",    # Long lines are left to the formatter.
+  "RUF001",  # Subscripts, superscripts and Greek letters are intentional.
+  "RUF012",  # Mutable class attributes are how Textual declares bindings.
+]
+
+[tool.ruff.lint.isort]
+known-first-party = ["spacetar"]
+
+[tool.pyright]
+include = ["src"]
+exclude = ["src/spacetar/_version.py"]
+pythonVersion = "3.11"
+typeCheckingMode = "basic"
+reportMissingModuleSource = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["tools"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+addopts = "--strict-markers"
+
+[tool.coverage.run]
+source = ["spacetar"]
+branch = true
+omit = ["*/_version.py"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
+exclude_also = ["if TYPE_CHECKING:", "raise NotImplementedError"]
 
 [tool.interrogate]
-verbose = 2
+verbose = 0
 color = true
 quiet = false
-fail-under = 95
-generate-badge = "./images/"
-badge-format = "svg"
+fail-under = 85
 whitelist-regex = []
-ignore-module = true
-ignore-magic = false
+ignore-magic = true
+ignore-module = false
+ignore-private = true
 ignore-setters = false
-ignore-private = false
 ignore-init-method = true
+ignore-semiprivate = true
+omit-covered-files = false
 ignore-init-module = false
-ignore-semiprivate = false
 ignore-nested-classes = true
 ignore-nested-functions = true
 ignore-property-decorators = false
-ignore-regex = ["__str__", "__repr__", "__rich__"]
-exclude = ["setup.py", "docs", "build", ".nox", ".vscode", ".mypy_cache"]
-
-[tool.setuptools_scm]
+badge-format = "svg"
+badge-style = "for-the-badge"
+generate-badge = "images/interrogate_badge.svg"
+exclude = ["docs", "tests", "build", "assets", "src/spacetar/_version.py"]

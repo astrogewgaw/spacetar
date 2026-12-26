@@ -30,6 +30,6 @@ For the past decade we have been producing in our laboratory a variety of comple
 
 <div align="justify">
 
-The last part must have really struck me, considering how I remembered it so well even after reading it several years earlier! Since this package is all about molecules in *space*, I decided to call it *spacetar* instead of *star-tar*. As we get better at detecting molecules fro interstellar spectra, we have started to discover molecules of increasing complexity, making the name more and more appropriate 😁 !
+The last part must have really struck me, considering how I remembered it so well even after reading it several years earlier! Since this package is all about molecules in *space*, I decided to call it *spacetar* instead of *star-tar*. As we get better at detecting molecules from interstellar spectra, we have started to discover molecules of increasing complexity, making the name more and more appropriate 😁 !
 
 </div>

@@ -14,3 +14,11 @@ __pycache__
 *.so
 *.egg
 *.egg-info
+.venv
+.ruff_cache
+coverage.xml
+docs/build
+src/spacetar/_version.py
+
+# Preview GIFs live on the gifs branch.
+/*.gif
