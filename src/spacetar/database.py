@@ -69,6 +69,28 @@ def engine(path: Path = DATABASE, readonly: bool = True) -> Engine:
     return create_engine(url, poolclass=NullPool)
 
 
+def adopt(parent: Molecule, child: Molecule) -> None:
+    """
+    Make a molecule an isotopologue of another, if it can be one.
+    """
+
+    def atoms(molecule: Molecule) -> tuple[dict[str, int], int]:
+        """
+        The atoms and the charge, with deuterium counted as hydrogen.
+        """
+
+        found = molecule.composition
+        if deuterium := found.pop("D", 0):
+            found["H"] = found.get("H", 0) + deuterium
+        return found, molecule.charge
+
+    if parent.parent or child.isotopologues or atoms(parent) != atoms(child):
+        raise DataError(
+            f"{child.label} IS NOT AN ISOTOPOLOGUE OF {parent.label}. ABORT."
+        )
+    child.parent = parent
+
+
 def build(path: Path = DATABASE, where: Path = DATA) -> None:
     """
     Build the database from the JSON files, checking everything on the way.
@@ -138,8 +160,9 @@ def build(path: Path = DATABASE, where: Path = DATA) -> None:
                     )
                 )
 
+        molecules: dict[str, Molecule] = {}
         for r in raw("molecules", where):
-            molecule = row(
+            molecule = molecules[r["label"]] = row(
                 Molecule,
                 models.MoleculeBase,
                 r,
@@ -166,6 +189,10 @@ def build(path: Path = DATABASE, where: Path = DATA) -> None:
                     )
                 )
             session.flush()
+        for r in raw("molecules", where):
+            if "parent" in r:
+                [parent] = find(molecules, [r["parent"]], "molecule")
+                adopt(parent, molecules[r["label"]])
         session.commit()
     db.dispose()
 
@@ -175,6 +202,7 @@ LINKS = {
     "authors",
     "detections",
     "labrefs",
+    "parent",
     "references",
     "sources",
     "spectra",

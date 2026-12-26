@@ -92,14 +92,14 @@ def papers(references: Sequence[Reference]) -> RenderableType:
     return Group(*(paper(r) for r in references)) if references else NOTHING
 
 
-def report(detection: Detection) -> Table:
+def report(detection: Detection, molecule: Molecule) -> Table:
     """
-    Everything about one detection.
+    Everything about one detection of a molecule, or of one of its isotopologues.
     """
 
     rows: list[tuple[str, RenderableType]] = []
-    if detection.isotopologue:
-        rows.append(("Isotopologue", detection.isotopologue))
+    if detection.molecule is not None and detection.molecule is not molecule:
+        rows.append(("Isotopologue", pretty(detection.molecule.formula)))
     if detection.status != Status.CONFIRMED:
         rows.append(("Status", str(detection.status)))
     for title, value in (
@@ -127,6 +127,12 @@ def summarizemolecule(molecule: Molecule) -> Panel:
         ("Kind", ", ".join(molecule.kinds)),
         ("First detected in", text(molecule.year)),
     ]
+    if molecule.parent:
+        about = f"{pretty(molecule.parent.formula)} ({molecule.parent.name})"
+        rows.append(("Isotopologue of", about))
+    if molecule.isotopologues:
+        kin = ", ".join(pretty(m.formula) for m in molecule.isotopologues)
+        rows.append(("Isotopologues", kin))
     constants = [(k, getattr(molecule, k)) for k in "ABC"]
     if any(v is not None for _, v in constants):
         value = ", ".join(f"{k} = {v:,.10g}" for k, v in constants if v is not None)
@@ -158,7 +164,7 @@ def summarizemolecule(molecule: Molecule) -> Panel:
         if found:
             parts.append(
                 Panel(
-                    Group(*(report(d) for d in found)),
+                    Group(*(report(d, molecule) for d in found)),
                     title=environment.title,
                     title_align="left",
                 )
@@ -332,7 +338,7 @@ def full(record: Record) -> dict[str, Any]:
     A record as plain data, for JSON: its columns, and the names of what it links to.
     """
 
-    skip = {"id", "moleculeid", "origin"}
+    skip = {"id", "moleculeid", "parentid", "origin"}
 
     def plain(thing: Any) -> dict[str, Any]:
         """
@@ -349,6 +355,10 @@ def full(record: Record) -> dict[str, Any]:
     match record:
         case Molecule():
             data |= {"year": record.year, "mass": round(record.mass, 4)}
+            if record.parent:
+                data["parent"] = record.parent.label
+            if record.isotopologues:
+                data["isotopologues"] = [m.label for m in record.isotopologues]
             data["detections"] = [
                 plain(d)
                 | {

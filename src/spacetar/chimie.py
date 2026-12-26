@@ -259,9 +259,57 @@ ELECTRONMASS = 5.489e-4
 NUMBERS = {symbol: i + 1 for i, symbol in enumerate(symbols)} | {"D": 1}
 WEIGHTS = dict(zip(symbols, masses, strict=True)) | {"D": 2.014}
 
+# Molecules with a rarer isotope are one isotopologue in particular, so their masses come
+# from single isotopes: the ones written out, and the most common ones for the rest.
+COMMON = {
+    "H": 1.007825,
+    "D": 2.014102,
+    "He": 4.002603,
+    "C": 12.0,
+    "N": 14.003074,
+    "O": 15.994915,
+    "F": 18.998403,
+    "Na": 22.989769,
+    "Mg": 23.985042,
+    "Al": 26.981538,
+    "Si": 27.976927,
+    "P": 30.973762,
+    "S": 31.972071,
+    "Cl": 34.968853,
+    "Ar": 39.962383,
+    "K": 38.963706,
+    "Ca": 39.962591,
+    "Ti": 47.947941,
+    "V": 50.943957,
+    "Cr": 51.940505,
+    "Fe": 55.934936,
+}
+RARE = {
+    "13C": 13.003355,
+    "15N": 15.000109,
+    "17O": 16.999132,
+    "18O": 17.999160,
+    "25Mg": 24.985837,
+    "26Mg": 25.982593,
+    "26Al": 25.986892,
+    "29Si": 28.976495,
+    "30Si": 29.973770,
+    "33S": 32.971459,
+    "34S": 33.967867,
+    "36S": 35.967081,
+    "36Ar": 35.967545,
+    "38Ar": 37.962732,
+    "37Cl": 36.965903,
+}
+
 SUBS = str.maketrans("0123456789", "₀₁₂₃₄₅₆₇₈₉")
 SUPS = str.maketrans("+-0123456789", "⁺⁻⁰¹²³⁴⁵⁶⁷⁸⁹")
 PLAIN = str.maketrans("₀₁₂₃₄₅₆₇₈₉⁺⁻⁰¹²³⁴⁵⁶⁷⁸⁹", "0123456789+-0123456789")
+
+# Isotopes are kept as [13C], but can also be written as ¹³C, or 13C at the start.
+RAISED = re.compile(r"([⁰¹²³⁴⁵⁶⁷⁸⁹]+)([A-Z][a-z]?)")
+LEADING = re.compile(r"^(\d+)([A-Z][a-z]?)")
+ISOTOPE = re.compile(r"\[(\d+)([A-Z][a-z]?)\]")
 
 # Prefixes that tell isomers apart: cyclic, linear, iso, normal, and so on.
 PREFIXES = re.compile(
@@ -303,8 +351,9 @@ def parser() -> pyp.ParserElement:
     lpar, rpar = pyp.Suppress("("), pyp.Suppress(")")
     integer = pyp.Word(pyp.nums).set_parse_action(lambda t: int(str(t[0])))
     element = pyp.Regex(ELEMENT, flags=re.VERBOSE)
+    isotope = pyp.Regex(ISOTOPE).set_parse_action(lambda t: str(t[0])[1:-1])
     formula = pyp.Forward()
-    unit = element | pyp.Group(lpar + formula + rpar)
+    unit = isotope | element | pyp.Group(lpar + formula + rpar)
     formula <<= pyp.OneOrMore(pyp.Group(unit + pyp.Optional(integer, default=1)))
     return formula
 
@@ -312,13 +361,14 @@ def parser() -> pyp.ParserElement:
 def partition(formula: str) -> tuple[str, str, str]:
     """
     Split a formula into its prefix, its atoms and its charge: "c-C3H2+" gives
-    ("c-", "C3H2", "+").
+    ("c-", "C3H2", "+"). Isotopes come out in brackets: "¹³CO" gives "[13C]O".
     """
 
-    formula = formula.translate(PLAIN).strip()
+    formula = RAISED.sub(r"[\1\2]", formula).translate(PLAIN).strip()
     match = PREFIXES.match(formula)
     prefix = match.group(0) if match else ""
     body = BONDS.sub("", formula[len(prefix) :])
+    body = LEADING.sub(r"[\1\2]", body)
     match = re.fullmatch(r"([^+-]+)([+-]\d*)?", body)
     if match is None:
         raise ParseError(f"CANNOT PARSE THE FORMULA {formula!r}. ABORT.")
@@ -349,17 +399,32 @@ def parse(formula: str) -> tuple[tuple[tuple[str, int], ...], int]:
         atoms = count(parser().parse_string(stoich, parse_all=True))
     except pyp.ParseException as err:
         raise ParseError(f"CANNOT PARSE THE FORMULA {formula!r}. ABORT.") from err
+    if unknown := [k for k in atoms if k[0].isdigit() and k not in RARE]:
+        raise ParseError(f"NO ISOTOPE CALLED {unknown[0]}. ABORT.")
     sign = {"": 0, "+": 1, "-": -1}[charge[:1]]
     return tuple(atoms.items()), sign * int(charge[1:] or 1)
+
+
+def isotopes(formula: str) -> dict[str, int]:
+    """
+    How many atoms of each kind a formula has, with isotopes apart: "H[13C]CH" gives
+    {"H": 2, "13C": 1, "C": 1}.
+    """
+
+    return dict(parse(formula)[0])
 
 
 def composition(formula: str) -> dict[str, int]:
     """
     How many atoms of each element a formula has: "C2H5OH" gives
-    {"C": 2, "H": 6, "O": 1}.
+    {"C": 2, "H": 6, "O": 1}. Of the isotopes, only deuterium is told apart.
     """
 
-    return dict(parse(formula)[0])
+    atoms: dict[str, int] = {}
+    for kind, n in isotopes(formula).items():
+        symbol = kind.lstrip("0123456789")
+        atoms[symbol] = atoms.get(symbol, 0) + n
+    return atoms
 
 
 def charge(formula: str) -> int:
@@ -372,11 +437,14 @@ def charge(formula: str) -> int:
 
 def mass(formula: str) -> float:
     """
-    The molecular mass of a formula, in a.m.u., less any missing electrons.
+    The molecular mass of a formula, in a.m.u., less any missing electrons. It is an
+    average over the isotopes there are, unless the formula names one.
     """
 
     atoms, q = parse(formula)
-    total = sum(WEIGHTS[symbol] * n for symbol, n in atoms)
+    named = any(kind == "D" or kind in RARE for kind, _ in atoms)
+    weights = WEIGHTS | COMMON | RARE if named else WEIGHTS
+    total = sum(weights[kind] * n for kind, n in atoms)
     return total - q * ELECTRONMASS
 
 
@@ -385,8 +453,8 @@ def electrons(formula: str) -> int:
     How many electrons a formula has.
     """
 
-    atoms, q = parse(formula)
-    return sum(NUMBERS[symbol] * n for symbol, n in atoms) - q
+    atoms = composition(formula)
+    return sum(NUMBERS[symbol] * n for symbol, n in atoms.items()) - charge(formula)
 
 
 def pretty(formula: str) -> str:
@@ -399,27 +467,24 @@ def pretty(formula: str) -> str:
         prefix, stoich, q = partition(formula)
     except ParseError:
         return formula
-    # Leading digits are mass numbers: 13CO is ¹³CO, not ₁₃CO.
-    stoich = re.sub(
-        r"(^|[^A-Za-z0-9)])(\d+)(?=[A-Z])",
-        lambda m: m.group(1) + m.group(2).translate(SUPS),
-        stoich,
-    )
+    stoich = ISOTOPE.sub(lambda m: m.group(1).translate(SUPS) + m.group(2), stoich)
     return prefix + stoich.translate(SUBS) + q.translate(SUPS)
 
 
 def plain(text: str) -> str:
     """
-    Undo `pretty`, so that C₂H₅OH and C2H5OH are the same thing to a search.
+    Undo `pretty`, so that C₂H₅OH and C2H5OH are the same thing to a search, and so are
+    [13C]O, ¹³CO and 13CO.
     """
 
-    return text.translate(PLAIN)
+    return ISOTOPE.sub(r"\1\2", text).translate(PLAIN)
 
 
 __all__ = [
     "charge",
     "composition",
     "electrons",
+    "isotopes",
     "mass",
     "masses",
     "plain",

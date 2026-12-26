@@ -47,7 +47,27 @@ def test_mass():
 
     assert chimie.mass("H2O") == pytest.approx(18.015)
     assert chimie.mass("HCO") - chimie.mass("HCO+") == pytest.approx(5.489e-4)
-    assert chimie.mass("HDO") - chimie.mass("H2O") == pytest.approx(1.006)
+
+
+def test_isotopes():
+    """
+    Isotopes can be written in several ways, count as their element, and have masses of
+    their own.
+    """
+
+    for formula in ("[13C]O", "¹³CO", "13CO"):
+        assert chimie.isotopes(formula) == {"13C": 1, "O": 1}
+        assert chimie.composition(formula) == {"C": 1, "O": 1}
+        assert chimie.mass(formula) == pytest.approx(28.998, abs=1e-3)
+        assert chimie.pretty(formula) == "¹³CO"
+        assert chimie.plain(formula) == "13CO"
+    assert chimie.isotopes("H₂¹⁸O⁺") == {"H": 2, "18O": 1}
+    assert chimie.charge("H₂¹⁸O⁺") == 1
+    assert chimie.pretty("H2[18O]+") == "H₂¹⁸O⁺"
+    assert chimie.electrons("C[18O]") == chimie.electrons("CO")
+    assert chimie.mass("HDO") == pytest.approx(19.017, abs=1e-3)
+    with pytest.raises(ParseError, match="99C"):
+        chimie.mass("[99C]O")
 
 
 def test_electrons():

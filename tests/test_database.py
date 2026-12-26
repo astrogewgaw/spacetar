@@ -7,7 +7,7 @@ from collections import Counter
 import pytest
 from sqlmodel import Session, select
 
-from spacetar.chimie import composition
+from spacetar.chimie import composition, isotopes, pretty
 from spacetar.database import DATA, DATABASE, FILES, build, engine, library, read
 from spacetar.display import full
 from spacetar.errors import DataError
@@ -166,3 +166,32 @@ def test_spectra():
     assert all(s.url.startswith("https://") for s in entries)
     methanol = next(m for m in library().molecules if m.formula == "CH3OH")
     assert ("CDMS", "032504") in {(s.catalog, s.tag) for s in methanol.spectra}
+
+
+def test_isotopologues():
+    """
+    Isotopologues have a parent with the same elements, and a formula that survives being
+    made pretty.
+    """
+
+    found = [m for m in library().molecules if m.parent]
+    assert found
+    for m in found:
+        assert m in m.parent.isotopologues
+        assert m.parent.parent is None
+        assert m.natoms == m.parent.natoms and m.nelectrons == m.parent.nelectrons
+        assert isotopes(pretty(m.formula)) == isotopes(m.formula)
+        assert isotopes(m.formula) != isotopes(m.parent.formula)
+
+
+@pytest.mark.parametrize("parent", ["H2O", "[13C]O"])
+def test_adopted(copy, parent):
+    """
+    A molecule can't be an isotopologue of something else, or of an isotopologue.
+    """
+
+    molecules = json.loads((copy / "molecules.json").read_text(encoding="utf-8"))
+    next(m for m in molecules if m["label"] == "C[18O]")["parent"] = parent
+    (copy / "molecules.json").write_text(json.dumps(molecules))
+    with pytest.raises(DataError, match="NOT AN ISOTOPOLOGUE"):
+        build(copy / "bad.db", copy)

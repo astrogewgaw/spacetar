@@ -31,6 +31,7 @@ def molecules(
     cyclic: Flag = None,
     fullerene: Flag = None,
     pah: Flag = None,
+    isotopologues: bool = False,
     json: bool = False,
     pager: bool = True,
 ) -> None:
@@ -77,6 +78,8 @@ def molecules(
         Whether it is a fullerene.
     pah
         Whether it is a polycyclic aromatic hydrocarbon.
+    isotopologues
+        List isotopologues by themselves as well.
     json
         Print full records as JSON.
     pager
@@ -107,8 +110,10 @@ def molecules(
         cyclic=cyclic,
         fullerene=fullerene,
         pah=pah,
+        isotopologues=isotopologues,
     )
-    show(found, len(library().molecules), json, pager)
+    total = sum(m.parent is None or isotopologues for m in library().molecules)
+    show(found, max(total, len(found)), json, pager)
 
 
 __all__ = ["molecules"]

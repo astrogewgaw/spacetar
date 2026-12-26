@@ -4,6 +4,7 @@ import pytest
 
 import spacetar
 from spacetar import Results, SpacetarError
+from spacetar.search import find
 
 
 def names(found):
@@ -184,3 +185,21 @@ def test_results():
     assert Results().most("year") == []
     with pytest.raises(SpacetarError):
         found.between("built", [1, 2, 3])
+
+
+def test_isotopologues():
+    """
+    Isotopologues belong to their molecule, unless they are asked for.
+    """
+
+    assert not [m for m in spacetar.molecules() if m.parent]
+    assert not [m for m in spacetar.molecules("carbon", like=True) if m.parent]
+    assert [m for m in spacetar.molecules(isotopologues=True) if m.parent]
+    assert [m.label for m in spacetar.molecules(formula="CO")] == ["CO"]
+    for formula in ("13CO", "¹³CO", "[13C]O"):
+        [found] = spacetar.molecules(formula=formula)
+        assert found.parent.label == "CO"
+        assert find(formula)["Molecules"][0] is found
+    [methanol] = spacetar.molecules("methanol")
+    assert any(d.molecule is not methanol for d in methanol.within("ppd", None))
+    assert not [m for m in find("")["Molecules"] if m.parent]

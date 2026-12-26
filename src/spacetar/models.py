@@ -12,6 +12,7 @@ its tables when they are created, so the data is validated through those instead
 # NOTE: No `from __future__ import annotations` here: it breaks SQLModel relationships.
 
 from enum import StrEnum
+from typing import Optional
 
 from sqlmodel import Field, Relationship, SQLModel
 
@@ -164,13 +165,15 @@ class Named(SQLModel):
 
 def detected(detections) -> "list[Molecule]":
     """
-    The distinct molecules among some detections that are confirmed.
+    The distinct molecules among some detections that are confirmed. Isotopologues count
+    as the molecule they belong to.
     """
 
     found = {
-        d.molecule.label: d.molecule
+        m.label: m
         for d in detections
         if d.status == Status.CONFIRMED and d.molecule is not None
+        for m in [d.molecule.parent or d.molecule]
     }
     return sorted(found.values(), key=lambda m: (m.year or 9999, m.id or 0))
 
@@ -205,10 +208,17 @@ class MoleculeBase(Named):
 
 class Molecule(MoleculeBase, table=True):
     """
-    A molecule detected in space.
+    A molecule detected in space. Isotopologues are molecules too, whose `parent` is the
+    one with the common isotopes.
     """
 
     id: int | None = Field(default=None, primary_key=True)
+    parentid: int | None = Field(default=None, foreign_key="molecule.id", index=True)
+    parent: Optional["Molecule"] = Relationship(
+        back_populates="isotopologues",
+        sa_relationship_kwargs={"remote_side": "Molecule.id"},
+    )
+    isotopologues: list["Molecule"] = Relationship(back_populates="parent")
     detections: list["Detection"] = Relationship(back_populates="molecule")
     spectra: list["Spectrum"] = Relationship(back_populates="molecule")
     labrefs: list["Reference"] = Relationship(
@@ -225,12 +235,13 @@ class Molecule(MoleculeBase, table=True):
     ) -> "list[Detection]":
         """
         The molecule's detections in one kind of environment (or, with None, any) and
-        with one status (or, with None, any).
+        with one status (or, with None, any). Those of its isotopologues are included.
         """
 
         return [
             d
-            for d in self.detections
+            for m in (self, *self.isotopologues)
+            for d in m.detections
             if (environment is None or d.environment == environment)
             and (status is None or d.status == status)
         ]
@@ -252,7 +263,7 @@ class Molecule(MoleculeBase, table=True):
         only count for molecules that are not found anywhere else.
         """
 
-        found = self.within() or self.detections
+        found = self.within() or self.within(status=None)
         beyond = [d for d in found if d.environment != Environment.COMET]
         years = [d.year for d in (beyond or found) if d.year]
         return min(years, default=None)
@@ -500,7 +511,6 @@ class DetectionBase(SQLModel):
     environment: Environment = Field(index=True)
     status: Status = Field(default=Status.CONFIRMED, index=True)
     year: int | None = Field(default=None, index=True)
-    isotopologue: str | None = None
     notes: str | None = None
     origin: str | None = None
 
@@ -527,7 +537,7 @@ class Detection(DetectionBase, table=True):
     )
 
     def __str__(self) -> str:
-        what = self.isotopologue or (self.molecule.formula if self.molecule else "?")
+        what = self.molecule.formula if self.molecule else "?"
         return f"<Detection: {what} in {self.environment.title} ({self.status})>"
 
     def __repr__(self) -> str:
@@ -680,10 +690,11 @@ class Reference(ReferenceBase, table=True):
     def molecules(self) -> list[Molecule]:
         """
         The molecules the paper is about: detected in it, or measured in the lab.
+        Isotopologues count as the molecule they belong to.
         """
 
         found = {
-            m.id: m
+            (m.parent or m).id: m.parent or m
             for m in (*(d.molecule for d in self.detections), *self.labmolecules)
             if m is not None
         }

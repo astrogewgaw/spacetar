@@ -139,11 +139,12 @@ def choose(kind: type[Environment] | type[Status], value: str | None) -> str | N
 
 def sameatoms(one: str, other: str) -> bool:
     """
-    Do two formulas have the same atoms and charge, however they are written?
+    Do two formulas have the same atoms and charge, however they are written? Isotopes
+    are told apart.
     """
 
     try:
-        return chimie.composition(one) == chimie.composition(other) and chimie.charge(
+        return chimie.isotopes(one) == chimie.isotopes(other) and chimie.charge(
             one
         ) == chimie.charge(other)
     except ParseError:
@@ -183,6 +184,7 @@ def molecules(
     cyclic: bool | None = None,
     fullerene: bool | None = None,
     pah: bool | None = None,
+    isotopologues: bool = False,
 ) -> Results[Molecule]:
     """
     Search for molecules. Only what you ask for is checked.
@@ -191,6 +193,9 @@ def molecules(
     detections: a molecule is found if one of its detections fits all of them. Only
     confirmed detections count, unless `status` is "tentative", "disputed" or "any".
     With `like`, text can match partially.
+
+    Isotopologues are part of the molecule they belong to, and are only found by
+    themselves with `isotopologues`, or if you ask for one by its exact name or formula.
     """
 
     where, sure = choose(Environment, environment), choose(Status, status)
@@ -218,6 +223,8 @@ def molecules(
             and (author is None or any(authored(r, isauthor) for r in d.references))
         )
 
+    if not isotopologues and (like or (name is None and formula is None)):
+        pool = [m for m in pool if m.parent is None]
     found = Results(m for m in pool if any(fits(d) for d in m.within(where, sure)))
     for column, value in {
         "neutral": neutral,
@@ -331,12 +338,13 @@ def words(record: Molecule | Source | Telescope | Reference) -> tuple[list, list
 
     match record:
         case Molecule():
-            papers = [r for d in record.detections for r in d.references]
+            detections = record.within(status=None)
+            papers = [r for d in detections for r in d.references]
             return [record.name, record.formula, record.label], [
                 record.year,
                 *record.kinds,
                 *(e.title for e in record.environments),
-                *(s.name for d in record.detections for s in d.sources),
+                *(s.name for d in detections for s in d.sources),
                 *(n for t in record.telescopes for n in (t.name, t.nick)),
                 *(a.name for r in papers for a in r.authors),
             ]
@@ -377,7 +385,8 @@ def index() -> list[tuple[Any, set[str], str]]:
 def find(term: str) -> dict[str, Results]:
     """
     Search through everything at once, as the TUI does. A record is found if every word
-    is somewhere in it. Those that are called exactly that come first.
+    is somewhere in it. Those that are called exactly that come first. Isotopologues are
+    only found by their whole name or formula.
     """
 
     want = chimie.plain(term).casefold().strip()
@@ -386,6 +395,9 @@ def find(term: str) -> dict[str, Results]:
     for record, called, everything in index():
         if want and want in called:
             first.append(record)
+        elif isinstance(record, Molecule) and record.parent:
+            if len(parts) == 1 and sameatoms(record.formula, term.strip()):
+                rest.append(record)
         elif all(part in everything for part in parts) or (
             # C2H5OH and CH3CH2OH are the same thing.
             isinstance(record, Molecule)

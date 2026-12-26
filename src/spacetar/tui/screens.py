@@ -258,9 +258,11 @@ def linked(record: Record) -> list[Record]:
     match record:
         case Molecule():
             found = [
+                *([record.parent] if record.parent else []),
+                *record.isotopologues,
                 *record.sources,
                 *record.telescopes,
-                *(r for d in record.detections for r in d.references),
+                *(r for d in record.within(status=None) for r in d.references),
                 *record.labrefs,
             ]
         case _:

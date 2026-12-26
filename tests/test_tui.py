@@ -60,7 +60,7 @@ async def test_tabs():
         await pilot.pause()
         assert screen.tab == "References"
     lib = library()
-    assert counts["Molecules"] == len(lib.molecules)
+    assert counts["Molecules"] == len([m for m in lib.molecules if not m.parent])
     assert counts["Everything"] == sum(
         v for k, v in counts.items() if k != "Everything"
     )
