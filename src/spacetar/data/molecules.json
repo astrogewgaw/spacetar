@@ -21417,54 +21417,6 @@
   ]
  },
  {
-  "label": "NH3D+",
-  "name": "deuterated ammonium ion",
-  "formula": "NH3D+",
-  "A": 175439.0,
-  "B": 131412.0,
-  "C": 131412.0,
-  "mua": 0.3,
-  "smiles": "[2H][NH3+]",
-  "smilesfrom": "by hand",
-  "multiplicity": 1,
-  "multiplicityfrom": "electron count",
-  "notes": "*Confirmed in Marcelino et al. 2018 A&A 612, L10",
-  "labrefs": [
-   "Gupta et al. 2013 ApJ 778, L1"
-  ],
-  "origin": "astromol",
-  "detections": [
-   {
-    "environment": "ism",
-    "year": 2013,
-    "sources": [
-     "Orion",
-     "B1-b"
-    ],
-    "telescopes": [
-     "IRAM 30-m"
-    ],
-    "wavelengths": [
-     "mm"
-    ],
-    "references": [
-     "Gupta et al. 2013 ApJ 778, L1",
-     "Cernicharo et al. 2013 ApJ 771, L10",
-     "Doménech et al. 2013 ApJ 771, L11"
-    ],
-    "origin": "astromol"
-   }
-  ],
-  "spectra": [
-   {
-    "catalog": "CDMS",
-    "tag": "019506",
-    "name": "NH3D+",
-    "url": "https://cdms.astro.uni-koeln.de/cgi-bin/cdmsinfo?file=e019506.cat"
-   }
-  ]
- },
- {
   "label": "HMgCCCN",
   "name": "hydromagnesium cyanoacetylide",
   "formula": "HMgCCCN",
@@ -24301,6 +24253,55 @@
      "Koucký et al. 2026 A&A, in press"
     ],
     "origin": "spacetar"
+   }
+  ]
+ },
+ {
+  "label": "NH3D+",
+  "name": "ammonium cation (NH₃D⁺)",
+  "formula": "NH3D+",
+  "parent": "NH4+",
+  "A": 175439.0,
+  "B": 131412.0,
+  "C": 131412.0,
+  "mua": 0.3,
+  "smiles": "[2H][NH3+]",
+  "smilesfrom": "by hand",
+  "multiplicity": 1,
+  "multiplicityfrom": "electron count",
+  "notes": "*Confirmed in Marcelino et al. 2018 A&A 612, L10",
+  "labrefs": [
+   "Gupta et al. 2013 ApJ 778, L1"
+  ],
+  "origin": "astromol",
+  "detections": [
+   {
+    "environment": "ism",
+    "year": 2013,
+    "sources": [
+     "Orion",
+     "B1-b"
+    ],
+    "telescopes": [
+     "IRAM 30-m"
+    ],
+    "wavelengths": [
+     "mm"
+    ],
+    "references": [
+     "Gupta et al. 2013 ApJ 778, L1",
+     "Cernicharo et al. 2013 ApJ 771, L10",
+     "Doménech et al. 2013 ApJ 771, L11"
+    ],
+    "origin": "astromol"
+   }
+  ],
+  "spectra": [
+   {
+    "catalog": "CDMS",
+    "tag": "019506",
+    "name": "NH3D+",
+    "url": "https://cdms.astro.uni-koeln.de/cgi-bin/cdmsinfo?file=e019506.cat"
    }
   ]
  }
